@@ -13,6 +13,7 @@ public partial class PlayerCharacter : CharacterBody2D
 	//PRIVATE FIELDS
 	private int _currentHealth;
 	private int _currentLvl;
+	private int _strength;
 	private float _currentXP;
 	private float _speed = 300.0f;
 	private float _runspeed = 600f;
@@ -44,6 +45,7 @@ public partial class PlayerCharacter : CharacterBody2D
 	// INITIALIZES, UPDATES ONLY ONCE
 	public override void _Ready()
 	{
+		_strength = 20;
 		_currentHealth = MAX_HEALTH;
 		_hitboxOffset = hitbox.Position;
 	}
@@ -119,11 +121,11 @@ public partial class PlayerCharacter : CharacterBody2D
 		if (_currentHealth + amount >= MAX_HEALTH)
 		{
 			_currentHealth = MAX_HEALTH;
-			GD.Print("Max Health Reached");
+			GD.Print("Max Health Reached - PLAYER");
 		}
 		else
 		{
-			GD.Print("healing " + amount);
+			GD.Print("healing - PLAYER " + amount);
 			_currentHealth += amount;
 		}
 		
@@ -140,22 +142,22 @@ public partial class PlayerCharacter : CharacterBody2D
 			switch (type)
 			{
 				case DamageType.SWORD:
-					GD.Print("sword damaged");
-					GD.Print("damaging " + amount);
+					GD.Print("sword damaged -PLAYER");
+					GD.Print("damaging -PLAYER" + amount);
 					_currentHealth -= amount;
 					break;
 				case DamageType.ARROW:
-					GD.Print("arrow damaged");
-					GD.Print("damaging " + amount);
+					GD.Print("arrow damaged - PLAYER");
+					GD.Print("damaging -PLAYER" + amount);
 					_currentHealth -= amount;
 					break;
 				case DamageType.MAGIC:
-					GD.Print("magic damaged");
-					GD.Print("damaging " + amount);
+					GD.Print("magic damaged - PLAYER");
+					GD.Print("damaging - PLAYER " + amount);
 					_currentHealth -= amount;
 					break;
 				default:
-					GD.Print("ERROR");
+					GD.Print("ERROR - PLAYER");
 					break;
 			}
 		}
@@ -163,7 +165,7 @@ public partial class PlayerCharacter : CharacterBody2D
 	
 	public void killPlayer()
 	{
-		GD.Print("killed, Game Over");
+		GD.Print("killed, Game Over - PLAYER");
 	}
 	
 	//INTERACTIONS
@@ -176,9 +178,10 @@ public partial class PlayerCharacter : CharacterBody2D
 	{
 		foreach( Node2D body in hitbox.GetOverlappingBodies())
 		{
-			if (body != this && !_attackedBodies.Contains(body))
+			if (body != this && !_attackedBodies.Contains(body) && (body is GenericEnemy e) )
 			{
-				GD.Print("ATTACK ATTACK");
+				GD.Print($"ATTACKED {e} - PLAYER");
+				e.takeDamage(_strength,DamageType.SWORD);
 				_attackedBodies.Add(body);
 			}
 		}

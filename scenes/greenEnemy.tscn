@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://mu0lva808rfu"]
 
 [ext_resource type="Texture2D" uid="uid://d2dqe7e7sv2s" path="res://assets/3 Enemies/1/DeathSD.png" id="1_md0e3"]
+[ext_resource type="Script" uid="uid://dtui3qgx7p6oi" path="res://scripts/Enemy/GreenEnemy.cs" id="1_udvgk"]
 [ext_resource type="Texture2D" uid="uid://bfxjd6jpk4qnr" path="res://assets/3 Enemies/1/RunSD.png" id="2_4ra3w"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_5uy6h"]
@@ -89,7 +90,19 @@ animations = [{
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_vcqtk"]
 size = Vector2(13, 17)
 
-[node name="GreenEnemy" type="CharacterBody2D" unique_id=769119560]
+[sub_resource type="CircleShape2D" id="CircleShape2D_vcqtk"]
+radius = 100.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_77g3u"]
+size = Vector2(25, 24.5)
+
+[node name="GreenEnemy" type="CharacterBody2D" unique_id=769119560 node_paths=PackedStringArray("animatedSprite2D", "hitbox", "sight")]
+collision_layer = 2
+collision_mask = 0
+script = ExtResource("1_udvgk")
+animatedSprite2D = NodePath("AnimatedSprite2D")
+hitbox = NodePath("hitbox")
+sight = NodePath("sight")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=41102188]
 sprite_frames = SubResource("SpriteFrames_vcqtk")
@@ -99,3 +112,15 @@ autoplay = "run"
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1173675261]
 position = Vector2(1.5, -1.5)
 shape = SubResource("RectangleShape2D_vcqtk")
+
+[node name="sight" type="Area2D" parent="." unique_id=257478253]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="sight" unique_id=959441394]
+shape = SubResource("CircleShape2D_vcqtk")
+
+[node name="hitbox" type="Area2D" parent="." unique_id=1600188543]
+position = Vector2(16, -1)
+metadata/_edit_group_ = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="hitbox" unique_id=1389097891]
+shape = SubResource("RectangleShape2D_77g3u")

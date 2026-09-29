@@ -6,8 +6,8 @@
 [node name="Main" type="Node2D" unique_id=839167982]
 
 [node name="PlayerCharacter" parent="." unique_id=153213945 instance=ExtResource("1_o5qli")]
-position = Vector2(507, 279)
+position = Vector2(844, 369)
 
 [node name="GreenEnemy" parent="." unique_id=769119560 instance=ExtResource("2_0wfyh")]
-position = Vector2(154, 105)
+position = Vector2(202, 232)
 scale = Vector2(4, 4)

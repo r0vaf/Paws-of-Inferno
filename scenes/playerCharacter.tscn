@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://bjc35tilmd1oa"]
 
-[ext_resource type="Script" uid="uid://b7xrrrt02dsse" path="res://scripts/PlayerCharacter.cs" id="1_2jmuu"]
+[ext_resource type="Script" uid="uid://b7xrrrt02dsse" path="res://scripts/Player/PlayerCharacter.cs" id="1_2jmuu"]
 [ext_resource type="Texture2D" uid="uid://cifh7oxm8p0if" path="res://assets/player/PNG/Swordsman_lvl1/With_shadow/Swordsman_lvl1_attack_with_shadow.png" id="2_5auh5"]
 [ext_resource type="Texture2D" uid="uid://13e06a2klatm" path="res://assets/player/PNG/Swordsman_lvl1/With_shadow/Swordsman_lvl1_Death_with_shadow.png" id="3_r7e07"]
 [ext_resource type="Texture2D" uid="uid://bxteglch77n3d" path="res://assets/player/PNG/Swordsman_lvl1/With_shadow/Swordsman_lvl1_Hurt_with_shadow.png" id="4_7pjku"]
@@ -1227,7 +1227,7 @@ animations = [{
 size = Vector2(22.75, 23.25)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_vcqtk"]
-size = Vector2(11.25, 24.75)
+size = Vector2(11.25, 10.5)
 
 [node name="PlayerCharacter" type="CharacterBody2D" unique_id=153213945 node_paths=PackedStringArray("animatedSprite2D", "hitbox")]
 scale = Vector2(4, 4)
@@ -1242,12 +1242,13 @@ frame = 5
 
 [node name="hitbox" type="Area2D" parent="." unique_id=1480232880]
 position = Vector2(14, 0.25)
+collision_mask = 2
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="hitbox" unique_id=454048278]
 shape = SubResource("RectangleShape2D_77g3u")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=859225932]
-position = Vector2(0.875, -0.875)
+position = Vector2(0.875, 6.25)
 shape = SubResource("RectangleShape2D_vcqtk")
 
 [connection signal="animation_finished" from="AnimatedSprite2D" to="." method="attackDone"]
