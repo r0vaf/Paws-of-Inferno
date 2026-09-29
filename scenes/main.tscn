@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://bfpobvltsw5c0"]
+
+[ext_resource type="PackedScene" uid="uid://bjc35tilmd1oa" path="res://scenes/playerCharacter.tscn" id="1_o5qli"]
+[ext_resource type="PackedScene" uid="uid://mu0lva808rfu" path="res://scenes/greenEnemy.tscn" id="2_0wfyh"]
+
+[node name="Main" type="Node2D" unique_id=839167982]
+
+[node name="PlayerCharacter" parent="." unique_id=153213945 instance=ExtResource("1_o5qli")]
+position = Vector2(507, 279)
+
+[node name="GreenEnemy" parent="." unique_id=769119560 instance=ExtResource("2_0wfyh")]
+position = Vector2(154, 105)
+scale = Vector2(4, 4)
