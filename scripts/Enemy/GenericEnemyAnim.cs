@@ -2,14 +2,16 @@ namespace PawsofInferno.scripts;
 
 public partial class GenericEnemy
 {
+    // UP/DOWN swapped in the commented-out versions too (UP = "back", DOWN = "front"), so they're correct when re-enabled.
+
     // public virtual string getIdleAnimation(PlayerCharacter.FacingDirection dir)
     // {
     //     switch(dir)
     //     {
     //         case PlayerCharacter.FacingDirection.UP:
-    //             return "idle_front";
-    //         case PlayerCharacter.FacingDirection.DOWN:
     //             return "idle_back";
+    //         case PlayerCharacter.FacingDirection.DOWN:
+    //             return "idle_front";
     //         case PlayerCharacter.FacingDirection.RIGHT:
     //             return "idle_right";
     //         case PlayerCharacter.FacingDirection.LEFT:
@@ -23,9 +25,9 @@ public partial class GenericEnemy
     //     switch(dir)
     //     {
     //         case PlayerCharacter.FacingDirection.UP:
-    //             return "walk_front";
-    //         case PlayerCharacter.FacingDirection.DOWN:
     //             return "walk_back";
+    //         case PlayerCharacter.FacingDirection.DOWN:
+    //             return "walk_front";
     //         case PlayerCharacter.FacingDirection.RIGHT:
     //             return "walk_right";
     //         case PlayerCharacter.FacingDirection.LEFT:
@@ -41,9 +43,9 @@ public partial class GenericEnemy
         // switch(dir)
         // {
         //     case PlayerCharacter.FacingDirection.UP:
-        //         return "run_front";
-        //     case PlayerCharacter.FacingDirection.DOWN:
         //         return "run_back";
+        //     case PlayerCharacter.FacingDirection.DOWN:
+        //         return "run_front";
         //     case PlayerCharacter.FacingDirection.RIGHT:
         //         return "run_right";
         //     case PlayerCharacter.FacingDirection.LEFT:
@@ -58,9 +60,9 @@ public partial class GenericEnemy
     //     switch(dir)
     //     {
     //         case PlayerCharacter.FacingDirection.UP:
-    //             return "hurt_front";
-    //         case PlayerCharacter.FacingDirection.DOWN:
     //             return "hurt_back";
+    //         case PlayerCharacter.FacingDirection.DOWN:
+    //             return "hurt_front";
     //         case PlayerCharacter.FacingDirection.RIGHT:
     //             return "hurt_right";
     //         case PlayerCharacter.FacingDirection.LEFT:
@@ -76,9 +78,9 @@ public partial class GenericEnemy
         // switch(dir)
         // {
         //     case PlayerCharacter.FacingDirection.UP:
-        //         return "dying_front";
-        //     case PlayerCharacter.FacingDirection.DOWN:
         //         return "dying_back";
+        //     case PlayerCharacter.FacingDirection.DOWN:
+        //         return "dying_front";
         //     case PlayerCharacter.FacingDirection.RIGHT:
         //         return "dying_right";
         //     case PlayerCharacter.FacingDirection.LEFT:
@@ -93,9 +95,9 @@ public partial class GenericEnemy
     //     switch(dir)
     //     {
     //         case PlayerCharacter.FacingDirection.UP:
-    //             return "attack_front";
-    //         case PlayerCharacter.FacingDirection.DOWN:
     //             return "attack_back";
+    //         case PlayerCharacter.FacingDirection.DOWN:
+    //             return "attack_front";
     //         case PlayerCharacter.FacingDirection.RIGHT:
     //             return "attack_right";
     //         case PlayerCharacter.FacingDirection.LEFT:

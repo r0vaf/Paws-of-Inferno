@@ -1,5 +1,4 @@
 using Godot;
-using System;
 using System.Collections.Generic;
 
 namespace PawsofInferno.scripts;
@@ -19,6 +18,7 @@ public partial class PlayerCharacter : CharacterBody2D
 	private float _runspeed = 600f;
 	private bool _running;
 	private bool _attacking;
+	private bool _alive;
 	private FacingDirection _currentDirection;
 	private Vector2 _hitboxOffset;
 	private List<Node2D> _attackedBodies = new List<Node2D>();
@@ -43,28 +43,34 @@ public partial class PlayerCharacter : CharacterBody2D
 	}
 	
 	// INITIALIZES, UPDATES ONLY ONCE
+	// Sets starting strength, health, alive flag, and caches the hitbox's base offset.
 	public override void _Ready()
 	{
 		_strength = 20;
 		_currentHealth = MAX_HEALTH;
+		_alive = true;
 		_hitboxOffset = hitbox.Position;
 	}
 	
 	// UPDATES EVERY FRAME
+	// Starts an attack on input, then handles movement.
 	public override void _PhysicsProcess(double _delta)
 	{
+		if (!_alive) return;
+
 		if (Input.IsActionJustPressed("attack") && !_attacking)
 		{
 			_attacking = true;
 			
 			animatedSprite2D.Play(getAttackAnimation(_currentDirection));
-		};
+		}
 		processMovement();
 		MoveAndSlide();
 	}
 
 
 	//MOVEMENT
+	// Reads input and sets velocity; while attacking, stands still and runs the attack check.
 	public void processMovement()
 	{
 		if (_attacking)
@@ -73,36 +79,21 @@ public partial class PlayerCharacter : CharacterBody2D
 			attack();
 			return;
 		}
-		Vector2 velocity = Velocity;
 	
 		Vector2 direction = Input.GetVector("left", "right", "up", "down");
 		updateHitboxOffset();
 		_running = Input.IsActionPressed("sprint");
 	
-		velocity = direction * (_running ? _runspeed : _speed);
-	
-		Velocity = velocity; 
+		Velocity = direction * (_running ? _runspeed : _speed);
 		playWalkAnimation(direction);
 		
 	}
 
 	//ANIMATION
+	// Updates facing from input and plays idle / walk / run animation.
 	public void playWalkAnimation(Vector2 dir)
 	{
-		if(dir.X > 0)
-		{
-			_currentDirection = FacingDirection.RIGHT;
-		}else if(dir.X < 0)
-		{
-			_currentDirection = FacingDirection.LEFT;
-			
-		}else if(dir.Y > 0)
-		{
-			_currentDirection = FacingDirection.UP;
-		}else if(dir.Y < 0)
-		{
-			_currentDirection = FacingDirection.DOWN;
-		}
+		updateFacing(dir);
 		if (dir.Length() == 0)
 		{
 			animatedSprite2D.Play( getIdleAnimation(_currentDirection));
@@ -114,8 +105,24 @@ public partial class PlayerCharacter : CharacterBody2D
 		}
 	}
 
+	// Picks facing from the dominant axis; keeps the last facing when standing still. +Y is DOWN in Godot 2D.
+	private void updateFacing(Vector2 dir)
+	{
+		if (dir == Vector2.Zero) return;
+
+		if (Mathf.Abs(dir.X) >= Mathf.Abs(dir.Y))
+		{
+			_currentDirection = dir.X > 0 ? FacingDirection.RIGHT : FacingDirection.LEFT;
+		}
+		else
+		{
+			_currentDirection = dir.Y > 0 ? FacingDirection.DOWN : FacingDirection.UP;
+		}
+	}
+
 	// HEALTH
 
+	// Restores health, capped at MAX_HEALTH.
 	public void heal(int amount)
 	{
 		if (_currentHealth + amount >= MAX_HEALTH)
@@ -131,8 +138,11 @@ public partial class PlayerCharacter : CharacterBody2D
 		
 	}
 
+	// Subtracts health by damage type; kills the player if health would reach 0. Ignored if already dead.
 	public void takeDamage(int amount, DamageType  type)
 	{
+		if (!_alive) return;
+
 		if (_currentHealth - amount <= 0)
 		{
 			killPlayer();
@@ -163,17 +173,23 @@ public partial class PlayerCharacter : CharacterBody2D
 		}
 	}
 	
+	// Marks the player dead and stops movement (game over hook goes here).
 	public void killPlayer()
 	{
+		_alive = false;
+		_currentHealth = 0;
+		Velocity = Vector2.Zero;
 		GD.Print("killed, Game Over - PLAYER");
 	}
 	
 	//INTERACTIONS
+	// Placeholder for item pickup.
 	public void pickUpItem()
 	{
 		GD.Print("Picking up item");
 	}
 
+	// Damages each enemy in the hitbox once per attack.
 	public void attack()
 	{
 		foreach( Node2D body in hitbox.GetOverlappingBodies())
@@ -187,6 +203,7 @@ public partial class PlayerCharacter : CharacterBody2D
 		}
 	}
 	
+	// Ends the attack and resets the hit list; meant to be called when the attack animation finishes.
 	public void attackDone()
 	{
 		_attacking = false;
@@ -195,6 +212,7 @@ public partial class PlayerCharacter : CharacterBody2D
 	
 	// HITBOX
 	
+	// Repositions the hitbox to the side the player is facing.
 	public void updateHitboxOffset()
 	{
 		var x = _hitboxOffset.X;
@@ -209,10 +227,10 @@ public partial class PlayerCharacter : CharacterBody2D
 				hitbox.Position = new Vector2(x, y);
 				break;
 			case FacingDirection.UP:
-				hitbox.Position = new Vector2(-y, x);
+				hitbox.Position = new Vector2(y, -x);
 				break;
 			case FacingDirection.DOWN:
-				hitbox.Position = new Vector2(y, -x);
+				hitbox.Position = new Vector2(-y, x);
 				break;
 		}
 	}

@@ -2,15 +2,16 @@ namespace PawsofInferno.scripts;
 
 public partial class PlayerCharacter
 {
+    // UP/DOWN are swapped relative to the old version: UP now plays the "back" sprites, DOWN the "front" ones.
     
     public string getIdleAnimation(FacingDirection dir)
     {
         switch(dir)
         {
             case FacingDirection.UP:
-                return "idle_front";
-            case FacingDirection.DOWN:
                 return "idle_back";
+            case FacingDirection.DOWN:
+                return "idle_front";
             case FacingDirection.RIGHT:
                 return "idle_right";
             case FacingDirection.LEFT:
@@ -24,9 +25,9 @@ public partial class PlayerCharacter
         switch(dir)
         {
             case FacingDirection.UP:
-                return "walk_front";
-            case FacingDirection.DOWN:
                 return "walk_back";
+            case FacingDirection.DOWN:
+                return "walk_front";
             case FacingDirection.RIGHT:
                 return "walk_right";
             case FacingDirection.LEFT:
@@ -41,9 +42,9 @@ public partial class PlayerCharacter
         switch(dir)
         {
             case FacingDirection.UP:
-                return "run_front";
-            case FacingDirection.DOWN:
                 return "run_back";
+            case FacingDirection.DOWN:
+                return "run_front";
             case FacingDirection.RIGHT:
                 return "run_right";
             case FacingDirection.LEFT:
@@ -58,9 +59,9 @@ public partial class PlayerCharacter
         switch(dir)
         {
             case FacingDirection.UP:
-                return "hurt_front";
-            case FacingDirection.DOWN:
                 return "hurt_back";
+            case FacingDirection.DOWN:
+                return "hurt_front";
             case FacingDirection.RIGHT:
                 return "hurt_right";
             case FacingDirection.LEFT:
@@ -75,9 +76,9 @@ public partial class PlayerCharacter
         switch(dir)
         {
             case FacingDirection.UP:
-                return "dying_front";
-            case FacingDirection.DOWN:
                 return "dying_back";
+            case FacingDirection.DOWN:
+                return "dying_front";
             case FacingDirection.RIGHT:
                 return "dying_right";
             case FacingDirection.LEFT:
@@ -92,9 +93,9 @@ public partial class PlayerCharacter
         switch(dir)
         {
             case FacingDirection.UP:
-                return "attack_front";
-            case FacingDirection.DOWN:
                 return "attack_back";
+            case FacingDirection.DOWN:
+                return "attack_front";
             case FacingDirection.RIGHT:
                 return "attack_right";
             case FacingDirection.LEFT:
@@ -103,7 +104,4 @@ public partial class PlayerCharacter
                 return "attack_front";
         }
     }
-
-    
-   
 }

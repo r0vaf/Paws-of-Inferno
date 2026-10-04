@@ -1,6 +1,5 @@
 namespace PawsofInferno.scripts;
 using Godot;
-using System;
 using System.Collections.Generic;
 
 public partial class GenericEnemy: CharacterBody2D
@@ -41,34 +40,40 @@ public partial class GenericEnemy: CharacterBody2D
 	
 	
 	// INITIALIZES, UPDATES ONLY ONCE
+	// Sets starting values
 	public override void _Ready()
 	{
 		_speed = 100.0f;
 		_currentState = State.ROAMING;
 		_currentHealth = MAX_HEALTH;
+		_alive = true;
+		_currentLvl = 1;
 		_hitboxOffset = hitbox.Position;
 		_currentDamage = BASE_DAMAGE * (float)_currentLvl;
 	}
 	
 	// UPDATES EVERY FRAME
+	// Chases the player if visible (starting the attack state on first sight), then moves.
 	public override void _PhysicsProcess(double delta)
 	{
+		if (!_alive) return;
+
 		Vector2 vector = new Vector2();
-		if (isPlayerVisible(out var body1) && !_attacking)
+		if (isPlayerVisible(out var body))
 		{
-			vector = followTarget(delta, body1);
-			_attacking = true;
-			animatedSprite2D.Play(getRunAnimation(_currentDirection));
-		}else if (isPlayerVisible(out var body2))
-		{
-			vector = followTarget(delta,body2);
+			vector = followTarget(delta, body);
+			if (!_attacking)
+			{
+				_attacking = true;
+				animatedSprite2D.Play(getRunAnimation(_currentDirection));
+			}
 		}
-		processMovement(delta, vector );
-		MoveAndSlide();
+		processMovement(delta, vector);
 	}
 
 
 	//MOVEMENT
+	// Applies movement for the frame: runs attack check, syncs hitbox, sets velocity, animates, moves.
 	public void processMovement(double delta, Vector2 inputDirection)
 	{
 		if (_attacking)
@@ -78,7 +83,6 @@ public partial class GenericEnemy: CharacterBody2D
 		
 		updateHitboxOffset();
 		
-	
 		var velocity = inputDirection *  _speed;
 	
 		Velocity = velocity; 
@@ -88,33 +92,34 @@ public partial class GenericEnemy: CharacterBody2D
 	}
 
 	//ANIMATION
+	// Updates facing from the movement direction and plays the matching run animation.
 	public void playWalkAnimation(Vector2 dir)
 	{
-		if(dir.X > 0)
+		updateFacing(dir);
+		animatedSprite2D.Play(getRunAnimation(_currentDirection));
+	}
+
+	// Picks facing from the dominant axis. +Y is DOWN in Godot 2D.
+	private void updateFacing(Vector2 dir)
+	{
+		if (dir == Vector2.Zero) return;
+
+		if (Mathf.Abs(dir.X) >= Mathf.Abs(dir.Y))
 		{
-			_currentDirection = PlayerCharacter.FacingDirection.RIGHT;
-		}else if(dir.X < 0)
-		{
-			_currentDirection = PlayerCharacter.FacingDirection.LEFT;
-			
-		}else if(dir.Y > 0)
-		{
-			_currentDirection = PlayerCharacter.FacingDirection.UP;
-		}else if(dir.Y < 0)
-		{
-			_currentDirection = PlayerCharacter.FacingDirection.DOWN;
-		}
-		if (dir.Length() == 0)
-		{
-			animatedSprite2D.Play( getRunAnimation(_currentDirection));
+			_currentDirection = dir.X > 0
+				? PlayerCharacter.FacingDirection.RIGHT
+				: PlayerCharacter.FacingDirection.LEFT;
 		}
 		else
 		{
-			animatedSprite2D.Play(getRunAnimation(_currentDirection));
+			_currentDirection = dir.Y > 0
+				? PlayerCharacter.FacingDirection.DOWN
+				: PlayerCharacter.FacingDirection.UP;
 		}
 	}
 	
 	// SIGHT
+	// Returns true (and outputs the player) if a PlayerCharacter is inside the sight area.
 	public bool isPlayerVisible(out PlayerCharacter c)
 	{
 		foreach( Node2D body in sight.GetOverlappingBodies() )
@@ -129,23 +134,10 @@ public partial class GenericEnemy: CharacterBody2D
 		return false;
 	}
 	
-	public bool isPlayerClose()
-	{
-		foreach( Node2D body in sight.GetOverlappingBodies() )
-		{
-			if (body != this && (body is PlayerCharacter e))
-			{
-				
-				return true; 
-			}
-		}
-		return false;
-	}
-	
-	
 
 	// HEALTH
 
+	// Restores health, capped at MAX_HEALTH.
 	public void heal(int amount)
 	{
 		if (_currentHealth + amount >= MAX_HEALTH)
@@ -161,8 +153,11 @@ public partial class GenericEnemy: CharacterBody2D
 		
 	}
 
+	// Subtracts health by damage type; kills the enemy if health would reach 0. Ignored if already dead.
 	public void takeDamage(int amount, PlayerCharacter.DamageType  type)
 	{
+		if (!_alive) return;
+
 		if (_currentHealth - amount <= 0)
 		{
 			killEnemy();
@@ -193,13 +188,18 @@ public partial class GenericEnemy: CharacterBody2D
 		}
 	}
 	
+	// Marks the enemy dead and removes it from the scene.
 	public void killEnemy()
 	{
+		_alive = false;
+		_currentHealth = 0;
 		GD.Print($"killed {Name} - ENEMY");
+		QueueFree();
 	}
 	
 	//INTERACTIONS
 
+	// Checks the hitbox for the player (damage not applied yet; placeholder).
 	public void attack()
 	{
 		foreach( Node2D body in hitbox.GetOverlappingBodies() )
@@ -211,28 +211,16 @@ public partial class GenericEnemy: CharacterBody2D
 		}
 	}
 
+	// Returns the normalized direction toward the target and updates facing.
 	public Vector2 followTarget(double delta, Node2D target)
 	{
-		var dir = (target.Position - Position).Normalized();
+		var dir = (target.GlobalPosition - GlobalPosition).Normalized();
 		//GD.Print(dir + "FOLLOWING - ENEMY");
-		if(dir.X > 0)
-		{
-			_currentDirection = PlayerCharacter.FacingDirection.RIGHT;
-		}else if(dir.X < 0)
-		{
-			_currentDirection = PlayerCharacter.FacingDirection.LEFT;
-			
-		}else if(dir.Y > 0)
-		{
-			_currentDirection = PlayerCharacter.FacingDirection.UP;
-		}else if(dir.Y < 0)
-		{
-			_currentDirection = PlayerCharacter.FacingDirection.DOWN;
-		}
-		
+		updateFacing(dir);
 		return dir;
 	}
 	
+	// Ends the attack state; meant to be called when the attack animation finishes.
 	public void attackDone()
 	{
 		_targetPosition = new Vector2();
@@ -241,6 +229,7 @@ public partial class GenericEnemy: CharacterBody2D
 	
 	// HITBOX
 	
+	// Repositions the hitbox to the side the enemy is facing.
 	public void updateHitboxOffset()
 	{
 		var x = _hitboxOffset.X;
@@ -255,10 +244,10 @@ public partial class GenericEnemy: CharacterBody2D
 				hitbox.Position = new Vector2(x, y);
 				break;
 			case PlayerCharacter.FacingDirection.UP:
-				hitbox.Position = new Vector2(-y, x);
+				hitbox.Position = new Vector2(y, -x);
 				break;
 			case PlayerCharacter.FacingDirection.DOWN:
-				hitbox.Position = new Vector2(y, -x);
+				hitbox.Position = new Vector2(-y, x);
 				break;
 		}
 	}
