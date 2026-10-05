@@ -3,36 +3,39 @@ using System.Collections.Generic;
 
 namespace PawsofInferno.scripts;
 
-public partial class PlayerCharacter : CharacterBody2D
+public partial class PlayerCharacter : CustomEntity
 {
 	// CREATES FIELDS IN ENGINE & PULLS NODES FROM ENGINE
 	[Export] AnimatedSprite2D animatedSprite2D;
 	[Export] Area2D hitbox;
 	
 	//PRIVATE FIELDS
-	private int _currentHealth;
+
 	private int _currentLvl;
 	private int _strength;
 	private int _currentDamage;
 	
 	private float _currentXP;
-	private float _speed = 300.0f;
-	private float _runspeed = 600f;
-	private float _currentShield;
-	
+	private float _runningSpeed = 600f;
 	private bool _running;
 	private bool _attacking;
-	private bool _alive;
-	private bool _underAttack;
-	
 	private FacingDirection _currentDirection;
 	private Vector2 _hitboxOffset;
 	private List<Node2D> _attackedBodies = new List<Node2D>();
 	
 	//CONSTANTS
-	private const int MAX_HEALTH = 10;
 	private const int MAX_LEVEL = 100;
 	
+	public PlayerCharacter()
+	{
+		// Initialize base attributes for the player character.
+		_name = "Player";
+		_description = "Player character description.";
+
+		_maxHealth = 10;
+		_movementSpeed = 300.0f;
+	}
+
 	//ENUMS
 	public enum AttackType
 	{
@@ -59,7 +62,7 @@ public partial class PlayerCharacter : CharacterBody2D
 	public override void _Ready()
 	{
 		_strength = 20;
-		_currentHealth = MAX_HEALTH;
+		_currentHealth = _maxHealth;
 		_alive = true;
 		_hitboxOffset = hitbox.Position;
 	}
@@ -106,7 +109,7 @@ public partial class PlayerCharacter : CharacterBody2D
 		updateHitboxOffset();
 		_running = Input.IsActionPressed("sprint");
 	
-		Velocity = direction * (_running ? _runspeed : _speed);
+		Velocity = direction * (_running ? _runningSpeed : _movementSpeed);
 		playWalkAnimation(direction);
 		
 	}
@@ -147,9 +150,9 @@ public partial class PlayerCharacter : CharacterBody2D
 	// Restores health, capped at MAX_HEALTH.
 	public void heal(int amount)
 	{
-		if (_currentHealth + amount >= MAX_HEALTH)
+		if (_currentHealth + amount >= _maxHealth)
 		{
-			_currentHealth = MAX_HEALTH;
+			_currentHealth = _maxHealth;
 			GD.Print("Max Health Reached - PLAYER");
 		}
 		else

@@ -2,7 +2,7 @@ namespace PawsofInferno.scripts;
 using Godot;
 using System.Collections.Generic;
 
-public partial class GenericEnemy: CharacterBody2D
+public partial class GenericEnemy: CustomEntity
 {
 	// CREATES FIELDS IN ENGINE & PULLS NODES FROM ENGINE
 	[Export] AnimatedSprite2D animatedSprite2D;
@@ -10,15 +10,11 @@ public partial class GenericEnemy: CharacterBody2D
 	[Export] Area2D sight;
 	
 	//PRIVATE FIELDS
-	private int _currentHealth;
+	// private int _currentHealth; // Moved to CustomEntity
 	private int _currentLvl;
-	protected int _baseDamage;
-	protected int _reloadTime;
-	
-	private float _speed;
-	
+	private float _currentDamage;
 	private bool _attacking;
-	private bool _alive;
+	// private bool _alive; // Moved to CustomEntity
 	
 	private Vector2 _targetPosition;
 	private PlayerCharacter.FacingDirection _currentDirection;
@@ -28,8 +24,15 @@ public partial class GenericEnemy: CharacterBody2D
 	protected AttackType _attackType;
 	
 	//CONSTANTS
-	private const int MAX_HEALTH = 10;
 	private const int MAX_LEVEL = 100;
+
+	public GenericEnemy()
+	{
+		_name = "Generic Enemy";
+		_description = "A generic enemy description.";
+
+		_maxHealth = 100;
+	}
 
 	private enum State
 	{
@@ -52,9 +55,10 @@ public partial class GenericEnemy: CharacterBody2D
 	// Sets starting values
 	public override void _Ready()
 	{
-		_speed = 100.0f;
+		_movementSpeed = 100.0f;
 		_currentState = State.ROAMING;
-		_currentHealth = MAX_HEALTH;
+		// _maxHealth = MAX_HEALTH; // Already set in constructor
+		_currentHealth = _maxHealth;
 		_alive = true;
 		_currentLvl = 1;
 		_hitboxOffset = hitbox.Position;
@@ -91,7 +95,7 @@ public partial class GenericEnemy: CharacterBody2D
 		
 		updateHitboxOffset();
 		
-		var velocity = inputDirection *  _speed;
+		var velocity = inputDirection *  _movementSpeed;
 	
 		Velocity = velocity; 
 		playWalkAnimation(inputDirection);
@@ -144,9 +148,9 @@ public partial class GenericEnemy: CharacterBody2D
 	// Restores health, capped at MAX_HEALTH.
 	public void heal(int amount)
 	{
-		if (_currentHealth + amount >= MAX_HEALTH)
+		if (_currentHealth + amount >= _maxHealth)
 		{
-			_currentHealth = MAX_HEALTH;
+			_currentHealth = _maxHealth;
 			GD.Print("Max Health Reached - ENEMY");
 		}
 		else
