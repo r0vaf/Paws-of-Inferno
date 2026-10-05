@@ -2,36 +2,37 @@ namespace PawsofInferno.scripts;
 using Godot;
 using System.Collections.Generic;
 
-public partial class GenericEnemy: CustomEntity
+public partial class GenericEnemy: LevelCharacter
 {
+	Timer attackTimer = new  Timer();
+	
 	// CREATES FIELDS IN ENGINE & PULLS NODES FROM ENGINE
 	[Export] AnimatedSprite2D animatedSprite2D;
-	[Export] Area2D hitbox;
 	[Export] Area2D sight;
+	[Export] Weapon myWeapon;
 	
 	//PRIVATE FIELDS
 	// private int _currentHealth; // Moved to CustomEntity
 	private int _currentLvl;
-	private float _currentDamage;
+	protected int _strength;
+	[Export]protected int _reloadTime;
 	private bool _attacking;
 	// private bool _alive; // Moved to CustomEntity
 	
 	private Vector2 _targetPosition;
-	private PlayerCharacter.FacingDirection _currentDirection;
-	private Vector2 _hitboxOffset;
+	private FacingDirection _currentDirection;
 	private List<Node2D> _attackedBodies = new List<Node2D>();
 	private State _currentState;
-	protected AttackType _attackType;
 	
 	//CONSTANTS
 	private const int MAX_LEVEL = 100;
 
 	public GenericEnemy()
 	{
-		_name = "Generic Enemy";
-		_description = "A generic enemy description.";
+		EntityName = "Generic Enemy";
+		Description = "A generic enemy description.";
 
-		_maxHealth = 100;
+		MaxHealth = 100;
 	}
 
 	private enum State
@@ -43,32 +44,25 @@ public partial class GenericEnemy: CustomEntity
 		HEALING
 	}
 	
-	public enum AttackType
-	{
-		SWORD,
-		ARROW,
-		MAGIC
-	}
-	
-	
 	// INITIALIZES, UPDATES ONLY ONCE
 	// Sets starting values
 	public override void _Ready()
 	{
-		_movementSpeed = 100.0f;
 		_currentState = State.ROAMING;
 		// _maxHealth = MAX_HEALTH; // Already set in constructor
-		_currentHealth = _maxHealth;
-		_alive = true;
-		_currentLvl = 1;
-		_hitboxOffset = hitbox.Position;
+		CurrentHealth = MaxHealth;
+		Alive = true;
+		
+		AddChild(attackTimer);
+		attackTimer.Timeout += attackDone;
+		attackTimer.OneShot = true;
 	}
 	
 	// UPDATES EVERY FRAME
 	// Chases the player if visible (starting the attack state on first sight), then moves.
 	public override void _PhysicsProcess(double delta)
 	{
-		if (!_alive) return;
+		if (!Alive) return;
 
 		Vector2 vector = new Vector2();
 		if (isPlayerVisible(out var body))
@@ -90,15 +84,20 @@ public partial class GenericEnemy: CustomEntity
 	{
 		if (_attacking)
 		{
-			attack(_attackType);
+			attack(myWeapon.MyAttackType);
 		}
 		
-		updateHitboxOffset();
 		
-		var velocity = inputDirection *  _movementSpeed;
+		var velocity = inputDirection *  MovementSpeed;
 	
 		Velocity = velocity; 
 		playWalkAnimation(inputDirection);
+		
+		if (IsInstanceValid(myWeapon))
+		{
+			myWeapon.updateFaceDirection(_currentDirection);
+		}
+		
 		// GD.Print(inputDirection + " - ENEMY");
 		MoveAndSlide();
 	}
@@ -118,21 +117,21 @@ public partial class GenericEnemy: CustomEntity
 
 		if (Mathf.Abs(dir.X) >= Mathf.Abs(dir.Y))
 		{
-			_currentDirection = dir.X > 0 ? PlayerCharacter.FacingDirection.RIGHT : PlayerCharacter.FacingDirection.LEFT;
+			_currentDirection = dir.X > 0 ? FacingDirection.RIGHT : FacingDirection.LEFT;
 		}
 		else
 		{
-			_currentDirection = dir.Y > 0 ? PlayerCharacter.FacingDirection.DOWN : PlayerCharacter.FacingDirection.UP;
+			_currentDirection = dir.Y > 0 ? FacingDirection.DOWN : FacingDirection.UP;
 		}
 	}
 	
 	// SIGHT
 	// Returns true (and outputs the player) if a PlayerCharacter is inside the sight area.
-	public bool isPlayerVisible(out PlayerCharacter c)
+	public bool isPlayerVisible(out PlayerLevelCharacter c)
 	{
 		foreach( Node2D body in sight.GetOverlappingBodies() )
 		{
-			if (body != this && (body is PlayerCharacter e))
+			if (body != this && (body is PlayerLevelCharacter e))
 			{
 				c = e;
 				return true; 
@@ -148,25 +147,25 @@ public partial class GenericEnemy: CustomEntity
 	// Restores health, capped at MAX_HEALTH.
 	public void heal(int amount)
 	{
-		if (_currentHealth + amount >= _maxHealth)
+		if (CurrentHealth + amount >= MaxHealth)
 		{
-			_currentHealth = _maxHealth;
+			CurrentHealth = MaxHealth;
 			GD.Print("Max Health Reached - ENEMY");
 		}
 		else
 		{
 			GD.Print("healing ENEMY" + amount);
-			_currentHealth += amount;
+			CurrentHealth += amount;
 		}
 		
 	}
 
 	// Subtracts health by damage type; kills the enemy if health would reach 0. Ignored if already dead.
-	public void takeDamage(int amount, PlayerCharacter.DamageType  type)
+	public override bool TakeDamage(int amount, AttackType  type)
 	{
-		if (!_alive) return;
+		if (!Alive) return false; 
 
-		if (_currentHealth - amount <= 0)
+		if (CurrentHealth - amount <= 0)
 		{
 			killEnemy();
 		}
@@ -174,34 +173,36 @@ public partial class GenericEnemy: CustomEntity
 		{
 			switch (type)
 			{
-				case PlayerCharacter.DamageType.SWORD:
+				case AttackType.SWORD:
 					GD.Print("sword damaged - ENEMY");
 					GD.Print("damaging - ENEMY " + amount);
-					_currentHealth -= amount;
+					CurrentHealth -= amount;
 					break;
-				case PlayerCharacter.DamageType.ARROW:
+				case AttackType.ARROW:
 					GD.Print("arrow damaged - ENEMY");
 					GD.Print("damaging - ENEMY" + amount);
-					_currentHealth -= amount;
+					CurrentHealth -= amount;
 					break;
-				case PlayerCharacter.DamageType.MAGIC:
+				case AttackType.MAGIC:
 					GD.Print("magic damaged - ENEMY");
 					GD.Print("damaging - ENEMY" + amount);
-					_currentHealth -= amount;
+					CurrentHealth -= amount;
 					break;
 				default:
 					GD.Print("ERROR - ENEMY");
 					break;
 			}
 		}
+
+		return true;
 	}
 	
 	// Marks the enemy dead and removes it from the scene.
 	public void killEnemy()
 	{
-		_alive = false;
-		_currentHealth = 0;
-		GD.Print($"killed {Name} - ENEMY");
+		Alive = false;
+		CurrentHealth = 0;
+		GD.Print($"killed {((Node)this).Name} - ENEMY");
 		QueueFree();
 	}
 	
@@ -210,32 +211,10 @@ public partial class GenericEnemy: CustomEntity
 	// Checks the hitbox for the player (damage not applied yet; placeholder).
 	public void attack( AttackType type)
 	{
-		int multiplier;
-		PlayerCharacter.DamageType damageType = PlayerCharacter.DamageType.SWORD; 
-		foreach( Node2D body in hitbox.GetOverlappingBodies() )
+		if (IsInstanceValid(myWeapon) && (attackTimer.TimeLeft <= 0f || attackTimer.IsStopped()))
 		{
-			if (body != this && (body is PlayerCharacter e))
-			{
-				switch (type)
-				{
-					case AttackType.ARROW:
-						multiplier = 4;
-						damageType = PlayerCharacter.DamageType.ARROW;
-						break;
-					case AttackType.MAGIC:
-						multiplier = 2;
-						damageType = PlayerCharacter.DamageType.MAGIC;
-						break;
-					case AttackType.SWORD:
-						multiplier = 1;
-						damageType = PlayerCharacter.DamageType.SWORD;
-						break;
-					default:
-						multiplier = 1;
-						break;
-				}
-				e.takeDamage(_baseDamage * multiplier, damageType);
-			}
+			myWeapon.attack(_strength, this);
+			attackTimer.Start(_reloadTime);
 		}
 	}
 
@@ -253,30 +232,6 @@ public partial class GenericEnemy: CustomEntity
 	{
 		_targetPosition = new Vector2();
 		_attacking = false;
-	}
-	
-	// HITBOX
-	
-	// Repositions the hitbox to the side the enemy is facing.
-	public void updateHitboxOffset()
-	{
-		var x = _hitboxOffset.X;
-		var y = _hitboxOffset.Y;
-
-		switch (_currentDirection)
-		{
-			case PlayerCharacter.FacingDirection.LEFT:
-				hitbox.Position = new Vector2(-x, y);
-				break;
-			case PlayerCharacter.FacingDirection.RIGHT:
-				hitbox.Position = new Vector2(x, y);
-				break;
-			case PlayerCharacter.FacingDirection.UP:
-				hitbox.Position = new Vector2(y, -x);
-				break;
-			case PlayerCharacter.FacingDirection.DOWN:
-				hitbox.Position = new Vector2(-y, x);
-				break;
-		}
+		myWeapon.attackFinished();
 	}
 }

@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://dthgmrii1bmxg"]
+
+[ext_resource type="Script" uid="uid://edqc4ftgu0vn" path="res://scripts/Weapons/Sword.cs" id="1_74bdg"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_e4ynd"]
+size = Vector2(22.75, 23.25)
+
+[node name="Sword" type="Node2D" unique_id=408896033 node_paths=PackedStringArray("AttackRegion")]
+script = ExtResource("1_74bdg")
+AttackRegion = NodePath("AttackRegion")
+WeaponName = "Sword"
+Description = "Sword"
+Damage = 1
+
+[node name="AttackRegion" type="Area2D" parent="." unique_id=563390387]
+position = Vector2(14, 0.25)
+collision_layer = 0
+collision_mask = 3
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="AttackRegion" unique_id=1798686049]
+shape = SubResource("RectangleShape2D_e4ynd")
