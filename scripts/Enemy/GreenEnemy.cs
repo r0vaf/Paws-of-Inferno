@@ -4,8 +4,12 @@ using PawsofInferno.scripts;
 
 public partial class GreenEnemy : GenericEnemy
 {
-    public override void _PhysicsProcess(double delta)
+    public override void _Ready()
     {
-        base._PhysicsProcess(delta);
+        base._Ready();
+        _baseDamage = 2;
+        _reloadTime = 3;
+        _attackType = AttackType.MAGIC;
     }
+    
 }

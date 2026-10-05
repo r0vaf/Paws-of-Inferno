@@ -13,6 +13,8 @@ public partial class PlayerCharacter : CustomEntity
 
 	private int _currentLvl;
 	private int _strength;
+	private int _currentDamage;
+	
 	private float _currentXP;
 	private float _runningSpeed = 600f;
 	private bool _running;
@@ -35,6 +37,12 @@ public partial class PlayerCharacter : CustomEntity
 	}
 
 	//ENUMS
+	public enum AttackType
+	{
+		SWORD,
+		ARROW,
+		MAGIC
+	}
 	public enum DamageType
 	{
 		SWORD,
@@ -63,7 +71,17 @@ public partial class PlayerCharacter : CustomEntity
 	// Starts an attack on input, then handles movement.
 	public override void _PhysicsProcess(double _delta)
 	{
-		if (!_alive) return;
+		if (!_alive)
+		{
+			animatedSprite2D.Play(getDyingAnimation(_currentDirection));
+			return;
+		}
+
+		if (_alive && _underAttack)
+		{
+			animatedSprite2D.Play(getHurtAnimation(_currentDirection));
+			return;
+		}
 
 		if (Input.IsActionJustPressed("attack") && !_attacking)
 		{
@@ -156,22 +174,26 @@ public partial class PlayerCharacter : CustomEntity
 		}
 		else
 		{
+			
 			switch (type)
 			{
 				case DamageType.SWORD:
 					GD.Print("sword damaged -PLAYER");
 					GD.Print("damaging -PLAYER" + amount);
 					_currentHealth -= amount;
+					_underAttack = true;
 					break;
 				case DamageType.ARROW:
 					GD.Print("arrow damaged - PLAYER");
 					GD.Print("damaging -PLAYER" + amount);
 					_currentHealth -= amount;
+					_underAttack = true;
 					break;
 				case DamageType.MAGIC:
 					GD.Print("magic damaged - PLAYER");
 					GD.Print("damaging - PLAYER " + amount);
 					_currentHealth -= amount;
+					_underAttack = true;
 					break;
 				default:
 					GD.Print("ERROR - PLAYER");

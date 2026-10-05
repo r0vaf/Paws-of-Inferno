@@ -21,10 +21,10 @@ public partial class GenericEnemy: CustomEntity
 	private Vector2 _hitboxOffset;
 	private List<Node2D> _attackedBodies = new List<Node2D>();
 	private State _currentState;
+	protected AttackType _attackType;
 	
 	//CONSTANTS
 	private const int MAX_LEVEL = 100;
-	private const float BASE_DAMAGE = 3.0f;
 
 	public GenericEnemy()
 	{
@@ -43,6 +43,13 @@ public partial class GenericEnemy: CustomEntity
 		HEALING
 	}
 	
+	public enum AttackType
+	{
+		SWORD,
+		ARROW,
+		MAGIC
+	}
+	
 	
 	// INITIALIZES, UPDATES ONLY ONCE
 	// Sets starting values
@@ -55,7 +62,6 @@ public partial class GenericEnemy: CustomEntity
 		_alive = true;
 		_currentLvl = 1;
 		_hitboxOffset = hitbox.Position;
-		_currentDamage = BASE_DAMAGE * (float)_currentLvl;
 	}
 	
 	// UPDATES EVERY FRAME
@@ -84,7 +90,7 @@ public partial class GenericEnemy: CustomEntity
 	{
 		if (_attacking)
 		{
-			attack();
+			attack(_attackType);
 		}
 		
 		updateHitboxOffset();
@@ -93,7 +99,7 @@ public partial class GenericEnemy: CustomEntity
 	
 		Velocity = velocity; 
 		playWalkAnimation(inputDirection);
-		// GD.Print(inputDirection);
+		// GD.Print(inputDirection + " - ENEMY");
 		MoveAndSlide();
 	}
 
@@ -112,15 +118,11 @@ public partial class GenericEnemy: CustomEntity
 
 		if (Mathf.Abs(dir.X) >= Mathf.Abs(dir.Y))
 		{
-			_currentDirection = dir.X > 0
-				? PlayerCharacter.FacingDirection.RIGHT
-				: PlayerCharacter.FacingDirection.LEFT;
+			_currentDirection = dir.X > 0 ? PlayerCharacter.FacingDirection.RIGHT : PlayerCharacter.FacingDirection.LEFT;
 		}
 		else
 		{
-			_currentDirection = dir.Y > 0
-				? PlayerCharacter.FacingDirection.DOWN
-				: PlayerCharacter.FacingDirection.UP;
+			_currentDirection = dir.Y > 0 ? PlayerCharacter.FacingDirection.DOWN : PlayerCharacter.FacingDirection.UP;
 		}
 	}
 	
@@ -206,13 +208,33 @@ public partial class GenericEnemy: CustomEntity
 	//INTERACTIONS
 
 	// Checks the hitbox for the player (damage not applied yet; placeholder).
-	public void attack()
+	public void attack( AttackType type)
 	{
+		int multiplier;
+		PlayerCharacter.DamageType damageType = PlayerCharacter.DamageType.SWORD; 
 		foreach( Node2D body in hitbox.GetOverlappingBodies() )
 		{
 			if (body != this && (body is PlayerCharacter e))
 			{
-				//GD.Print($"ATTACK {e} - ENEMY");
+				switch (type)
+				{
+					case AttackType.ARROW:
+						multiplier = 4;
+						damageType = PlayerCharacter.DamageType.ARROW;
+						break;
+					case AttackType.MAGIC:
+						multiplier = 2;
+						damageType = PlayerCharacter.DamageType.MAGIC;
+						break;
+					case AttackType.SWORD:
+						multiplier = 1;
+						damageType = PlayerCharacter.DamageType.SWORD;
+						break;
+					default:
+						multiplier = 1;
+						break;
+				}
+				e.takeDamage(_baseDamage * multiplier, damageType);
 			}
 		}
 	}
