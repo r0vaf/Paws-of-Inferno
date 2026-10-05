@@ -13,8 +13,6 @@ public abstract partial class CustomEntity : CharacterBody2D {
     protected bool _alive;
 
 
-
-
     // Writting this before opening godot
     // Assuming Vector2 is the type we are using.
     // Can be removed if this is not needed.
