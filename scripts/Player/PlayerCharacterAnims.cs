@@ -1,6 +1,6 @@
 namespace PawsofInferno.scripts;
 
-public partial class PlayerCharacter
+public partial class PlayerLevelCharacter
 {
     // UP/DOWN are swapped relative to the old version: UP now plays the "back" sprites, DOWN the "front" ones.
     

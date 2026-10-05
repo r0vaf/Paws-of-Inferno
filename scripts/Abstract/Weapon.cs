@@ -1,55 +1,27 @@
-public abstract class Weapon {
+using Godot;
+using PawsofInferno.scripts;
+
+public abstract partial class Weapon : Node2D {
     // Base attributes for all weapons: attack speed, damage, and range.
     // These are the fundamental characteristics that every weapon will have.
-    public string name { get; set; }
-    public string description { get; set; }
-    public int attackSpeed { get; set; }
-    public int damage { get; set; }
-    public int range { get; set; }
-
-    public Weapon(string name, string description, int attackSpeed, int damage, int range){
-        // Initialize the weapon.
-        // We're setting the base values for attack speed, damage, and range.
-        this.name = name;
-        this.description = description;
-        this.attackSpeed = attackSpeed;
-        this.damage = damage;
-        this.range = range;
-    }
-
+    //Godot Engine needs parameterless constructors,
+    //Therefore we should be setting variables in engine
+    [Export] public string WeaponName { get; protected set; }
+    [Export] public string Description { get; protected set; }
+    [Export] public int AttackSpeed { get; protected set; }
+    [Export] public int Damage { get; protected set; }
+    [Export] public int Range { get; protected set; }
+    [Export] public AttackType MyAttackType { get; protected set; }
+    
+    
+    
     // Making abstract ensures that all specific weapon types must implement their own attack behavior.
-    public abstract void attack();
+    public abstract void attack(int damageBonus, Node2D weilder);
+    
+    //For when attacks need to do something specific at the end.
+    public abstract void attackFinished();
     // Attack pattern will be implemented by the weapons themselves.
-
-    // Simple getters and setters for the base attributes.
-    public string getName() {
-        return this.name;
-    }
-    public string getDescription() {
-        return this.description;
-    }
-    public int getAttackSpeed() {
-        return this.attackSpeed;
-    }
-    public int getDamage() {
-        return this.damage;
-    }
-    public int getRange() {
-        return this.range;
-    }
-    public void setName(string newName) {
-        this.name = newName;
-    }
-    public void setDescription(string newDescription) {
-        this.description = newDescription;
-    }
-    public void setAttackSpeed(int newAttackSpeed) {
-        this.attackSpeed = newAttackSpeed;
-    }
-    public void setDamage(int newDamage) {
-        this.damage = newDamage;
-    }
-    public void setRange(int newRange) {
-        this.range = newRange;
-    }
+    
+    public abstract void updateFaceDirection(FacingDirection facingDirection);
+    
 }

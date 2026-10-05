@@ -37,7 +37,7 @@ public partial class GenericEnemy
     //     }
     // }
     
-    public virtual string getRunAnimation(PlayerCharacter.FacingDirection dir)
+    public virtual string getRunAnimation(FacingDirection dir)
     {
         return "run";
         // switch(dir)
@@ -72,7 +72,7 @@ public partial class GenericEnemy
     //     }
     // }
     
-    public virtual string getDyingAnimation(PlayerCharacter.FacingDirection dir)
+    public virtual string getDyingAnimation(FacingDirection dir)
     {
         return "death";
         // switch(dir)
