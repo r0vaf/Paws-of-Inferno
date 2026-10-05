@@ -12,8 +12,10 @@ public partial class GenericEnemy: CharacterBody2D
 	//PRIVATE FIELDS
 	private int _currentHealth;
 	private int _currentLvl;
+	protected int _baseDamage;
+	protected int _reloadTime;
+	
 	private float _speed;
-	private float _currentDamage;
 	
 	private bool _attacking;
 	private bool _alive;
@@ -23,11 +25,11 @@ public partial class GenericEnemy: CharacterBody2D
 	private Vector2 _hitboxOffset;
 	private List<Node2D> _attackedBodies = new List<Node2D>();
 	private State _currentState;
+	protected AttackType _attackType;
 	
 	//CONSTANTS
-	private const int MAX_HEALTH = 100;
+	private const int MAX_HEALTH = 10;
 	private const int MAX_LEVEL = 100;
-	private const float BASE_DAMAGE = 3.0f;
 
 	private enum State
 	{
@@ -36,6 +38,13 @@ public partial class GenericEnemy: CharacterBody2D
 		ATTACKING,
 		FLEEING,
 		HEALING
+	}
+	
+	public enum AttackType
+	{
+		SWORD,
+		ARROW,
+		MAGIC
 	}
 	
 	
@@ -49,7 +58,6 @@ public partial class GenericEnemy: CharacterBody2D
 		_alive = true;
 		_currentLvl = 1;
 		_hitboxOffset = hitbox.Position;
-		_currentDamage = BASE_DAMAGE * (float)_currentLvl;
 	}
 	
 	// UPDATES EVERY FRAME
@@ -78,7 +86,7 @@ public partial class GenericEnemy: CharacterBody2D
 	{
 		if (_attacking)
 		{
-			attack();
+			attack(_attackType);
 		}
 		
 		updateHitboxOffset();
@@ -87,7 +95,7 @@ public partial class GenericEnemy: CharacterBody2D
 	
 		Velocity = velocity; 
 		playWalkAnimation(inputDirection);
-		// GD.Print(inputDirection);
+		// GD.Print(inputDirection + " - ENEMY");
 		MoveAndSlide();
 	}
 
@@ -106,15 +114,11 @@ public partial class GenericEnemy: CharacterBody2D
 
 		if (Mathf.Abs(dir.X) >= Mathf.Abs(dir.Y))
 		{
-			_currentDirection = dir.X > 0
-				? PlayerCharacter.FacingDirection.RIGHT
-				: PlayerCharacter.FacingDirection.LEFT;
+			_currentDirection = dir.X > 0 ? PlayerCharacter.FacingDirection.RIGHT : PlayerCharacter.FacingDirection.LEFT;
 		}
 		else
 		{
-			_currentDirection = dir.Y > 0
-				? PlayerCharacter.FacingDirection.DOWN
-				: PlayerCharacter.FacingDirection.UP;
+			_currentDirection = dir.Y > 0 ? PlayerCharacter.FacingDirection.DOWN : PlayerCharacter.FacingDirection.UP;
 		}
 	}
 	
@@ -200,13 +204,33 @@ public partial class GenericEnemy: CharacterBody2D
 	//INTERACTIONS
 
 	// Checks the hitbox for the player (damage not applied yet; placeholder).
-	public void attack()
+	public void attack( AttackType type)
 	{
+		int multiplier;
+		PlayerCharacter.DamageType damageType = PlayerCharacter.DamageType.SWORD; 
 		foreach( Node2D body in hitbox.GetOverlappingBodies() )
 		{
 			if (body != this && (body is PlayerCharacter e))
 			{
-				//GD.Print($"ATTACK {e} - ENEMY");
+				switch (type)
+				{
+					case AttackType.ARROW:
+						multiplier = 4;
+						damageType = PlayerCharacter.DamageType.ARROW;
+						break;
+					case AttackType.MAGIC:
+						multiplier = 2;
+						damageType = PlayerCharacter.DamageType.MAGIC;
+						break;
+					case AttackType.SWORD:
+						multiplier = 1;
+						damageType = PlayerCharacter.DamageType.SWORD;
+						break;
+					default:
+						multiplier = 1;
+						break;
+				}
+				e.takeDamage(_baseDamage * multiplier, damageType);
 			}
 		}
 	}
