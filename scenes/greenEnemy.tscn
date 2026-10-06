@@ -102,9 +102,10 @@ animatedSprite2D = NodePath("AnimatedSprite2D")
 sight = NodePath("sight")
 myWeapon = NodePath("Sword")
 _reloadTime = 1
-CurrentHealth = 2
+CurrentHealth = 3
 MaxHealth = 10
-MovementSpeed = 200.0
+MovementSpeed = 100.0
+MyTeam = 1
 
 [node name="Sword" parent="." unique_id=408896033 instance=ExtResource("2_5l12y")]
 

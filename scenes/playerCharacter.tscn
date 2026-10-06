@@ -1233,7 +1233,7 @@ animatedSprite2D = NodePath("AnimatedSprite2D")
 EntityName = "Name"
 Description = "Desc"
 CurrentHealth = 5
-MaxHealth = 5
+MaxHealth = 10
 MovementSpeed = 300.0
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1267212594]

@@ -35,7 +35,7 @@ public partial class Gun1 : Weapon
     
     
     
-    public override void attack(int damageBonus, Node2D weilder)
+    public override void attack(int damageBonus, LevelCharacter weilder)
     {
         if(IsAttacking) return;
         _target = findTarget();

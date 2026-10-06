@@ -8,17 +8,17 @@ public abstract partial class Weapon : Node2D {
     //Therefore we should be setting variables in engine
     [Export] public string WeaponName { get; protected set; }
     [Export] public string Description { get; protected set; }
-    [Export] public int AttackDuration { get; protected set; }
+    [Export] public float AttackDuration { get; protected set; }
     [Export] public int Damage { get; protected set; }
     [Export] public float Range { get; protected set; }
     public bool IsAttacking { get; protected set; }
-    [Export] public Node2D Wielder {get; protected set;}
+    [Export] public LevelCharacter Wielder {get; protected set;}
     [Export] public AttackType MyAttackType { get; protected set; }
     
     
     
     // Making abstract ensures that all specific weapon types must implement their own attack behavior.
-    public abstract void attack(int damageBonus, Node2D weilder);
+    public abstract void attack(int damageBonus, LevelCharacter weilder);
     
     //For when attacks need to do something specific at the end.
     public abstract void attackFinished();
