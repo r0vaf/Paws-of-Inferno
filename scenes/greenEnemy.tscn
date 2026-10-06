@@ -103,7 +103,7 @@ sight = NodePath("sight")
 myWeapon = NodePath("Sword")
 _reloadTime = 1
 CurrentHealth = 2
-MaxHealth = 2
+MaxHealth = 10
 MovementSpeed = 200.0
 
 [node name="Sword" parent="." unique_id=408896033 instance=ExtResource("2_5l12y")]
