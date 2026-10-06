@@ -7,24 +7,50 @@ public partial class Sword : Weapon
 {
     [Export] public Area2D AttackRegion;
     private List<Node2D> _attackedBodies = new List<Node2D>();
-    
+
+
+    private Timer DurationTimer = new(){OneShot = true};
+    public override void _Ready()
+    {
+        AddChild(DurationTimer);
+        DurationTimer.Timeout += attackFinished;
+        base._Ready();
+    }
+
+
+    private int _damageBonus;
     public override void attack(int damageBonus, Node2D weilder)
     {
+        if(IsAttacking) return;
+        
+        DurationTimer.Start(AttackDuration);
+        IsAttacking = true;
         //GD.Print("Attacking Test Passed");
-        foreach( Node2D body in AttackRegion.GetOverlappingBodies())
+        _damageBonus = damageBonus;
+        Wielder = weilder;
+    }
+
+    public override void _PhysicsProcess(double delta)
+    {
+        base._PhysicsProcess(delta);
+        if (IsAttacking)
         {
-            //GD.Print("Body");
-            if (body != this && !_attackedBodies.Contains(body) && (body is IDamageable e) && body != weilder)
+            foreach( Node2D body in AttackRegion.GetOverlappingBodies())
             {
-                GD.Print($"ATTACKED {e} - PLAYER");
-                e.TakeDamage(Damage + damageBonus, AttackType.SWORD);
-                _attackedBodies.Add(body);
+                //GD.Print("Body");
+                if (body != this && !_attackedBodies.Contains(body) && (body is IDamageable e) && body != Wielder)
+                {
+                    GD.Print($"ATTACKED {e} - SWORD");
+                    e.TakeDamage(Damage + _damageBonus, AttackType.SWORD);
+                    _attackedBodies.Add(body);
+                }
             }
         }
     }
 
     public override void attackFinished()
     {
+        IsAttacking = false;
         _attackedBodies.Clear();
     }
 

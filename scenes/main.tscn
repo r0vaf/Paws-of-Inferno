@@ -2,12 +2,25 @@
 
 [ext_resource type="PackedScene" uid="uid://bjc35tilmd1oa" path="res://scenes/playerCharacter.tscn" id="1_o5qli"]
 [ext_resource type="PackedScene" uid="uid://mu0lva808rfu" path="res://scenes/greenEnemy.tscn" id="2_0wfyh"]
+[ext_resource type="PackedScene" uid="uid://c2oljymgukwpn" path="res://scenes/gun1.tscn" id="2_sugp2"]
 
 [node name="Main" type="Node2D" unique_id=839167982]
 
-[node name="PlayerCharacter" parent="." unique_id=153213945 instance=ExtResource("1_o5qli")]
-position = Vector2(844, 369)
+[node name="GreenEnemy3" parent="." unique_id=769119560 instance=ExtResource("2_0wfyh")]
+position = Vector2(0, 301)
+scale = Vector2(4, 4)
 
-[node name="GreenEnemy" parent="." unique_id=769119560 instance=ExtResource("2_0wfyh")]
+[node name="PlayerCharacter" parent="." unique_id=153213945 node_paths=PackedStringArray("MyWeapon") instance=ExtResource("1_o5qli")]
+position = Vector2(844, 369)
+MyWeapon = NodePath("Gun1")
+
+[node name="Gun1" parent="PlayerCharacter" unique_id=589316681 node_paths=PackedStringArray("Wielder") instance=ExtResource("2_sugp2")]
+Wielder = NodePath("..")
+
+[node name="GreenEnemy" parent="." unique_id=48255281 instance=ExtResource("2_0wfyh")]
 position = Vector2(202, 232)
+scale = Vector2(4, 4)
+
+[node name="GreenEnemy2" parent="." unique_id=1734127104 instance=ExtResource("2_0wfyh")]
+position = Vector2(452, 0)
 scale = Vector2(4, 4)

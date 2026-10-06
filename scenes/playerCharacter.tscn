@@ -2,7 +2,6 @@
 
 [ext_resource type="Script" uid="uid://b7xrrrt02dsse" path="res://scripts/Player/PlayerLevelCharacter.cs" id="1_2jmuu"]
 [ext_resource type="Texture2D" uid="uid://cifh7oxm8p0if" path="res://assets/player/PNG/Swordsman_lvl1/With_shadow/Swordsman_lvl1_attack_with_shadow.png" id="2_5auh5"]
-[ext_resource type="PackedScene" uid="uid://dthgmrii1bmxg" path="res://scenes/sword.tscn" id="2_r7e07"]
 [ext_resource type="Texture2D" uid="uid://13e06a2klatm" path="res://assets/player/PNG/Swordsman_lvl1/With_shadow/Swordsman_lvl1_Death_with_shadow.png" id="3_r7e07"]
 [ext_resource type="Texture2D" uid="uid://bxteglch77n3d" path="res://assets/player/PNG/Swordsman_lvl1/With_shadow/Swordsman_lvl1_Hurt_with_shadow.png" id="4_7pjku"]
 [ext_resource type="Texture2D" uid="uid://c64teqiff7a1a" path="res://assets/player/PNG/Swordsman_lvl1/With_shadow/Swordsman_lvl1_Idle_with_shadow.png" id="5_srf11"]
@@ -1231,22 +1230,17 @@ size = Vector2(11.25, 10.5)
 scale = Vector2(4, 4)
 script = ExtResource("1_2jmuu")
 animatedSprite2D = NodePath("AnimatedSprite2D")
-MyWeapon = NodePath("Sword")
+MyWeapon = NodePath("")
 EntityName = "Name"
 Description = "Desc"
 CurrentHealth = 5
 MaxHealth = 5
 MovementSpeed = 300.0
 
-[node name="Sword" parent="." unique_id=408896033 instance=ExtResource("2_r7e07")]
-
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1267212594]
 sprite_frames = SubResource("SpriteFrames_vcqtk")
-animation = &"attack_right"
-frame = 5
+animation = &"attack_back"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=859225932]
 position = Vector2(0.875, 6.25)
 shape = SubResource("RectangleShape2D_vcqtk")
-
-[connection signal="animation_finished" from="AnimatedSprite2D" to="." method="attackDone"]

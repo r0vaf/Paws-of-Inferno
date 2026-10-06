@@ -49,7 +49,6 @@ public partial class GenericEnemy: LevelCharacter
 	public override void _Ready()
 	{
 		_currentState = State.ROAMING;
-		// _maxHealth = MAX_HEALTH; // Already set in constructor
 		CurrentHealth = MaxHealth;
 		Alive = true;
 		

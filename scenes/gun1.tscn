@@ -1,0 +1,108 @@
+[gd_scene format=3 uid="uid://c2oljymgukwpn"]
+
+[ext_resource type="Texture2D" uid="uid://bqlhjjpyuggx5" path="res://assets/1 Main Character/2 Weapons/1.png" id="1_0nbtj"]
+[ext_resource type="Script" uid="uid://c0vjwbyq6oye" path="res://scripts/Weapons/Gun1.cs" id="1_bp2gb"]
+[ext_resource type="PackedScene" uid="uid://jxe1c7vf4okn" path="res://scenes/bullet.tscn" id="2_p33w7"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bp2gb"]
+atlas = ExtResource("1_0nbtj")
+region = Rect2(0, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_p33w7"]
+atlas = ExtResource("1_0nbtj")
+region = Rect2(48, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jx5ba"]
+atlas = ExtResource("1_0nbtj")
+region = Rect2(96, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ab80k"]
+atlas = ExtResource("1_0nbtj")
+region = Rect2(144, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1kqhd"]
+atlas = ExtResource("1_0nbtj")
+region = Rect2(192, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3ob0w"]
+atlas = ExtResource("1_0nbtj")
+region = Rect2(240, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kn33s"]
+atlas = ExtResource("1_0nbtj")
+region = Rect2(288, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fsqmj"]
+atlas = ExtResource("1_0nbtj")
+region = Rect2(336, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bxus0"]
+atlas = ExtResource("1_0nbtj")
+region = Rect2(384, 0, 48, 48)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_vcqtk"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bp2gb")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_p33w7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jx5ba")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ab80k")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1kqhd")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3ob0w")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kn33s")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fsqmj")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bxus0")
+}],
+"loop": 0,
+"name": &"idle",
+"speed": 5.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_vcqtk"]
+radius = 50.0
+
+[node name="Gun1" type="Node2D" unique_id=589316681 node_paths=PackedStringArray("TriggerArea", "BulletOrigin")]
+script = ExtResource("1_bp2gb")
+Bullet = ExtResource("2_p33w7")
+TriggerArea = NodePath("TriggerArea")
+lifetimeBullet = 3.0
+BulletOrigin = NodePath("pivot/BulletOrigin")
+AttackDuration = 2
+Damage = 4
+MyAttackType = 1
+
+[node name="pivot" type="Node2D" parent="." unique_id=1535661605]
+
+[node name="BulletOrigin" type="Marker2D" parent="pivot" unique_id=352100716]
+position = Vector2(24, 0)
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="pivot" unique_id=264005465]
+position = Vector2(24, 0)
+sprite_frames = SubResource("SpriteFrames_vcqtk")
+animation = &"idle"
+frame = 8
+frame_progress = 1.0
+
+[node name="TriggerArea" type="Area2D" parent="." unique_id=306610800]
+collision_layer = 0
+collision_mask = 3
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="TriggerArea" unique_id=1323495732]
+shape = SubResource("CircleShape2D_vcqtk")
