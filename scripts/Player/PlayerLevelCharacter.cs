@@ -7,7 +7,10 @@ public partial class PlayerLevelCharacter : LevelCharacter
 {
 	// CREATES FIELDS IN ENGINE & PULLS NODES FROM ENGINE
 	[Export] AnimatedSprite2D animatedSprite2D;
-	[Export] public Weapon MyWeapon { get; protected set; }
+	[Export] public Weapon MyWeapon1;
+	[Export] public Weapon MyWeapon2;
+	[Export] public Weapon MyWeapon3;
+	public Weapon[] MyWeapons = new Weapon[3];
 	
 	//PRIVATE FIELDS
 	private int _currentLvl;
@@ -99,11 +102,16 @@ public partial class PlayerLevelCharacter : LevelCharacter
 		{
 			_currentDirection = dir.Y > 0 ? FacingDirection.DOWN : FacingDirection.UP;
 		}
-		
-		if (IsInstanceValid(MyWeapon))
+
+		foreach (Weapon weapon in MyWeapons)
 		{
-			MyWeapon.updateFaceDirection(_currentDirection);
+			if (IsInstanceValid(weapon))
+			{
+				weapon.updateFaceDirection(_currentDirection);
+			}
+			else continue;
 		}
+		
 	}
 
 	// HEALTH
@@ -182,10 +190,15 @@ public partial class PlayerLevelCharacter : LevelCharacter
 	// Damages each enemy in the hitbox once per attack.
 	public void attack()
 	{
-		if (IsInstanceValid(MyWeapon))
+		foreach (Weapon weapon in MyWeapons)
 		{
-			MyWeapon.attack(_strength, this);
+			if (IsInstanceValid(weapon))
+			{
+				weapon.attack(_strength, this);
+			}
+			else continue;
 		}
+		
 	}
 	
 	private Timer damageTimer = new(){OneShot = true};

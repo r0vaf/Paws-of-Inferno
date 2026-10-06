@@ -16,10 +16,21 @@ MaxHealth = 0
 MovementSpeed = 0.0
 
 [node name="PlayerCharacter" parent="." unique_id=153213945 node_paths=PackedStringArray("MyWeapon") instance=ExtResource("1_o5qli")]
+[node name="PlayerCharacter" parent="." unique_id=153213945 node_paths=PackedStringArray("MyWeapon1", "MyWeapon2", "MyWeapon3") instance=ExtResource("1_o5qli")]
 position = Vector2(844, 369)
-MyWeapon = NodePath("Gun1")
+MyWeapon1 = NodePath("Gun1")
+MyWeapon2 = NodePath("Gun2")
+MyWeapon3 = NodePath("Gun3")
 
-[node name="Gun1" parent="PlayerCharacter" unique_id=589316681 node_paths=PackedStringArray("Wielder") groups=["Player"] instance=ExtResource("2_sugp2")]
+[node name="Gun2" parent="PlayerCharacter" unique_id=589316681 node_paths=PackedStringArray("Wielder") instance=ExtResource("2_sugp2")]
+position = Vector2(-0.5, 26.75)
+Wielder = NodePath("..")
+
+[node name="Gun1" parent="PlayerCharacter" unique_id=2019252556 node_paths=PackedStringArray("Wielder") instance=ExtResource("2_sugp2")]
+Wielder = NodePath("..")
+
+[node name="Gun3" parent="PlayerCharacter" unique_id=144336987 node_paths=PackedStringArray("Wielder") instance=ExtResource("2_sugp2")]
+position = Vector2(0, -26.25)
 Wielder = NodePath("..")
 
 [node name="Camera2D" type="Camera2D" parent="PlayerCharacter" unique_id=1927034563]
@@ -32,8 +43,12 @@ CurrentHealth = 0
 MaxHealth = 0
 MovementSpeed = 0.0
 
+[node name="GreenEnemy3" parent="." unique_id=769119560 instance=ExtResource("2_0wfyh")]
+position = Vector2(596, 555)
+scale = Vector2(4, 4)
+
 [node name="GreenEnemy2" parent="." unique_id=1734127104 instance=ExtResource("2_0wfyh")]
-position = Vector2(452, 0)
+position = Vector2(832, 95)
 scale = Vector2(4, 4)
 _reloadTime = 0
 CurrentHealth = 0

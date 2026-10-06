@@ -6,7 +6,7 @@ namespace PawsofInferno.scripts;
 public partial class Bullet : Area2D
 {
     public Weapon MyWeapon  { get; set; }
-    private List<Node2D> _attackedBodies = new List<Node2D>();
+    private List<Node2D> _attackedBodies = new();
     private Timer LifetimeTimer = new(){OneShot = true};
     public float LifeTime {get; set;}
     public Vector2 Velocity { get; set; }
