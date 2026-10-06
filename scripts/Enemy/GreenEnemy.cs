@@ -4,8 +4,8 @@ using PawsofInferno.scripts;
 
 public partial class GreenEnemy : GenericEnemy
 {
-    public override void _Ready()
-    {
-        base._Ready();
-    }
+	public override void _Ready()
+	{
+		base._Ready();
+	}
 }

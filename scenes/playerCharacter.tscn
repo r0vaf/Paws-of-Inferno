@@ -1226,11 +1226,10 @@ animations = [{
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_vcqtk"]
 size = Vector2(11.25, 10.5)
 
-[node name="PlayerCharacter" type="CharacterBody2D" unique_id=153213945 node_paths=PackedStringArray("animatedSprite2D", "MyWeapon")]
+[node name="PlayerCharacter" type="CharacterBody2D" unique_id=153213945 node_paths=PackedStringArray("animatedSprite2D") groups=["Player"]]
 scale = Vector2(4, 4)
 script = ExtResource("1_2jmuu")
 animatedSprite2D = NodePath("AnimatedSprite2D")
-MyWeapon = NodePath("")
 EntityName = "Name"
 Description = "Desc"
 CurrentHealth = 5
@@ -1241,6 +1240,6 @@ MovementSpeed = 300.0
 sprite_frames = SubResource("SpriteFrames_vcqtk")
 animation = &"attack_back"
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=859225932]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=859225932 groups=["Player"]]
 position = Vector2(0.875, 6.25)
 shape = SubResource("RectangleShape2D_vcqtk")
