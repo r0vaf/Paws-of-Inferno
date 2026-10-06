@@ -4,7 +4,7 @@ using System.Collections.Generic;
 
 public partial class GenericEnemy: LevelCharacter
 {
-	Timer attackTimer = new  Timer();
+	Timer attackTimer = new  Timer(){OneShot = true};
 	
 	// CREATES FIELDS IN ENGINE & PULLS NODES FROM ENGINE
 	[Export] AnimatedSprite2D animatedSprite2D;
@@ -54,7 +54,6 @@ public partial class GenericEnemy: LevelCharacter
 		
 		AddChild(attackTimer);
 		attackTimer.Timeout += attackDone;
-		attackTimer.OneShot = true;
 	}
 	
 	// UPDATES EVERY FRAME

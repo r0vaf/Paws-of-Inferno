@@ -7,10 +7,7 @@ public partial class PlayerLevelCharacter : LevelCharacter
 {
 	// CREATES FIELDS IN ENGINE & PULLS NODES FROM ENGINE
 	[Export] AnimatedSprite2D animatedSprite2D;
-	[Export] public Weapon MyWeapon1;
-	[Export] public Weapon MyWeapon2;
-	[Export] public Weapon MyWeapon3;
-	public Weapon[] MyWeapons = new Weapon[3];
+	[Export] public Weapon[] MyWeapons = new Weapon[3];
 	
 	//PRIVATE FIELDS
 	private int _currentLvl;
@@ -102,14 +99,14 @@ public partial class PlayerLevelCharacter : LevelCharacter
 		{
 			_currentDirection = dir.Y > 0 ? FacingDirection.DOWN : FacingDirection.UP;
 		}
-
+		
 		foreach (Weapon weapon in MyWeapons)
 		{
 			if (IsInstanceValid(weapon))
 			{
 				weapon.updateFaceDirection(_currentDirection);
 			}
-			else continue;
+			
 		}
 		
 	}

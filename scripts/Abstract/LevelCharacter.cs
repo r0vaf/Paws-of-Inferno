@@ -10,6 +10,7 @@ public abstract partial class LevelCharacter : CharacterBody2D, IDamageable {
     [Export] public int CurrentHealth { get; protected set; }
     [Export] public int MaxHealth{ get; protected set; }
     [Export] public float MovementSpeed{ get; protected set; }
+    [Export] public Team MyTeam{ get; protected set; }
     public bool Alive { get; protected set; } = true;
     
 

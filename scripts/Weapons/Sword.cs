@@ -19,7 +19,7 @@ public partial class Sword : Weapon
 
 
     private int _damageBonus;
-    public override void attack(int damageBonus, Node2D weilder)
+    public override void attack(int damageBonus, LevelCharacter weilder)
     {
         if(IsAttacking) return;
         
@@ -38,8 +38,12 @@ public partial class Sword : Weapon
             foreach( Node2D body in AttackRegion.GetOverlappingBodies())
             {
                 //GD.Print("Body");
-                if (body != this && !_attackedBodies.Contains(body) && (body is IDamageable e) && body != Wielder)
-                {
+                
+                if ((body != this && !_attackedBodies.Contains(body))  // if the body is not us and is not attacked before
+                    && (body is IDamageable e && body != Wielder) // and bosy is damageable and body is not the wielder of the weapon
+                    && (body is not LevelCharacter l || Wielder.MyTeam != l.MyTeam)) // and either body is not levelCharacter or is not on my team
+                // Only then will the damage be dealt
+                 {
                     GD.Print($"ATTACKED {e} - SWORD");
                     e.TakeDamage(Damage + _damageBonus, AttackType.SWORD);
                     _attackedBodies.Add(body);

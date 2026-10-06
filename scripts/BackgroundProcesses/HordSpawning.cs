@@ -3,7 +3,7 @@ namespace PawsofInferno.scripts;
 using System;
 using Godot;
 
-public partial class HordSpawning : Node {
+public partial class HordSpawning : Node2D {
 	
 	const bool DEBUG = true;
 
@@ -11,43 +11,59 @@ public partial class HordSpawning : Node {
 	[ExportSubgroup("Enemies")]
 	[Export] private PackedScene[] enemyScenes;
 
-	[ExportSubgroup("Wave Settings  ")]
-
-	[Export] private float[] waveRates = {1.0f, 1.2f, 1.5f, 1.8f, 2.0f};
-
-	/// 5 waves, increasing enemy spawn rate, each wave is one minute
-	/// 
-	/// 
+	[Export] private float DistanceFromPlayer;
 	
 	// This is technically a constant, but we are using Export to make it adjustable in the editor.
 	[Export] private int MAX_ENEMIES = 100;
 
-
-
 	private PlayerLevelCharacter playerCharacter;
-
-	private int _wave;
+	
 	private int _currentEnemies;
-
-
-	private float timer  = 0f;
-	private float spawnTimer = 5f;
+	
+	//Default spawn cooldown and spawn cooldown during wave
+	Timer spawnTimer = new  Timer(){OneShot = false};
+	[Export] private float SpawnCooldown;
+	[Export] private float WaveSpawnCd;
+	
+	// Wave timer, sets how much time is between waves and keeps track of that
+	Timer waveCDTimer = new Timer(){OneShot = false};
+	[Export] private float WaveCD;
+	
+	// Wave timer, how long does the wave last 
+	Timer waveRuntimeTimer = new Timer(){OneShot = false};
+	[Export] private float WaveRuntime;
 
 	public override void _Ready() {
 
 		// Get the player character from the scene tree.
 		// Please update if the name of the player character group changes.
 		playerCharacter = GetTree().GetFirstNodeInGroup("Player") as PlayerLevelCharacter;
+		
+		AddChild(spawnTimer);
+		AddChild(waveCDTimer);
+		AddChild(waveRuntimeTimer);
+		spawnTimer.Start(SpawnCooldown);
+		waveCDTimer.Start(WaveCD);
+		spawnTimer.Timeout += SpawnEnemy;
+		waveCDTimer.Timeout += startWave;
+		waveRuntimeTimer.Timeout += endWave;
 	}
 	
 
 	public override void _Process(double delta) {
-		timer += (float)delta;
+		
+	}
 
-		if (timer >= spawnTimer) {
-			timer -= spawnTimer;
-			SpawnEnemy();
-		}
+	private void startWave()
+	{
+		waveRuntimeTimer.Start(WaveRuntime);
+		spawnTimer.Start(WaveSpawnCd);
+	}
+
+	private void endWave()
+	{
+		waveCDTimer.Start(WaveCD);
+		spawnTimer.Start(SpawnCooldown);
 	}
 
 	private void SpawnEnemy() {
@@ -73,6 +89,7 @@ public partial class HordSpawning : Node {
 		var enemyScene = enemyScenes[GD.Randi() % enemyScenes.Length];
 		var enemyInstance = enemyScene.Instantiate() as Node2D;
 		if (enemyInstance != null) {
+			
 			if (DEBUG) { GD.Print("Spawning enemy instance: ", enemyInstance); }
 
 			// Configure the enemy instance before adding it to the scene.
@@ -84,11 +101,8 @@ public partial class HordSpawning : Node {
 			// Pick a random angle around the player.
 			float angle = (float)GD.RandRange(0, Math.Tau);
 
-			// set the distance from the player.
-			float distance = 500f;
-
 			// Converts the angle + distance into a position relative to the player.
-			Vector2 spawnOffset = new Vector2(Mathf.Cos(angle), Mathf.Sin(angle)) * distance;
+			Vector2 spawnOffset = new Vector2(Mathf.Cos(angle), Mathf.Sin(angle)) * DistanceFromPlayer;
 
 			// Spawn relative to the player.
 			enemyInstance.GlobalPosition = playerCharacter.GlobalPosition + spawnOffset;

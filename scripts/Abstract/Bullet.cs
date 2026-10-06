@@ -24,7 +24,10 @@ public partial class Bullet : Area2D
         Position += Velocity * (float)delta;
         foreach( Node2D body in GetOverlappingBodies())
         {
-            if (body != this && !_attackedBodies.Contains(body) && (body is IDamageable e) && body != MyWeapon.Wielder)
+            if ((body != this && !_attackedBodies.Contains(body))  // if the body is not us and is not attacked before
+                && (body is IDamageable e && body != MyWeapon.Wielder) // and bosy is damageable and body is not the wielder of the weapon
+                && (body is not LevelCharacter l || MyWeapon.Wielder.MyTeam != l.MyTeam)) // and either body is not levelCharacter or is not on my team
+                // Only then will the damage be dealt
             {
                 GD.Print($"ATTACKED {e} - BULLET");
                 e.TakeDamage(MyWeapon.Damage, AttackType.ARROW);
