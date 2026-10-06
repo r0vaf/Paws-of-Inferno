@@ -16,8 +16,6 @@ public partial class PlayerLevelCharacter : LevelCharacter
 	private float _currentXP;
 	[Export] private float _runningSpeed = 600f;
 	private bool _running;
-	private bool _attacking;
-	private bool _underAttack;
 	private FacingDirection _currentDirection;
 	
 	//CONSTANTS
@@ -39,6 +37,7 @@ public partial class PlayerLevelCharacter : LevelCharacter
 		_strength = 20;
 		CurrentHealth = MaxHealth;
 		Alive = true;
+		AddChild(damageTimer);
 	}
 	
 	// UPDATES EVERY FRAME
@@ -47,21 +46,15 @@ public partial class PlayerLevelCharacter : LevelCharacter
 	{
 		if (!Alive)
 		{
-			animatedSprite2D.Play(getDyingAnimation(_currentDirection));
 			return;
 		}
-
-		if (Alive && _underAttack)
+		
+		//if not taking damage, do walk animations
+		if (damageTimer.TimeLeft <= 0)
 		{
-			animatedSprite2D.Play(getHurtAnimation(_currentDirection));
+			playWalkAnimation(Velocity);
 		}
-
-		if (Input.IsActionJustPressed("attack") && !_attacking)
-		{
-			_attacking = true;
-			
-			animatedSprite2D.Play(getAttackAnimation(_currentDirection));
-		}
+		
 		processMovement();
 		MoveAndSlide();
 	}
@@ -71,19 +64,10 @@ public partial class PlayerLevelCharacter : LevelCharacter
 	// Reads input and sets velocity; while attacking, stands still and runs the attack check.
 	public void processMovement()
 	{
-		if (_attacking)
-		{
-			Velocity = Vector2.Zero;
-			attack();
-			return;
-		}
-	
 		Vector2 direction = Input.GetVector("left", "right", "up", "down");
 		_running = Input.IsActionPressed("sprint");
 	
 		Velocity = direction * (_running ? _runningSpeed : MovementSpeed);
-		playWalkAnimation(direction);
-		
 	}
 
 	//ANIMATION
@@ -143,42 +127,39 @@ public partial class PlayerLevelCharacter : LevelCharacter
 	// Subtracts health by damage type; kills the player if health would reach 0. Ignored if already dead.
 	public override bool TakeDamage(int amount, AttackType  type)
 	{
-		if (!Alive) return true;
+		if (!Alive || damageTimer.TimeLeft > 0) return false;
 
 		if (CurrentHealth - amount <= 0)
 		{
 			killPlayer();
-		}
-		else
-		{
-			
-			switch (type)
-			{
-				case AttackType.SWORD:
-					GD.Print("sword damaged -PLAYER");
-					GD.Print("damaging -PLAYER" + amount);
-					CurrentHealth -= amount;
-					_underAttack = true;
-					break;
-				case AttackType.ARROW:
-					GD.Print("arrow damaged - PLAYER");
-					GD.Print("damaging -PLAYER" + amount);
-					CurrentHealth -= amount;
-					_underAttack = true;
-					break;
-				case AttackType.MAGIC:
-					GD.Print("magic damaged - PLAYER");
-					GD.Print("damaging - PLAYER " + amount);
-					CurrentHealth -= amount;
-					_underAttack = true;
-					break;
-				default:
-					GD.Print("ERROR - PLAYER");
-					break;
-			}
+			return false;
 		}
 
-		return false;
+		switch (type)
+		{
+			case AttackType.SWORD:
+				GD.Print("sword damaged -PLAYER");
+				GD.Print("damaging -PLAYER" + amount);
+				CurrentHealth -= amount;
+				break;
+			case AttackType.ARROW:
+				GD.Print("arrow damaged - PLAYER");
+				GD.Print("damaging -PLAYER" + amount);
+				CurrentHealth -= amount;
+				break;
+			case AttackType.MAGIC:
+				GD.Print("magic damaged - PLAYER");
+				GD.Print("damaging - PLAYER " + amount);
+				CurrentHealth -= amount;
+				break;
+			default:
+				GD.Print("ERROR - PLAYER");
+				break;
+		}
+		damageTimer.Start(0.5f);
+		animatedSprite2D.Play(getHurtAnimation(_currentDirection));
+		animatedSprite2D.SetFrame(0);
+		return true;
 	}
 	
 	// Marks the player dead and stops movement (game over hook goes here).
@@ -187,6 +168,7 @@ public partial class PlayerLevelCharacter : LevelCharacter
 		Alive = false;
 		CurrentHealth = 0;
 		Velocity = Vector2.Zero;
+		animatedSprite2D.Play(getDyingAnimation(_currentDirection));
 		GD.Print("killed, Game Over - PLAYER");
 	}
 	
@@ -206,13 +188,5 @@ public partial class PlayerLevelCharacter : LevelCharacter
 		}
 	}
 	
-	// Ends the attack and resets the hit list; meant to be called when the attack animation finishes.
-	public void attackDone()
-	{
-		_attacking = false;
-		if (IsInstanceValid(MyWeapon))
-		{
-			MyWeapon.attackFinished();
-		}
-	}
+	private Timer damageTimer = new(){OneShot = true};
 }
