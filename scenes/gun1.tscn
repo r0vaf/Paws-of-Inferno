@@ -70,7 +70,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_bxus0")
 }],
-"loop": 0,
+"loop": 1,
 "name": &"idle",
 "speed": 5.0
 }]
@@ -82,8 +82,10 @@ radius = 50.0
 script = ExtResource("1_bp2gb")
 Bullet = ExtResource("2_p33w7")
 TriggerArea = NodePath("TriggerArea")
-lifetimeBullet = 3.0
 BulletOrigin = NodePath("pivot/BulletOrigin")
+TriggerRadius = 100.0
+LifetimeBullet = 3.0
+BulletSpeed = 600.0
 AttackDuration = 2
 Damage = 4
 MyAttackType = 1
@@ -97,6 +99,7 @@ position = Vector2(24, 0)
 position = Vector2(24, 0)
 sprite_frames = SubResource("SpriteFrames_vcqtk")
 animation = &"idle"
+autoplay = "idle"
 frame = 8
 frame_progress = 1.0
 

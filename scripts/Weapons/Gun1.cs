@@ -7,8 +7,10 @@ public partial class Gun1 : Weapon
 {
     [Export] private PackedScene Bullet;
     [Export] private Area2D TriggerArea;
-    [Export] private float lifetimeBullet;
     [Export] private Node2D BulletOrigin;
+    [Export] private float TriggerRadius;
+    [Export] private float LifetimeBullet;
+    [Export] private float BulletSpeed;
     private Node2D _target;
 
     public override void _PhysicsProcess(double delta)
@@ -24,8 +26,14 @@ public partial class Gun1 : Weapon
     {
         AddChild(DurationTimer);
         DurationTimer.Timeout += attackFinished;
+
+        if (TriggerArea.GetNode<CollisionShape2D>("CollisionShape2D").Shape is CircleShape2D circle)
+            circle.Radius = TriggerRadius;
+
         base._Ready();
     }
+    
+    
     
     public override void attack(int damageBonus, Node2D weilder)
     {
@@ -34,12 +42,13 @@ public partial class Gun1 : Weapon
         if (_target == null) return;
         
         var b = Bullet.Instantiate() as Bullet;
-        GetTree().GetRoot().AddChild(b);
-        b.LifeTime = lifetimeBullet;
-        b.GlobalPosition = BulletOrigin.GlobalPosition;
+        b.LifeTime = LifetimeBullet;
         b.MyWeapon =  this;
         b.Velocity = (_target.GlobalPosition - GlobalPosition).Normalized();
-        b.Velocity *= 300;
+        b.Velocity *= BulletSpeed;
+        GetTree().GetRoot().AddChild(b);
+        b.GlobalPosition = BulletOrigin.GlobalPosition;
+        
         
         DurationTimer.Start(AttackDuration);
         IsAttacking = true;
