@@ -1,11 +1,13 @@
 [gd_scene format=3 uid="uid://bm718uc128ude"]
 
 [ext_resource type="PackedScene" uid="uid://bjc35tilmd1oa" path="res://scenes/playerCharacter.tscn" id="1_f6nu1"]
+[ext_resource type="Script" uid="uid://b0fudk0k861wr" path="res://scripts/Levels/NormalDifficulty.cs" id="1_pagtr"]
 [ext_resource type="PackedScene" uid="uid://c2oljymgukwpn" path="res://scenes/gun1.tscn" id="2_pagtr"]
 [ext_resource type="Script" uid="uid://dphelur65e1nq" path="res://scripts/BackgroundProcesses/HordSpawning.cs" id="3_yc8sf"]
 [ext_resource type="PackedScene" uid="uid://mu0lva808rfu" path="res://scenes/greenEnemy.tscn" id="4_iw6lr"]
 
 [node name="Main" type="Node2D" unique_id=839167982]
+script = ExtResource("1_pagtr")
 
 [node name="PlayerCharacter" parent="." unique_id=153213945 node_paths=PackedStringArray("MyWeapons") instance=ExtResource("1_f6nu1")]
 MyWeapons = [NodePath("Gun1"), null, null]
