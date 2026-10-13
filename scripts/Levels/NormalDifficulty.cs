@@ -1,6 +1,7 @@
 using Godot;
 using System;
+namespace PawsofInferno.scripts;
 
-public partial class NormalDifficulty : Node2D
+public partial class NormalDifficulty : BaseLevel
 {
 }

@@ -5,9 +5,14 @@
 [ext_resource type="PackedScene" uid="uid://c2oljymgukwpn" path="res://scenes/gun1.tscn" id="2_f4bko"]
 [ext_resource type="Script" uid="uid://dphelur65e1nq" path="res://scripts/BackgroundProcesses/HordSpawning.cs" id="3_qmv6j"]
 [ext_resource type="PackedScene" uid="uid://mu0lva808rfu" path="res://scenes/greenEnemy.tscn" id="4_yfxqf"]
+[ext_resource type="PackedScene" uid="uid://1ynmrpbtmj0h" path="res://scenes/gameOver.tscn" id="6_qmv6j"]
+[ext_resource type="PackedScene" uid="uid://caxvfashu20e0" path="res://scenes/in_game_ui.tscn" id="7_yfxqf"]
 
-[node name="Main" type="Node2D" unique_id=839167982]
+[node name="Main" type="Node2D" unique_id=839167982 node_paths=PackedStringArray("Player", "EndScreen")]
+process_mode = 1
 script = ExtResource("1_f4bko")
+Player = NodePath("PlayerCharacter")
+EndScreen = NodePath("CanvasLayer/GameOver")
 
 [node name="PlayerCharacter" parent="." unique_id=153213945 node_paths=PackedStringArray("MyWeapons") instance=ExtResource("1_17sqj")]
 MyWeapons = [NodePath("Gun1"), null, null]
@@ -27,3 +32,10 @@ SpawnCooldown = 2.0
 WaveSpawnCd = 1.0
 WaveCD = 5.0
 WaveRuntime = 5.0
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=757576710]
+
+[node name="inGameUI" parent="CanvasLayer" unique_id=9237127 instance=ExtResource("7_yfxqf")]
+
+[node name="GameOver" parent="CanvasLayer" unique_id=663658846 instance=ExtResource("6_qmv6j")]
+visible = false

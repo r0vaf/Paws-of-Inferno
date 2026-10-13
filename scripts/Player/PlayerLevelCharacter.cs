@@ -113,6 +113,16 @@ public partial class PlayerLevelCharacter : LevelCharacter
 
 	// HEALTH
 
+	public bool isAlive()
+	{
+		if (CurrentHealth > 0)
+		{
+			return true;
+		}
+
+		return false;
+	}
+
 	// Restores health, capped at MAX_HEALTH.
 	public void heal(int amount)
 	{
@@ -175,6 +185,7 @@ public partial class PlayerLevelCharacter : LevelCharacter
 		Velocity = Vector2.Zero;
 		animatedSprite2D.Play(getDyingAnimation(_currentDirection));
 		GD.Print("killed, Game Over - PLAYER");
+		onDied?.Invoke();
 	}
 	
 	//INTERACTIONS

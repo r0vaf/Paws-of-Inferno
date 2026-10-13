@@ -1,3 +1,4 @@
+using System;
 using Godot;
 
 namespace PawsofInferno.scripts;
@@ -12,6 +13,7 @@ public abstract partial class LevelCharacter : CharacterBody2D, IDamageable {
     [Export] public float MovementSpeed{ get; protected set; }
     [Export] public Team MyTeam{ get; protected set; }
     public bool Alive { get; protected set; } = true;
+    public Action onDied;
     
 
     public virtual bool TakeDamage(int damage, AttackType type) {
@@ -24,4 +26,6 @@ public abstract partial class LevelCharacter : CharacterBody2D, IDamageable {
         if (CurrentHealth <= 0) {CurrentHealth = 0; return true;}
         return false;
     }
+
+    
 }
