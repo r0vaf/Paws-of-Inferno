@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://caxvfashu20e0"]
+
+[ext_resource type="Script" uid="uid://bfbh32hqubntj" path="res://scripts/UI/InGameUi.cs" id="1_kplmn"]
+[ext_resource type="PackedScene" uid="uid://gfnmel8wt8ty" path="res://scenes/pauseMenu.tscn" id="2_fnge6"]
+
+[node name="inGameUI" type="Control" unique_id=9237127 node_paths=PackedStringArray("PauseButton", "pauseMenu")]
+process_mode = 3
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_kplmn")
+PauseButton = NodePath("PauseButton")
+pauseMenu = NodePath("PauseMenu")
+
+[node name="PauseButton" type="Button" parent="." unique_id=834132079]
+layout_mode = 0
+offset_right = 8.0
+offset_bottom = 8.0
+text = "Pause"
+
+[node name="PauseMenu" parent="." unique_id=1258699784 instance=ExtResource("2_fnge6")]
+visible = false
+layout_mode = 1

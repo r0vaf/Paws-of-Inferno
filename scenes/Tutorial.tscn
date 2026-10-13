@@ -1,0 +1,40 @@
+[gd_scene format=3 uid="uid://ce4px70uc0xf5"]
+
+[ext_resource type="Script" uid="uid://dhm2elc8mc0p7" path="res://scripts/Levels/Tutorial.cs" id="1_288ch"]
+[ext_resource type="PackedScene" uid="uid://bjc35tilmd1oa" path="res://scenes/playerCharacter.tscn" id="1_ebau5"]
+[ext_resource type="PackedScene" uid="uid://c2oljymgukwpn" path="res://scenes/gun1.tscn" id="2_288ch"]
+[ext_resource type="Script" uid="uid://dphelur65e1nq" path="res://scripts/BackgroundProcesses/HordSpawning.cs" id="3_twv1b"]
+[ext_resource type="PackedScene" uid="uid://caxvfashu20e0" path="res://scenes/in_game_ui.tscn" id="3_y0w3d"]
+[ext_resource type="PackedScene" uid="uid://mu0lva808rfu" path="res://scenes/greenEnemy.tscn" id="4_y0w3d"]
+[ext_resource type="PackedScene" uid="uid://1ynmrpbtmj0h" path="res://scenes/gameOver.tscn" id="6_twv1b"]
+
+[node name="Main" type="Node2D" unique_id=839167982 node_paths=PackedStringArray("Player", "EndScreen")]
+script = ExtResource("1_288ch")
+Player = NodePath("PlayerCharacter")
+EndScreen = NodePath("CanvasLayer/GameOver")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1457141418]
+
+[node name="GameOver" parent="CanvasLayer" unique_id=663658846 instance=ExtResource("6_twv1b")]
+visible = false
+
+[node name="inGameUI" parent="CanvasLayer" unique_id=9237127 instance=ExtResource("3_y0w3d")]
+
+[node name="PlayerCharacter" parent="." unique_id=153213945 node_paths=PackedStringArray("MyWeapons") instance=ExtResource("1_ebau5")]
+MyWeapons = [NodePath("Gun1"), null, null]
+CurrentHealth = 10
+
+[node name="Gun1" parent="PlayerCharacter" unique_id=2019252556 node_paths=PackedStringArray("Wielder") instance=ExtResource("2_288ch")]
+AttackDuration = 0.0
+Wielder = NodePath("..")
+
+[node name="Camera2D" type="Camera2D" parent="PlayerCharacter" unique_id=1927034563]
+
+[node name="HordSpawner" type="Node2D" parent="." unique_id=1757758034]
+script = ExtResource("3_twv1b")
+enemyScenes = Array[PackedScene]([ExtResource("4_y0w3d")])
+DistanceFromPlayer = 200.0
+SpawnCooldown = 2.0
+WaveSpawnCd = 1.0
+WaveCD = 5.0
+WaveRuntime = 5.0

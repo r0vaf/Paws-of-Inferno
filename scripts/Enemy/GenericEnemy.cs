@@ -201,6 +201,7 @@ public partial class GenericEnemy: LevelCharacter
 		Alive = false;
 		CurrentHealth = 0;
 		GD.Print($"killed {((Node)this).Name} - ENEMY");
+		onDied?.Invoke();
 		QueueFree();
 	}
 	
