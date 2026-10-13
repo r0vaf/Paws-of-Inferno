@@ -20,8 +20,15 @@ grow_horizontal = 2
 grow_vertical = 2
 
 [node name="VBoxContainer" type="VBoxContainer" parent="CenterContainer" unique_id=1391466348]
+custom_minimum_size = Vector2(300, 400)
 layout_mode = 2
 
-[node name="Label" type="Label" parent="CenterContainer/VBoxContainer" unique_id=2092692997]
+[node name="VBoxContainer" type="VBoxContainer" parent="CenterContainer/VBoxContainer" unique_id=1187196149]
 layout_mode = 2
-text = "Sound"
+
+[node name="SLabel" type="Label" parent="CenterContainer/VBoxContainer/VBoxContainer" unique_id=2092692997]
+layout_mode = 2
+text = "Volume"
+
+[node name="S Slider" type="HSlider" parent="CenterContainer/VBoxContainer/VBoxContainer" unique_id=93443356]
+layout_mode = 2
