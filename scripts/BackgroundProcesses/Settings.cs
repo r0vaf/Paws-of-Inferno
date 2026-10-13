@@ -10,9 +10,9 @@ public partial class Settings : Control
         
     }
 
-    public double Volume()
-    {
-        return Convert.ToDouble(VolumeSlider.Value);
-    }
+    // public double Volume()
+    // {
+    //     return Convert.ToDouble(VolumeSlider.Value);
+    // }
 }
 
