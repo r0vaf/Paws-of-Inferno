@@ -1115,7 +1115,7 @@ animations = [{
 size = Vector2(16.5, 23)
 
 [node name="PlayerCharacter" type="CharacterBody2D" unique_id=153213945 node_paths=PackedStringArray("animatedSprite2D") groups=["Player"]]
-scale = Vector2(4, 4)
+scale = Vector2(2, 2)
 script = ExtResource("1_2jmuu")
 animatedSprite2D = NodePath("AnimatedSprite2D")
 EntityName = "Name"

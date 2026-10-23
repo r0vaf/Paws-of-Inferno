@@ -95,8 +95,8 @@ public partial class HordSpawning : Node2D {
 			// Configure the enemy instance before adding it to the scene.
 			AddChild(enemyInstance);
 
-			// Increase the size of the enemy x4.
-			enemyInstance.Scale *= 4;
+			// Increase the size of the enemy x2.
+			enemyInstance.Scale *= 2;  
 
 			// Pick a random angle around the player.
 			float angle = (float)GD.RandRange(0, Math.Tau);
