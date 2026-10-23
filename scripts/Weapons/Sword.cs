@@ -7,12 +7,14 @@ public partial class Sword : Weapon
 {
     [Export] public Area2D AttackRegion;
     private List<Node2D> _attackedBodies = new List<Node2D>();
-
-
+    [Export] private AnimatedSprite2D sprite;
+    [Export] private CollisionShape2D shape;
     private Timer DurationTimer = new(){OneShot = true};
+    
     public override void _Ready()
     {
         AddChild(DurationTimer);
+        _AttackRegionOffset = AttackRegion.Position;
         DurationTimer.Timeout += attackFinished;
         base._Ready();
     }
@@ -22,12 +24,12 @@ public partial class Sword : Weapon
     public override void attack(int damageBonus, LevelCharacter weilder)
     {
         if(IsAttacking) return;
-        
+        Wielder = weilder;
         DurationTimer.Start(AttackDuration);
         IsAttacking = true;
         //GD.Print("Attacking Test Passed");
         _damageBonus = damageBonus;
-        Wielder = weilder;
+        
     }
 
     public override void _PhysicsProcess(double delta)
@@ -68,15 +70,23 @@ public partial class Sword : Weapon
         {
             case FacingDirection.LEFT:
                 AttackRegion.Position = new Vector2(-x, y);
+                sprite.Rotation = (new Vector2(-x, y)).Angle();
+                shape.Rotation = Mathf.DegToRad(180);
                 break;
             case FacingDirection.RIGHT:
                 AttackRegion.Position = new Vector2(x, y);
+                sprite.Rotation = (new Vector2(x, y)).Angle();
+                shape.Rotation = Mathf.DegToRad(0);
                 break;
             case FacingDirection.UP:
                 AttackRegion.Position = new Vector2(y, -x);
+                sprite.Rotation = (new Vector2(y, -x)).Angle();
+                shape.Rotation = Mathf.DegToRad(90);
                 break;
             case FacingDirection.DOWN:
                 AttackRegion.Position = new Vector2(-y, x);
+                sprite.Rotation = (new Vector2(-y, x)).Angle();
+                shape.Rotation = Mathf.DegToRad(-90);
                 break;
         }
     }

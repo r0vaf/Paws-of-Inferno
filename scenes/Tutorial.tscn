@@ -7,6 +7,7 @@
 [ext_resource type="PackedScene" uid="uid://caxvfashu20e0" path="res://scenes/in_game_ui.tscn" id="3_y0w3d"]
 [ext_resource type="PackedScene" uid="uid://mu0lva808rfu" path="res://scenes/greenEnemy.tscn" id="4_y0w3d"]
 [ext_resource type="PackedScene" uid="uid://1ynmrpbtmj0h" path="res://scenes/gameOver.tscn" id="6_twv1b"]
+[ext_resource type="PackedScene" uid="uid://dthgmrii1bmxg" path="res://scenes/sword.tscn" id="6_u5f0c"]
 
 [node name="Main" type="Node2D" unique_id=839167982 node_paths=PackedStringArray("Player", "EndScreen")]
 script = ExtResource("1_288ch")
@@ -21,7 +22,7 @@ visible = false
 [node name="inGameUI" parent="CanvasLayer" unique_id=9237127 instance=ExtResource("3_y0w3d")]
 
 [node name="PlayerCharacter" parent="." unique_id=153213945 node_paths=PackedStringArray("MyWeapons") instance=ExtResource("1_ebau5")]
-MyWeapons = [NodePath("Gun1"), null, null]
+MyWeapons = [NodePath("Gun1"), NodePath("Sword"), null]
 CurrentHealth = 10
 
 [node name="Gun1" parent="PlayerCharacter" unique_id=2019252556 node_paths=PackedStringArray("Wielder") instance=ExtResource("2_288ch")]
@@ -29,6 +30,9 @@ AttackDuration = 0.0
 Wielder = NodePath("..")
 
 [node name="Camera2D" type="Camera2D" parent="PlayerCharacter" unique_id=1927034563]
+
+[node name="Sword" parent="PlayerCharacter" unique_id=408896033 node_paths=PackedStringArray("Wielder") instance=ExtResource("6_u5f0c")]
+Wielder = NodePath("..")
 
 [node name="HordSpawner" type="Node2D" parent="." unique_id=1757758034]
 script = ExtResource("3_twv1b")

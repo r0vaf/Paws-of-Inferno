@@ -191,7 +191,8 @@ public partial class GenericEnemy: LevelCharacter
 					break;
 			}
 		}
-
+		animatedSprite2D.Play(getHurtAnimation(_currentDirection));
+		animatedSprite2D.SetFrame(0);
 		return true;
 	}
 	

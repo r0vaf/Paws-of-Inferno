@@ -16,7 +16,6 @@ public partial class PlayerLevelCharacter : LevelCharacter
 	private float _currentXP;
 	[Export] private float _runningSpeed = 600f;
 	private bool _running;
-	private FacingDirection _currentDirection;
 	
 	//CONSTANTS
 	private const int MAX_LEVEL = 100;
@@ -77,11 +76,11 @@ public partial class PlayerLevelCharacter : LevelCharacter
 		updateFacing(dir);
 		if (dir.Length() == 0)
 		{
-			animatedSprite2D.Play( getIdleAnimation(_currentDirection));
+			animatedSprite2D.Play( getIdleAnimation(CurrentDirection));
 		}
 		else
 		{
-			var anim = _running ? getRunAnimation(_currentDirection) : getWalkAnimation(_currentDirection);
+			var anim = _running ? getRunAnimation(CurrentDirection) : getWalkAnimation(CurrentDirection);
 			animatedSprite2D.Play(anim);
 		}
 	}
@@ -93,18 +92,18 @@ public partial class PlayerLevelCharacter : LevelCharacter
 
 		if (Mathf.Abs(dir.X) >= Mathf.Abs(dir.Y))
 		{
-			_currentDirection = dir.X > 0 ? FacingDirection.RIGHT : FacingDirection.LEFT;
+			CurrentDirection = dir.X > 0 ? FacingDirection.RIGHT : FacingDirection.LEFT;
 		}
 		else
 		{
-			_currentDirection = dir.Y > 0 ? FacingDirection.DOWN : FacingDirection.UP;
+			CurrentDirection = dir.Y > 0 ? FacingDirection.DOWN : FacingDirection.UP;
 		}
 		
 		foreach (Weapon weapon in MyWeapons)
 		{
 			if (IsInstanceValid(weapon))
 			{
-				weapon.updateFaceDirection(_currentDirection);
+				weapon.updateFaceDirection(CurrentDirection);
 			}
 			
 		}
@@ -172,7 +171,7 @@ public partial class PlayerLevelCharacter : LevelCharacter
 				break;
 		}
 		damageTimer.Start(0.5f);
-		animatedSprite2D.Play(getHurtAnimation(_currentDirection));
+		animatedSprite2D.Play(getHurtAnimation(CurrentDirection));
 		animatedSprite2D.SetFrame(0);
 		return true;
 	}
@@ -183,7 +182,7 @@ public partial class PlayerLevelCharacter : LevelCharacter
 		Alive = false;
 		CurrentHealth = 0;
 		Velocity = Vector2.Zero;
-		animatedSprite2D.Play(getDyingAnimation(_currentDirection));
+		animatedSprite2D.Play(getDyingAnimation(CurrentDirection));
 		GD.Print("killed, Game Over - PLAYER");
 		onDied?.Invoke();
 	}
