@@ -630,7 +630,7 @@ animations = [{
 }]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_vcqtk"]
-size = Vector2(13, 17)
+size = Vector2(19, 35.5)
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_vcqtk"]
 radius = 175.0
@@ -649,13 +649,14 @@ MovementSpeed = 100.0
 MyTeam = 1
 
 [node name="Sword" parent="." unique_id=408896033 instance=ExtResource("2_5l12y")]
+visible = false
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=41102188]
 sprite_frames = SubResource("SpriteFrames_vcqtk")
 animation = &"hurt_right"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1173675261]
-position = Vector2(1.5, -1.5)
+position = Vector2(-0.5, 4.75)
 shape = SubResource("RectangleShape2D_vcqtk")
 
 [node name="sight" type="Area2D" parent="." unique_id=257478253]
