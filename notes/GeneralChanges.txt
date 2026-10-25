@@ -1,0 +1,4 @@
+We need to move the player damage to the player itself 
+as having every enemy attack will cause more lag.
+If the player just detects when an enemy is in range and damages, 
+it would be better.

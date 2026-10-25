@@ -8,6 +8,8 @@
 [ext_resource type="PackedScene" uid="uid://mu0lva808rfu" path="res://scenes/greenEnemy.tscn" id="4_yfxqf"]
 [ext_resource type="PackedScene" uid="uid://1ynmrpbtmj0h" path="res://scenes/gameOver.tscn" id="6_qmv6j"]
 [ext_resource type="PackedScene" uid="uid://caxvfashu20e0" path="res://scenes/in_game_ui.tscn" id="7_yfxqf"]
+[ext_resource type="Script" uid="uid://bsuyh0a7goi1f" path="res://scripts/Puzzles/PuzzleDefeatX.cs" id="9_7gh2o"]
+[ext_resource type="Texture2D" uid="uid://bg6jr67qked7o" path="res://assets/PlaceHolders/PlaceHolderEventSurvive.png" id="10_0f08f"]
 
 [node name="Main" type="Node2D" unique_id=839167982 node_paths=PackedStringArray("Player", "EndScreen")]
 process_mode = 1
@@ -21,9 +23,11 @@ CurrentHealth = 10
 MovementSpeed = 250.0
 
 [node name="Sword" parent="PlayerCharacter" unique_id=408896033 node_paths=PackedStringArray("Wielder") instance=ExtResource("3_jap1b")]
+visible = false
 Wielder = NodePath("..")
 
 [node name="Gun1" parent="PlayerCharacter" unique_id=2019252556 node_paths=PackedStringArray("Wielder") instance=ExtResource("2_f4bko")]
+TriggerRadius = 200.0
 AttackDuration = 0.0
 Wielder = NodePath("..")
 
@@ -44,3 +48,13 @@ WaveRuntime = 10.0
 
 [node name="GameOver" parent="CanvasLayer" unique_id=663658846 instance=ExtResource("6_qmv6j")]
 visible = false
+
+[node name="PuzzleNode(DefeatX)" type="Area2D" parent="." unique_id=1410995681]
+script = ExtResource("9_7gh2o")
+distanceRequired = 1000.0
+enemiesRequired = 2
+
+[node name="Sprite2D" type="Sprite2D" parent="PuzzleNode(DefeatX)" unique_id=1039490318]
+position = Vector2(629, -306)
+scale = Vector2(2, 2)
+texture = ExtResource("10_0f08f")
