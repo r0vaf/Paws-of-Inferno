@@ -17,6 +17,8 @@ public partial class PlayerLevelCharacter : LevelCharacter
 	[Export] private float _runningSpeed = 600f;
 	private bool _running;
 	
+	public event System.Action EnemyKilled;
+
 	//CONSTANTS
 	private const int MAX_LEVEL = 100;
 	
@@ -206,6 +208,17 @@ public partial class PlayerLevelCharacter : LevelCharacter
 			else continue;
 		}
 		
+	}
+
+	public void RegisterEnemyKill()
+	{
+
+		// We can put EXP gain logic here.
+
+		// Sending signal to the puzzles that require enemies to be killed.
+		EnemyKilled?.Invoke();
+
+		// - Matthew Houle [0461754]
 	}
 	
 	private Timer damageTimer = new(){OneShot = true};

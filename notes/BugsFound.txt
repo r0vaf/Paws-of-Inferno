@@ -1,0 +1,2 @@
+The gun is not shooting the enemy but shooting slightly off.
+There was one instance of an enemy not clearing after being defeated.

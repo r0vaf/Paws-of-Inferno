@@ -24,6 +24,7 @@ public partial class GenericEnemy: LevelCharacter
 	private List<Node2D> _attackedBodies = new List<Node2D>();
 	private State _currentState;
 	
+
 	//CONSTANTS
 	private const int MAX_LEVEL = 100;
 
@@ -203,6 +204,12 @@ public partial class GenericEnemy: LevelCharacter
 		CurrentHealth = 0;
 		GD.Print($"killed {((Node)this).Name} - ENEMY");
 		onDied?.Invoke();
+
+		// Sending an event to the player that an enemy has been killed.
+		// This will be used for puzzles and exp tracking. - Matthew Houle [0461754]
+		var player = GetTree().GetFirstNodeInGroup("Player") as PlayerLevelCharacter;
+		player?.RegisterEnemyKill();
+
 		QueueFree();
 	}
 	

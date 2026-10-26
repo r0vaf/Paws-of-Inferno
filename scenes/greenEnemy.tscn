@@ -649,7 +649,6 @@ MovementSpeed = 100.0
 MyTeam = 1
 
 [node name="Sword" parent="." unique_id=408896033 instance=ExtResource("2_5l12y")]
-visible = false
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=41102188]
 sprite_frames = SubResource("SpriteFrames_vcqtk")
