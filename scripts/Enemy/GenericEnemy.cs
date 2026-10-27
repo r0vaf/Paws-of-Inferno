@@ -160,13 +160,13 @@ public partial class GenericEnemy: LevelCharacter
 	}
 
 	// Subtracts health by damage type; kills the enemy if health would reach 0. Ignored if already dead.
-	public override bool TakeDamage(int amount, AttackType  type)
+	public override bool TakeDamage(int amount, AttackType  type, LevelCharacter attacker = null)
 	{
 		if (!Alive) return false; 
 
 		if (CurrentHealth - amount <= 0)
 		{
-			killEnemy();
+			killEnemy(attacker);
 		}
 		else
 		{
@@ -198,7 +198,7 @@ public partial class GenericEnemy: LevelCharacter
 	}
 	
 	// Marks the enemy dead and removes it from the scene.
-	public void killEnemy()
+	public void killEnemy(LevelCharacter attacker)
 	{
 		Alive = false;
 		CurrentHealth = 0;
@@ -207,8 +207,7 @@ public partial class GenericEnemy: LevelCharacter
 
 		// Sending an event to the player that an enemy has been killed.
 		// This will be used for puzzles and exp tracking. - Matthew Houle [0461754]
-		var player = GetTree().GetFirstNodeInGroup("Player") as PlayerLevelCharacter;
-		player?.RegisterEnemyKill();
+		attacker?.RegisterKill(this);
 
 		QueueFree();
 	}

@@ -17,8 +17,6 @@ public partial class PlayerLevelCharacter : LevelCharacter
 	[Export] private float _runningSpeed = 600f;
 	private bool _running;
 	
-	public event System.Action EnemyKilled;
-
 	//CONSTANTS
 	private const int MAX_LEVEL = 100;
 	
@@ -141,13 +139,13 @@ public partial class PlayerLevelCharacter : LevelCharacter
 	}
 
 	// Subtracts health by damage type; kills the player if health would reach 0. Ignored if already dead.
-	public override bool TakeDamage(int amount, AttackType  type)
+	public override bool TakeDamage(int amount, AttackType  type, LevelCharacter attacker = null)
 	{
 		if (!Alive || damageTimer.TimeLeft > 0) return false;
 
 		if (CurrentHealth - amount <= 0)
 		{
-			killPlayer();
+			killPlayer(attacker);
 			return false;
 		}
 
@@ -179,13 +177,17 @@ public partial class PlayerLevelCharacter : LevelCharacter
 	}
 	
 	// Marks the player dead and stops movement (game over hook goes here).
-	public void killPlayer()
+	public void killPlayer(LevelCharacter attacker = null)
 	{
 		Alive = false;
 		CurrentHealth = 0;
 		Velocity = Vector2.Zero;
 		animatedSprite2D.Play(getDyingAnimation(CurrentDirection));
 		GD.Print("killed, Game Over - PLAYER");
+		if (attacker != null)
+		{
+			GD.Print($"Killed by {attacker.Name}");
+		}
 		onDied?.Invoke();
 	}
 	
@@ -210,13 +212,13 @@ public partial class PlayerLevelCharacter : LevelCharacter
 		
 	}
 
-	public void RegisterEnemyKill()
+	public override void RegisterKill(LevelCharacter other)
 	{
 
 		// We can put EXP gain logic here.
 
 		// Sending signal to the puzzles that require enemies to be killed.
-		EnemyKilled?.Invoke();
+		base.onKilledOtherCharacter(other);
 
 		// - Matthew Houle [0461754]
 	}

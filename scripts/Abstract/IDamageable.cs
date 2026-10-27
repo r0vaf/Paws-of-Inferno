@@ -4,5 +4,5 @@ namespace PawsofInferno.scripts;
 //eg: walls, chests, whatever
 public interface IDamageable
 {
-    public bool TakeDamage(int damage, AttackType damageType);
+    public bool TakeDamage(int damage, AttackType damageType, LevelCharacter attacker = null);
 }

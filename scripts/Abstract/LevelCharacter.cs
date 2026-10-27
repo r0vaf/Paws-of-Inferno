@@ -16,9 +16,16 @@ public abstract partial class LevelCharacter : CharacterBody2D, IDamageable {
     public FacingDirection CurrentDirection { get; protected set; }
     public bool Alive { get; protected set; } = true;
     public Action onDied;
+
+    public Action<LevelCharacter> onKilledOtherCharacter;
+
+    public virtual void RegisterKill(LevelCharacter other)
+    {
+        onKilledOtherCharacter?.Invoke(other);
+    }
     
 
-    public virtual bool TakeDamage(int damage, AttackType type) {
+    public virtual bool TakeDamage(int damage, AttackType type, LevelCharacter attacker = null) {
         // If the entity is invincible, it cannot take damage.
         // Returns if entity has died as a result of this damage.
         if (CurrentHealth == -1) {return false;}
