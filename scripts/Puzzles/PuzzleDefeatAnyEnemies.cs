@@ -11,11 +11,11 @@ public partial class PuzzleDefeatAnyEnemies : Area2D {
     private int _enemiesDefeated;
     
     // Grabs the player from the scene
-    private PlayerLevelCharacter player;
+    private PlayerCharacter player;
 
     public override void _Ready() {
 
-        player = GetTree().GetFirstNodeInGroup("Player") as PlayerLevelCharacter;
+        player = GetTree().GetFirstNodeInGroup("Player") as PlayerCharacter;
         player?.onKilledOtherCharacter += OnEnemyKilled;
     }
 
@@ -27,7 +27,7 @@ public partial class PuzzleDefeatAnyEnemies : Area2D {
     //we may complete the objective multiple times in a single frame,
     //we only want to give any potential award once
     private bool _awardGiven;
-    private void OnEnemyKilled(LevelCharacter other)
+    private void OnEnemyKilled(CharacterTemplate other)
     {
         if (!IsPlayerNearby || _awardGiven) return;
         

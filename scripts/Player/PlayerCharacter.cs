@@ -1,7 +1,8 @@
 namespace PawsofInferno.scripts;
 
+using System;
 using Godot;
-using System.Collections.Generic;
+
 
 public partial class PlayerCharacter : CharacterTemplate
 {
@@ -9,7 +10,7 @@ public partial class PlayerCharacter : CharacterTemplate
     // CREATES FIELDS IN ENGINE & PULLS NODES FROM ENGINE
     [ExportGroup ("Imports")]
     [Export] AnimatedSprite2D animatedSprite2D;
-	[Export] public Weapon[] MyWeapons = new Weapon[3];
+	[Export] public WeaponTemplate[] MyWeapons = new WeaponTemplate[3];
 
     // Player Leveling Attributes
     private int _currentLevel;
@@ -39,6 +40,8 @@ public partial class PlayerCharacter : CharacterTemplate
 
         _currentStrength = BaseStrength;
 
+		MyTeam = Team.PLAYER;
+
         AddChild(damageTimer);
     }
 
@@ -49,7 +52,7 @@ public partial class PlayerCharacter : CharacterTemplate
 
         // If not taking damage, play walk animations based on velocity.
         if (damageTimer.TimeLeft <= 0)
-        { playerWalkAnimation(Velocity); }
+        { playWalkAnimation(Velocity); }
 
         processMovement();
         MoveAndSlide();
@@ -67,7 +70,7 @@ public partial class PlayerCharacter : CharacterTemplate
 
     // ANIMATION
     // Updates facing from input and plays idle / walk / run animation.
-    public void playerWalkAnimation(Vector2 dir)
+    public void playWalkAnimation(Vector2 dir)
 	{
 		updateFacing(dir);
 		if (dir.Length() == 0)
@@ -89,7 +92,7 @@ public partial class PlayerCharacter : CharacterTemplate
 		else
 		{ CurrentDirection = dir.Y > 0 ? FacingDirection.DOWN : FacingDirection.UP; }
 		
-		foreach (Weapon weapon in MyWeapons)
+		foreach (WeaponTemplate weapon in MyWeapons)
 		{
 			if (IsInstanceValid(weapon))
 			{ weapon.updateFaceDirection(CurrentDirection); }	
@@ -108,7 +111,7 @@ public partial class PlayerCharacter : CharacterTemplate
         if (!Alive) {return;}
         
         // If the player is already at max health, do not heal.
-		if (_currentHealth + amount >= MaxHealth)
+		if (_currentHealth + amount >= _currentMaxHealth)
 		{
 			_currentHealth = _currentMaxHealth;
 			GD.Print("Max Health Reached - PLAYER");
@@ -121,33 +124,33 @@ public partial class PlayerCharacter : CharacterTemplate
 		
 	}
 
-    public bool TakeDamage(int amount, AttackType  type, LevelCharacter attacker = null)
+    public override bool TakeDamage(int damage, AttackType damageType, CharacterTemplate attacker = null)
 	{
 		if (!Alive || damageTimer.TimeLeft > 0) return false;
 
-		if (_currentHealth - amount <= 0)
+		if (_currentHealth - damage <= 0)
 		{
 			killPlayer(attacker);
 			return false;
 		}
 
         // Checks the damage type and subtracts health accordingly. 
-		switch (type)
+		switch (damageType)
 		{
-			case AttackType.SWORD:
-				GD.Print("sword damaged -PLAYER");
-				GD.Print("damaging -PLAYER" + amount);
-				_currentHealth -= amount;
+			case AttackType.MELEE:
+				GD.Print("sword damaged - PLAYER");
+				GD.Print("damaging -PLAYER" + damage);
+				_currentHealth -= damage;
 				break;
-			case AttackType.ARROW:
+			case AttackType.RANGED:
 				GD.Print("arrow damaged - PLAYER");
-				GD.Print("damaging -PLAYER" + amount);
-				_currentHealth -= amount;
+				GD.Print("damaging -PLAYER" + damage);
+				_currentHealth -= damage;
 				break;
 			case AttackType.MAGIC:
 				GD.Print("magic damaged - PLAYER");
-				GD.Print("damaging - PLAYER " + amount);
-				_currentHealth -= amount;
+				GD.Print("damaging - PLAYER " + damage);
+				_currentHealth -= damage;
 				break;
 			default:
 				GD.Print("ERROR - PLAYER");
@@ -165,24 +168,39 @@ public partial class PlayerCharacter : CharacterTemplate
 		return true;
 	}
 
+
+    public void killPlayer(CharacterTemplate attacker = null)
+	{
+		Alive = false;
+		_currentHealth = 0;
+		Velocity = Vector2.Zero;
+		animatedSprite2D.Play(getDyingAnimation(CurrentDirection));
+		GD.Print("killed, Game Over - PLAYER");
+		if (attacker != null)
+		{
+			GD.Print($"Killed by {attacker.Name}");
+		}
+		onDied?.Invoke();
+	}
+
     // INTERACTIONS
     // Placeholder for item pickup.
-    public void pickupItem(Item item)
-    {
-        GD.Print("Picked up item: " + item.ItemName);
-    }
+    // public void pickupItem(Item item)
+    // {
+    //     GD.Print("Picked up item: " + item.ItemName);
+    // }
 
     // Damages each enemy
     public void attack()
     {
-        foreach (Weapon weapon in MyWeapons)
+        foreach (WeaponTemplate weapon in MyWeapons)
         {
             if (IsInstanceValid(weapon))
             { weapon.attack(_currentStrength, this); } else continue;
         }
     }
 
-    public void RegisterKill(CharacterTemplate other)
+    public override void RegisterKill(CharacterTemplate other)
     {
         // We can put EXP gain logic here.
 
@@ -192,5 +210,5 @@ public partial class PlayerCharacter : CharacterTemplate
 		// - Matthew Houle [0461754]
     }
 
-    private Timer damageTimer = new()(OneShot = true);
+    private Timer damageTimer = new() {OneShot = true};
 }

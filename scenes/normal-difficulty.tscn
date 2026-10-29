@@ -2,13 +2,12 @@
 
 [ext_resource type="PackedScene" uid="uid://bjc35tilmd1oa" path="res://scenes/playerCharacter.tscn" id="1_f6nu1"]
 [ext_resource type="Script" uid="uid://b0fudk0k861wr" path="res://scripts/Levels/NormalDifficulty.cs" id="1_pagtr"]
-[ext_resource type="PackedScene" uid="uid://dthgmrii1bmxg" path="res://scenes/sword.tscn" id="3_iw6lr"]
 [ext_resource type="Script" uid="uid://dphelur65e1nq" path="res://scripts/BackgroundProcesses/HordSpawning.cs" id="3_yc8sf"]
 [ext_resource type="PackedScene" uid="uid://mu0lva808rfu" path="res://scenes/greenEnemy.tscn" id="4_iw6lr"]
 [ext_resource type="PackedScene" uid="uid://c2oljymgukwpn" path="res://scenes/gun1.tscn" id="4_vm47e"]
 [ext_resource type="PackedScene" uid="uid://caxvfashu20e0" path="res://scenes/in_game_ui.tscn" id="6_iw6lr"]
 [ext_resource type="PackedScene" uid="uid://1ynmrpbtmj0h" path="res://scenes/gameOver.tscn" id="6_yc8sf"]
-[ext_resource type="Script" uid="uid://bsuyh0a7goi1f" path="res://scripts/Puzzles/PuzzleDefeatX.cs" id="8_7f78q"]
+[ext_resource type="Script" uid="uid://bsuyh0a7goi1f" path="res://scripts/Puzzles/PuzzleDefeatAnyEnemies.cs" id="8_7f78q"]
 [ext_resource type="Texture2D" uid="uid://bg6jr67qked7o" path="res://assets/PlaceHolders/PlaceHolderEventSurvive.png" id="9_vm47e"]
 
 [node name="Main" type="Node2D" unique_id=839167982 node_paths=PackedStringArray("Player", "EndScreen")]
@@ -16,19 +15,21 @@ script = ExtResource("1_pagtr")
 Player = NodePath("PlayerCharacter")
 EndScreen = NodePath("CanvasLayer/GameOver")
 
-[node name="PlayerCharacter" parent="." unique_id=153213945 instance=ExtResource("1_f6nu1")]
-CurrentHealth = 10
-MovementSpeed = 100.0
+[node name="PlayerCharacter" parent="." unique_id=153213945 node_paths=PackedStringArray("MyWeapons") instance=ExtResource("1_f6nu1")]
+MyWeapons = [NodePath("Gun1"), null, null]
+EntityName = "Player"
+Description = "The Player Character"
+BaseHealth = 10
+BaseStrength = 10
+BaseMovementSpeed = 300
 
 [node name="Camera2D" type="Camera2D" parent="PlayerCharacter" unique_id=1927034563]
 
-[node name="Sword" parent="PlayerCharacter" unique_id=408896033 node_paths=PackedStringArray("Wielder") instance=ExtResource("3_iw6lr")]
-visible = false
-Wielder = NodePath("..")
-
 [node name="Gun1" parent="PlayerCharacter" unique_id=589316681 node_paths=PackedStringArray("Wielder") instance=ExtResource("4_vm47e")]
-AttackDuration = 0.0
-Wielder = NodePath("")
+AttackDuration = 3.0
+Range = 15.0
+Wielder = NodePath("..")
+MyAttackType = 2
 
 [node name="HordSpawner" type="Node2D" parent="." unique_id=1757758034]
 script = ExtResource("3_yc8sf")
@@ -48,8 +49,6 @@ visible = false
 
 [node name="PuzzleNode(DefeatX)" type="Area2D" parent="." unique_id=937360946]
 script = ExtResource("8_7f78q")
-distanceRequired = 100.0
-enemiesRequired = 2
 
 [node name="Sprite2D" type="Sprite2D" parent="PuzzleNode(DefeatX)" unique_id=892284671]
 position = Vector2(629, -306)

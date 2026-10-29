@@ -16,7 +16,7 @@ public partial class HordSpawning : Node2D {
 	// This is technically a constant, but we are using Export to make it adjustable in the editor.
 	[Export] private int MAX_ENEMIES = 100;
 
-	private PlayerLevelCharacter playerCharacter;
+	private PlayerCharacter playerCharacter;
 	
 	private int _currentEnemies;
 	
@@ -37,7 +37,7 @@ public partial class HordSpawning : Node2D {
 
 		// Get the player character from the scene tree.
 		// Please update if the name of the player character group changes.
-		playerCharacter = GetTree().GetFirstNodeInGroup("Player") as PlayerLevelCharacter;
+		playerCharacter = GetTree().GetFirstNodeInGroup("Player") as PlayerCharacter;
 		
 		AddChild(spawnTimer);
 		AddChild(waveCDTimer);

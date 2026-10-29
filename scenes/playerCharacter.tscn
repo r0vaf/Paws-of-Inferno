@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://bjc35tilmd1oa"]
 
-[ext_resource type="Script" uid="uid://b7xrrrt02dsse" path="res://scripts/Player/PlayerLevelCharacter.cs" id="1_2jmuu"]
+[ext_resource type="Script" uid="uid://dddn60gatfakn" path="res://scripts/Player/PlayerCharacter.cs" id="1_nspu6"]
 [ext_resource type="Texture2D" uid="uid://do5gs7u2550qh" path="res://assets/MainCharacter/MainCharacter_Death_Sprite.png" id="2_5auh5"]
 [ext_resource type="Texture2D" uid="uid://bcp4q4uopds35" path="res://assets/MainCharacter/MainCharacter_Damage_Sprite.png" id="3_nspu6"]
 [ext_resource type="Texture2D" uid="uid://crkjq26hj2r2b" path="res://assets/MainCharacter/MainCharacter_Idle_Sprite.png" id="4_nspu6"]
@@ -1116,13 +1116,8 @@ size = Vector2(16.5, 23)
 
 [node name="PlayerCharacter" type="CharacterBody2D" unique_id=153213945 node_paths=PackedStringArray("animatedSprite2D") groups=["Player"]]
 scale = Vector2(2, 2)
-script = ExtResource("1_2jmuu")
+script = ExtResource("1_nspu6")
 animatedSprite2D = NodePath("AnimatedSprite2D")
-EntityName = "Name"
-Description = "Desc"
-CurrentHealth = 5
-MaxHealth = 10
-MovementSpeed = 300.0
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1267212594]
 sprite_frames = SubResource("SpriteFrames_vcqtk")

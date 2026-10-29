@@ -3,32 +3,38 @@ namespace PawsofInferno.scripts;
 using System;
 using Godot;
 
-public abstract partial class CharacterTemplate : CharacterBody2D {
+public interface IDamageable
+{ public bool TakeDamage(int damage, AttackType damageType, CharacterTemplate attacker = null); }
+
+public abstract partial class CharacterTemplate : CharacterBody2D, IDamageable {
 
     // Descriptors
     [ExportGroup ("Descriptors")]
-    [Export] protected string EntityName { get; protected set; }
-    [Export] protected string Description { get; protected set; }
+    [Export] public string EntityName;
+    [Export] protected string Description;
     
     // Character Stats
     [ExportGroup ("Stats")]
     [Export] protected int BaseHealth;
-    private int _currentMaxHealth;
-    private int _currentHealth;
+    protected int _currentMaxHealth;
+    protected int _currentHealth;
 
     [Export] protected int BaseStrength;
-    private int _currentStrength;
+    protected int _currentStrength;
 
     [Export] protected int BaseMovementSpeed;
-    private float _currentMovementSpeed;
+    protected float _currentMovementSpeed;
 
     // Character attributes
-    public FacingDirection CurrentDirection { get; protected set; }
+    public FacingDirection CurrentDirection;
     
-    public bool Alive { get; protected set; } = true;
+    public bool Alive = true;
     public Action onDied;
     public Action<CharacterTemplate> onKilledOtherCharacter;
 
+    public Team MyTeam;
+
+    public abstract bool TakeDamage(int damage, AttackType damageType, CharacterTemplate attacker = null);
+
     public abstract void RegisterKill(CharacterTemplate other);
-    public abstract bool TakeDamage(int damage, AttackType type, CharacterTemplate attacker = null);
 }

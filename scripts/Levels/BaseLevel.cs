@@ -5,7 +5,7 @@ namespace PawsofInferno.scripts;
 
 public abstract partial class BaseLevel : Node2D
 {
-    [Export] public PlayerLevelCharacter Player;
+    [Export] public PlayerCharacter Player;
     [Export] public GameOver EndScreen;
 
     public override void _Ready()

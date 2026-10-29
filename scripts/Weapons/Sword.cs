@@ -3,7 +3,7 @@ using Godot;
 
 namespace PawsofInferno.scripts.Weapons;
 
-public partial class Sword : Weapon
+public partial class Sword : WeaponTemplate
 {
 	[Export] public Area2D AttackRegion;
 	private List<Node2D> _attackedBodies = new List<Node2D>();
@@ -21,7 +21,7 @@ public partial class Sword : Weapon
 
 
 	private int _damageBonus;
-	public override void attack(int damageBonus, LevelCharacter weilder)
+	public override void attack(int damageBonus, CharacterTemplate weilder)
 	{
 		if(IsAttacking) return;
 		Wielder = weilder;
@@ -43,7 +43,7 @@ public partial class Sword : Weapon
 				
 				if ((body != this && !_attackedBodies.Contains(body))  // if the body is not us and is not attacked before
 					&& (body is IDamageable e && body != Wielder) // and bosy is damageable and body is not the wielder of the weapon
-					&& (body is not LevelCharacter l || Wielder.MyTeam != l.MyTeam)) // and either body is not levelCharacter or is not on my team
+					&& (body is not CharacterTemplate l || Wielder.MyTeam != l.MyTeam)) // and either body is not levelCharacter or is not on my team)) // and either body is not levelCharacter or is not on my team
 				// Only then will the damage be dealt
 				 {
 					GD.Print($"ATTACKED {e} - SWORD");
