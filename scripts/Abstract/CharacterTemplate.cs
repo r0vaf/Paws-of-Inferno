@@ -12,18 +12,19 @@ public abstract partial class CharacterTemplate : CharacterBody2D, IDamageable {
     [ExportGroup ("Descriptors")]
     [Export] public string EntityName;
     [Export] protected string Description;
-    
+    //UI needs to access information about player - Anna
     // Character Stats
     [ExportGroup ("Stats")]
-    [Export] protected int BaseHealth;
-    protected int _currentMaxHealth;
-    protected int _currentHealth;
+    [Export] public int BaseHealth{ get; protected set; }
+    public int _currentMaxHealth { get; protected set; }
+    public int _currentHealth { get; protected set; }
 
-    [Export] protected int BaseStrength;
-    protected int _currentStrength;
+    [Export] public int BaseStrength{ get; protected set; }
+    public int _currentStrength { get; protected set; }
 
-    [Export] protected int BaseMovementSpeed;
-    protected float _currentMovementSpeed;
+    [Export] public int BaseMovementSpeed{ get; protected set; }
+    public float _currentMovementSpeed{ get; protected set; }
+    
 
     // Character attributes
     public FacingDirection CurrentDirection;
