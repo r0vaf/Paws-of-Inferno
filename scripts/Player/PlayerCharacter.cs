@@ -11,10 +11,13 @@ public partial class PlayerCharacter : CharacterTemplate
     [ExportGroup ("Imports")]
     [Export] AnimatedSprite2D animatedSprite2D;
 	[Export] public WeaponTemplate[] MyWeapons = new WeaponTemplate[3];
-
+	
     // Player Leveling Attributes
-    private int _currentLevel;
-    private float _currentXP;
+    public int _currentLevel { get; private set; }
+    public float _currentXP { get; private set; }
+    //
+    // // Health
+    // public int _currentHealth { get; private set; }
 
     // Adds Running Speed to the Stats group in the Godot editor, 
     // allowing it to be set in the inspector.
@@ -22,7 +25,13 @@ public partial class PlayerCharacter : CharacterTemplate
     [Export] protected float _baseRunningSpeed = 600f;
     private float _currentRunningSpeed;
     private bool _isRunning;
-
+    
+    // Signal initialization for updating the UI
+    [Signal]
+    public delegate void HealthChangedEventHandler(int current);
+    [Signal]
+    public delegate void XPChangedEventHandler(int current);
+	
     // No contructor Needed as the exported fields are initialized in the Godot editor.
 
     // INITIALIZES, UPDATES ONLY ONCE
@@ -120,6 +129,8 @@ public partial class PlayerCharacter : CharacterTemplate
 		{
 			GD.Print("healing - PLAYER " + amount);
 			_currentHealth += amount;
+			GD.Print("PLAYER | Emitting Signal - Health Changed");
+			EmitSignal(SignalName.HealthChanged, _currentHealth);
 		}
 		
 	}
@@ -134,28 +145,32 @@ public partial class PlayerCharacter : CharacterTemplate
 			return false;
 		}
 
-        // Checks the damage type and subtracts health accordingly. 
-		switch (damageType)
-		{
-			case AttackType.MELEE:
-				GD.Print("sword damaged - PLAYER");
-				GD.Print("damaging -PLAYER" + damage);
-				_currentHealth -= damage;
-				break;
-			case AttackType.RANGED:
-				GD.Print("arrow damaged - PLAYER");
-				GD.Print("damaging -PLAYER" + damage);
-				_currentHealth -= damage;
-				break;
-			case AttackType.MAGIC:
-				GD.Print("magic damaged - PLAYER");
-				GD.Print("damaging - PLAYER " + damage);
-				_currentHealth -= damage;
-				break;
-			default:
-				GD.Print("ERROR - PLAYER");
-				break;
-		}
+		_currentHealth -= damage;
+		GD.Print("PLAYER | Emitting Signal - Health Changed");
+		EmitSignal(SignalName.HealthChanged, _currentHealth);
+
+  //       // Checks the damage type and subtracts health accordingly. 
+		// switch (damageType)
+		// {
+		// 	case AttackType.MELEE:
+		// 		GD.Print("sword damaged - PLAYER");
+		// 		GD.Print("damaging -PLAYER" + damage);
+		// 		_currentHealth -= damage;
+		// 		break;
+		// 	case AttackType.RANGED:
+		// 		GD.Print("arrow damaged - PLAYER");
+		// 		GD.Print("damaging -PLAYER" + damage);
+		// 		_currentHealth -= damage;
+		// 		break;
+		// 	case AttackType.MAGIC:
+		// 		GD.Print("magic damaged - PLAYER");
+		// 		GD.Print("damaging - PLAYER " + damage);
+		// 		_currentHealth -= damage;
+		// 		break;
+		// 	default:
+		// 		GD.Print("ERROR - PLAYER");
+		// 		break;
+		// }
 
         // HONESTLY, I DON'T THINK WE NEED TO CHANGE THE DAMAGE BASED ON TYPE.
         // I THINK THIS IS SOMETHING THAT SHOULD ONLY AFFECT THE ENEMY, NOT THE PLAYER.
