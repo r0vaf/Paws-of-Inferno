@@ -70,7 +70,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_bxus0")
 }],
-"loop": 1,
+"loop": 0,
 "name": &"idle",
 "speed": 5.0
 }]
@@ -93,7 +93,7 @@ MyAttackType = 1
 [node name="pivot" type="Node2D" parent="." unique_id=1535661605]
 
 [node name="BulletOrigin" type="Marker2D" parent="pivot" unique_id=352100716]
-position = Vector2(24, 0)
+position = Vector2(24, -8)
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="pivot" unique_id=264005465]
 position = Vector2(24, 0)

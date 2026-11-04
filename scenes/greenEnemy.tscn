@@ -636,13 +636,13 @@ collision_layer = 2
 collision_mask = 2
 script = ExtResource("1_5l12y")
 animatedSprite2D = NodePath("AnimatedSprite2D")
-reloadTime = 1
+reloadTime = 2
 attackRange = 50.0
 EntityName = "Gladiator"
 Description = "Melee Enemy"
 BaseHealth = 5
-BaseStrength = 5
-BaseMovementSpeed = 300
+BaseStrength = 2
+BaseMovementSpeed = 50
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=41102188]
 sprite_frames = SubResource("SpriteFrames_vcqtk")
