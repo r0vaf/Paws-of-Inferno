@@ -3,7 +3,7 @@ using Godot;
 
 namespace PawsofInferno.scripts.Weapons;
 
-public partial class Gun1 : Weapon
+public partial class Gun1 : WeaponTemplate
 {
     [Export] private PackedScene Bullet;
     [Export] private Area2D TriggerArea;
@@ -35,7 +35,7 @@ public partial class Gun1 : Weapon
     
     
     
-    public override void attack(int damageBonus, LevelCharacter weilder)
+    public override void attack(int damageBonus, CharacterTemplate weilder)
     {
         if(IsAttacking) return;
         _target = findTarget();

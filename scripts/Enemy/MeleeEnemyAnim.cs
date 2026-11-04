@@ -1,6 +1,6 @@
 namespace PawsofInferno.scripts;
 
-public partial class GenericEnemy
+public partial class MeleeEnemy
 {
     // UP/DOWN swapped in the commented-out versions too (UP = "back", DOWN = "front"), so they're correct when re-enabled.
 

@@ -1,7 +1,6 @@
 [gd_scene format=3 uid="uid://mu0lva808rfu"]
 
-[ext_resource type="Script" uid="uid://dtui3qgx7p6oi" path="res://scripts/Enemy/GreenEnemy.cs" id="1_udvgk"]
-[ext_resource type="PackedScene" uid="uid://dthgmrii1bmxg" path="res://scenes/sword.tscn" id="2_5l12y"]
+[ext_resource type="Script" uid="uid://d04hwedgibpiu" path="res://scripts/Enemy/MeleeEnemy.cs" id="1_5l12y"]
 [ext_resource type="Texture2D" uid="uid://5a8oko8bg2do" path="res://assets/enemies/Melee_enemy_death.png" id="3_5l12y"]
 [ext_resource type="Texture2D" uid="uid://d0s5g5jtb1ref" path="res://assets/enemies/Melee_enemy_damage.png" id="4_14pi1"]
 [ext_resource type="Texture2D" uid="uid://cvyo3jdiywjc" path="res://assets/enemies/Melee_enemy.png" id="4_arn7b"]
@@ -632,33 +631,23 @@ animations = [{
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_vcqtk"]
 size = Vector2(19, 35.5)
 
-[sub_resource type="CircleShape2D" id="CircleShape2D_vcqtk"]
-radius = 175.0
-
-[node name="GreenEnemy" type="CharacterBody2D" unique_id=769119560 node_paths=PackedStringArray("animatedSprite2D", "sight", "myWeapon") groups=["Hostiles"]]
+[node name="GreenEnemy" type="CharacterBody2D" unique_id=769119560 node_paths=PackedStringArray("animatedSprite2D") groups=["Hostiles"]]
 collision_layer = 2
 collision_mask = 2
-script = ExtResource("1_udvgk")
+script = ExtResource("1_5l12y")
 animatedSprite2D = NodePath("AnimatedSprite2D")
-sight = NodePath("sight")
-myWeapon = NodePath("Sword")
-_reloadTime = 1
-CurrentHealth = 10
-MaxHealth = 10
-MovementSpeed = 100.0
-MyTeam = 1
-
-[node name="Sword" parent="." unique_id=408896033 instance=ExtResource("2_5l12y")]
+reloadTime = 2
+attackRange = 50.0
+EntityName = "Gladiator"
+Description = "Melee Enemy"
+BaseHealth = 5
+BaseStrength = 2
+BaseMovementSpeed = 50
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=41102188]
 sprite_frames = SubResource("SpriteFrames_vcqtk")
-animation = &"hurt_right"
+animation = &"dying_left"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1173675261]
 position = Vector2(-0.5, 4.75)
 shape = SubResource("RectangleShape2D_vcqtk")
-
-[node name="sight" type="Area2D" parent="." unique_id=257478253]
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="sight" unique_id=959441394]
-shape = SubResource("CircleShape2D_vcqtk")
