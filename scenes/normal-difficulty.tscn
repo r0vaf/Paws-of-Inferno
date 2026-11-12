@@ -11,6 +11,7 @@
 [ext_resource type="Texture2D" uid="uid://bg6jr67qked7o" path="res://assets/PlaceHolders/PlaceHolderEventSurvive.png" id="9_vm47e"]
 [ext_resource type="Script" uid="uid://dr3l221agsbsk" path="res://scripts/Puzzles/PuzzleFightTheBoss.cs" id="10_t8j7p"]
 [ext_resource type="Texture2D" uid="uid://rrdwhok30rx5" path="res://assets/PlaceHolders/PlaceHolderEventBoss.png" id="11_1nhe3"]
+[ext_resource type="Script" uid="uid://cxru38p1m6gpc" path="res://scripts/Puzzles/PuzzleWaitInSmallCircle.cs" id="12_1nhe3"]
 
 [sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_h7n1j"]
 particle_flag_disable_z = true
@@ -43,21 +44,6 @@ WaveRuntime = 10.0
 [node name="GameOver" parent="CanvasLayer" unique_id=663658846 instance=ExtResource("6_yc8sf")]
 visible = false
 
-[node name="PuzzleNode(DefeatX)" type="Area2D" parent="." unique_id=937360946 node_paths=PackedStringArray("_rangeSparkles")]
-position = Vector2(250, 250)
-script = ExtResource("8_7f78q")
-_rangeSparkles = NodePath("GPUParticles2D")
-_puzzleRadius = 300.0
-_enemiesRequired = 2
-
-[node name="Sprite2D" type="Sprite2D" parent="PuzzleNode(DefeatX)" unique_id=892284671]
-scale = Vector2(2, 2)
-texture = ExtResource("9_vm47e")
-
-[node name="GPUParticles2D" type="GPUParticles2D" parent="PuzzleNode(DefeatX)" unique_id=74072198]
-emitting = false
-process_material = SubResource("ParticleProcessMaterial_h7n1j")
-
 [node name="PlayerCharacter" parent="." unique_id=153213945 node_paths=PackedStringArray("MyWeapons") instance=ExtResource("1_f6nu1")]
 MyWeapons = [NodePath("Gun1"), null, null]
 EntityName = "Player"
@@ -67,12 +53,30 @@ BaseStrength = 10
 BaseMovementSpeed = 300
 
 [node name="Camera2D" type="Camera2D" parent="PlayerCharacter" unique_id=1927034563]
+zoom = Vector2(0.75, 0.75)
 
 [node name="Gun1" parent="PlayerCharacter" unique_id=589316681 node_paths=PackedStringArray("Wielder") instance=ExtResource("4_vm47e")]
 AttackDuration = 3.0
 Range = 15.0
 Wielder = NodePath("..")
 MyAttackType = 2
+
+[node name="PuzzleNode(DefeatX)" type="Area2D" parent="." unique_id=937360946 node_paths=PackedStringArray("_rangeSparkles")]
+position = Vector2(500, 500)
+script = ExtResource("8_7f78q")
+_puzzleRadius = 300.0
+_enemiesRequired = 2
+_rangeSparkles = NodePath("GPUParticles2D")
+
+[node name="Sprite2D" type="Sprite2D" parent="PuzzleNode(DefeatX)" unique_id=892284671]
+scale = Vector2(2, 2)
+texture = ExtResource("9_vm47e")
+
+[node name="GPUParticles2D" type="GPUParticles2D" parent="PuzzleNode(DefeatX)" unique_id=74072198]
+emitting = false
+process_material = SubResource("ParticleProcessMaterial_h7n1j")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PuzzleNode(DefeatX)" unique_id=1151536723]
 
 [node name="PuzzleNode(BossFight)" type="Area2D" parent="." unique_id=1836003498 node_paths=PackedStringArray("_bossSpawnMarker", "_rangeSparkles")]
 position = Vector2(-500, -500)
@@ -97,3 +101,21 @@ one_shot = true
 position = Vector2(0, -200)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="PuzzleNode(BossFight)" unique_id=395989086]
+
+[node name="PuzzleNode(Waiting)" type="Area2D" parent="." unique_id=1413874551 node_paths=PackedStringArray("_rangeSparkles")]
+position = Vector2(500, -500)
+scale = Vector2(2, 2)
+script = ExtResource("12_1nhe3")
+_rangeSparkles = NodePath("GPUParticles2D")
+
+[node name="Sprite2D" type="Sprite2D" parent="PuzzleNode(Waiting)" unique_id=60315402]
+modulate = Color(0.20392157, 1, 1, 1)
+texture = ExtResource("11_1nhe3")
+
+[node name="HoldTimer" type="Timer" parent="PuzzleNode(Waiting)" unique_id=117623906]
+wait_time = 10.0
+one_shot = true
+
+[node name="GPUParticles2D" type="GPUParticles2D" parent="PuzzleNode(Waiting)" unique_id=422246360]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PuzzleNode(Waiting)" unique_id=291622961]

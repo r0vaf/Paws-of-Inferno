@@ -96,14 +96,14 @@ public partial class PuzzleFightTheBoss : Area2D
 		var level = (Node2D)GetParent();
 		_boss.Position = level.ToLocal(_bossSpawnMarker.GlobalPosition);
 
-        // ----- BOSS CHANGES HERE ----- ///
+		// ----- BOSS CHANGES HERE ----- ///
 
 
 
 		_boss.Scale *= 4f;
 
 
-        // ----- END BOSS CHANGES ----- ///
+		// ----- END BOSS CHANGES ----- ///
 
 		level.AddChild(_boss);
 	}
