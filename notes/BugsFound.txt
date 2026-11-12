@@ -1,2 +1,3 @@
-The gun is not shooting the enemy but shooting slightly off.
-There was one instance of an enemy not clearing after being defeated.
+[Current]   The gun is not shooting the enemy but shooting slightly off.
+[Fixed]     There was one instance of an enemy not clearing after being defeated.
+[Current]   The gun is no longer rotating.

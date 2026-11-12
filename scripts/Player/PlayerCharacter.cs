@@ -7,79 +7,79 @@ using Godot;
 public partial class PlayerCharacter : CharacterTemplate
 {
 
-    // CREATES FIELDS IN ENGINE & PULLS NODES FROM ENGINE
-    [ExportGroup ("Imports")]
-    [Export] AnimatedSprite2D animatedSprite2D;
+	// CREATES FIELDS IN ENGINE & PULLS NODES FROM ENGINE
+	[ExportGroup ("Imports")]
+	[Export] AnimatedSprite2D animatedSprite2D;
 	[Export] public WeaponTemplate[] MyWeapons = new WeaponTemplate[3];
 	
-    // Player Leveling Attributes
-    public int _currentLevel { get; private set; }
-    public float _currentXP { get; private set; }
-    //
-    // // Health
-    // public int _currentHealth { get; private set; }
+	// Player Leveling Attributes
+	public int _currentLevel { get; private set; }
+	public float _currentXP { get; private set; }
+	//
+	// // Health
+	// public int _currentHealth { get; private set; }
 
-    // Adds Running Speed to the Stats group in the Godot editor, 
-    // allowing it to be set in the inspector.
-    [ExportGroup ("Stats")]
-    [Export] protected float _baseRunningSpeed = 600f;
-    private float _currentRunningSpeed;
-    private bool _isRunning;
-    
-    // Signal initialization for updating the UI
-    [Signal]
-    public delegate void HealthChangedEventHandler(int current);
-    [Signal]
-    public delegate void XPChangedEventHandler(int current);
+	// Adds Running Speed to the Stats group in the Godot editor, 
+	// allowing it to be set in the inspector.
+	[ExportGroup ("Stats")]
+	[Export] protected float _baseRunningSpeed = 600f;
+	private float _currentRunningSpeed;
+	private bool _isRunning;
 	
-    // No contructor Needed as the exported fields are initialized in the Godot editor.
+	// Signal initialization for updating the UI
+	[Signal]
+	public delegate void HealthChangedEventHandler(int current);
+	[Signal]
+	public delegate void XPChangedEventHandler(int current);
+	
+	// No contructor Needed as the exported fields are initialized in the Godot editor.
 
-    // INITIALIZES, UPDATES ONLY ONCE
-    // Sets starting strength, health, alive flag, and caches the hitbox's base offset
-    public override void _Ready()
-    {
-        // Initialize base attributes for the player character.
-        _currentLevel = 1;
-        _currentXP = 0f;
-        _currentRunningSpeed = _baseRunningSpeed;
+	// INITIALIZES, UPDATES ONLY ONCE
+	// Sets starting strength, health, alive flag, and caches the hitbox's base offset
+	public override void _Ready()
+	{
+		// Initialize base attributes for the player character.
+		_currentLevel = 1;
+		_currentXP = 0f;
+		_currentRunningSpeed = _baseRunningSpeed;
 
-        _currentMaxHealth = BaseHealth;
-        _currentHealth = _currentMaxHealth;
-        Alive = true;
+		_currentMaxHealth = BaseHealth;
+		_currentHealth = _currentMaxHealth;
+		Alive = true;
 
-        _currentStrength = BaseStrength;
+		_currentStrength = BaseStrength;
 
 		MyTeam = Team.PLAYER;
 
-        AddChild(damageTimer);
-    }
+		AddChild(damageTimer);
+	}
 
-    public override void _PhysicsProcess(double delta)
-    {
-        if (!Alive)
-        { return; }
+	public override void _PhysicsProcess(double delta)
+	{
+		if (!Alive)
+		{ return; }
 
-        // If not taking damage, play walk animations based on velocity.
-        if (damageTimer.TimeLeft <= 0)
-        { playWalkAnimation(Velocity); }
+		// If not taking damage, play walk animations based on velocity.
+		if (damageTimer.TimeLeft <= 0)
+		{ playWalkAnimation(Velocity); }
 
-        processMovement();
-        MoveAndSlide();
-    }
+		processMovement();
+		MoveAndSlide();
+	}
 
-    // MOVEMENT
-    // Reads input and sets velocity; while attacking, stands still and runs the attack check.
-    public void processMovement()
-    {
-        Vector2 inputVector = Input.GetVector("left", "right", "up", "down");
-        _isRunning = Input.IsActionPressed("sprint");
+	// MOVEMENT
+	// Reads input and sets velocity; while attacking, stands still and runs the attack check.
+	public void processMovement()
+	{
+		Vector2 inputVector = Input.GetVector("left", "right", "up", "down");
+		_isRunning = Input.IsActionPressed("sprint");
 
-        Velocity = inputVector * (_isRunning ? _currentRunningSpeed : BaseMovementSpeed);
-    }
+		Velocity = inputVector * (_isRunning ? _currentRunningSpeed : BaseMovementSpeed);
+	}
 
-    // ANIMATION
-    // Updates facing from input and plays idle / walk / run animation.
-    public void playWalkAnimation(Vector2 dir)
+	// ANIMATION
+	// Updates facing from input and plays idle / walk / run animation.
+	public void playWalkAnimation(Vector2 dir)
 	{
 		updateFacing(dir);
 		if (dir.Length() == 0)
@@ -91,7 +91,7 @@ public partial class PlayerCharacter : CharacterTemplate
 		}
 	}
 
-    // Picks facing from the dominant axis; keeps the last facing when standing still. +Y is DOWN in Godot 2D.
+	// Picks facing from the dominant axis; keeps the last facing when standing still. +Y is DOWN in Godot 2D.
 	private void updateFacing(Vector2 dir)
 	{
 		if (dir == Vector2.Zero) return;
@@ -109,17 +109,17 @@ public partial class PlayerCharacter : CharacterTemplate
 	}
 
 
-    // HEALTH
-    // public bool isAlive(int subtractHealth = 0)
-    // { if (_currentHealth - subtractHealth > 0) { return true; } else { return false; } }
+	// HEALTH
+	// public bool isAlive(int subtractHealth = 0)
+	// { if (_currentHealth - subtractHealth > 0) { return true; } else { return false; } }
 
-    // Restores health, capped at MAX_HEALTH.
+	// Restores health, capped at MAX_HEALTH.
 	public void heal(int amount)
 	{
-        // If the player is not alive, do not heal.
-        if (!Alive) {return;}
-        
-        // If the player is already at max health, do not heal.
+		// If the player is not alive, do not heal.
+		if (!Alive) {return;}
+		
+		// If the player is already at max health, do not heal.
 		if (_currentHealth + amount >= _currentMaxHealth)
 		{
 			_currentHealth = _currentMaxHealth;
@@ -135,7 +135,7 @@ public partial class PlayerCharacter : CharacterTemplate
 		
 	}
 
-    public override bool TakeDamage(int damage, AttackType damageType, CharacterTemplate attacker = null)
+	public override bool TakeDamage(int damage, AttackType damageType, CharacterTemplate attacker = null)
 	{
 		if (!Alive || damageTimer.TimeLeft > 0) return false;
 
@@ -172,11 +172,11 @@ public partial class PlayerCharacter : CharacterTemplate
 		// 		break;
 		// }
 
-        // HONESTLY, I DON'T THINK WE NEED TO CHANGE THE DAMAGE BASED ON TYPE.
-        // I THINK THIS IS SOMETHING THAT SHOULD ONLY AFFECT THE ENEMY, NOT THE PLAYER.
-        // - MATTHEW HOULE
+		// HONESTLY, I DON'T THINK WE NEED TO CHANGE THE DAMAGE BASED ON TYPE.
+		// I THINK THIS IS SOMETHING THAT SHOULD ONLY AFFECT THE ENEMY, NOT THE PLAYER.
+		// - MATTHEW HOULE
 
-        // Starts the damage timer and plays the hurt animation.
+		// Starts the damage timer and plays the hurt animation.
 		damageTimer.Start(0.5f);
 		animatedSprite2D.Play(getHurtAnimation(CurrentDirection));
 		animatedSprite2D.SetFrame(0);
@@ -184,7 +184,7 @@ public partial class PlayerCharacter : CharacterTemplate
 	}
 
 
-    public void killPlayer(CharacterTemplate attacker = null)
+	public void killPlayer(CharacterTemplate attacker = null)
 	{
 		Alive = false;
 		_currentHealth = 0;
@@ -198,32 +198,32 @@ public partial class PlayerCharacter : CharacterTemplate
 		onDied?.Invoke();
 	}
 
-    // INTERACTIONS
-    // Placeholder for item pickup.
-    // public void pickupItem(Item item)
-    // {
-    //     GD.Print("Picked up item: " + item.ItemName);
-    // }
+	// INTERACTIONS
+	// Placeholder for item pickup.
+	// public void pickupItem(Item item)
+	// {
+	//     GD.Print("Picked up item: " + item.ItemName);
+	// }
 
-    // Damages each enemy
-    public void attack()
-    {
-        foreach (WeaponTemplate weapon in MyWeapons)
-        {
-            if (IsInstanceValid(weapon))
-            { weapon.attack(_currentStrength, this); } else continue;
-        }
-    }
+	// Damages each enemy
+	public void attack()
+	{
+		foreach (WeaponTemplate weapon in MyWeapons)
+		{
+			if (IsInstanceValid(weapon))
+			{ weapon.attack(_currentStrength, this); } else continue;
+		}
+	}
 
-    public override void RegisterKill(CharacterTemplate other)
-    {
-        // We can put EXP gain logic here.
+	public override void RegisterKill(CharacterTemplate other)
+	{
+		// We can put EXP gain logic here.
 
 		// Sending signal to the puzzles that require enemies to be killed.
-		base.onKilledOtherCharacter(other);
+		onKilledOtherCharacter?.Invoke(other);
 
 		// - Matthew Houle [0461754]
-    }
+	}
 
-    private Timer damageTimer = new() {OneShot = true};
+	private Timer damageTimer = new() {OneShot = true};
 }
