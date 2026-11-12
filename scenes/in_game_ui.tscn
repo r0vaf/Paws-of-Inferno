@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://bfbh32hqubntj" path="res://scripts/UI/InGameUi.cs" id="1_kplmn"]
 [ext_resource type="PackedScene" uid="uid://gfnmel8wt8ty" path="res://scenes/pauseMenu.tscn" id="2_fnge6"]
 
-[node name="inGameUI" type="Control" unique_id=9237127 node_paths=PackedStringArray("PauseButton", "pauseMenu", "xpBar", "healthLabel")]
+[node name="inGameUI" type="Control" unique_id=9237127 node_paths=PackedStringArray("PauseButton", "pauseMenu", "xpBar", "healthLabel", "PlayerLevelLabel")]
 process_mode = 3
 layout_mode = 3
 anchors_preset = 15
@@ -16,6 +16,7 @@ PauseButton = NodePath("PauseButton")
 pauseMenu = NodePath("PauseMenu")
 xpBar = NodePath("ProgressBar")
 healthLabel = NodePath("Health")
+PlayerLevelLabel = NodePath("Level")
 
 [node name="PauseButton" type="Button" parent="." unique_id=834132079]
 layout_mode = 0
@@ -41,3 +42,11 @@ offset_top = 618.0
 offset_right = 206.0
 offset_bottom = 641.0
 text = "Health is "
+
+[node name="Level" type="Label" parent="." unique_id=334460747]
+layout_mode = 0
+offset_left = 816.0
+offset_top = 596.0
+offset_right = 925.0
+offset_bottom = 648.0
+text = "Level is"
