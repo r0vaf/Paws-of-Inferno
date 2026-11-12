@@ -1,6 +1,7 @@
 namespace PawsofInferno.scripts;
 
 using Godot;
+using System;
 using System.Collections.Generic;
 
 public partial class MeleeEnemy : EnemyTemplate
@@ -20,7 +21,6 @@ public partial class MeleeEnemy : EnemyTemplate
 	[Export] protected int reloadTime;
 	[Export] protected double attackRange;
 
-
 	private bool _attacking;
 
 	// Movement
@@ -32,8 +32,7 @@ public partial class MeleeEnemy : EnemyTemplate
 	{
 		_currentState = State.ROAMING;
 		_currentMaxHealth = BaseHealth;
-		_currentHealth = _currentMaxHealth;
-
+		_currentHealth = _currentMaxHealth; 
 		_currentStrength = BaseStrength;
 		_currentMovementSpeed = BaseMovementSpeed;
 		MyTeam = Team.ENEMIES;
@@ -169,11 +168,13 @@ public partial class MeleeEnemy : EnemyTemplate
 		// This will be used for puzzles and exp tracking. - Matthew Houle [0461754]
 		attacker?.RegisterKill(this);
 
+		PlayerCharacter.Instance?.GainXP(XPValue);
+
 		QueueFree();
 	}
 
-	// INTERACTIONS
-	public override void attack()
+    // INTERACTIONS
+    public override void attack()
 	{
 		if (!IsInstanceValid(playerCharacter) || !playerCharacter.Alive)
 		return;

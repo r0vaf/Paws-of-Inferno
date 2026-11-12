@@ -11,7 +11,7 @@ public abstract partial class EnemyTemplate : CharacterTemplate {
     [Export] public AttackType enemyDamage;
     [Export] public AttackType enemyWeakness;
     [Export] public AttackType enemyResistance;
-
+    [Export] public float XPValue = 10f; // Default XP value for killing this enemy
     // ENEMY BEHAVIOR
     protected enum State {ROAMING, FOLLOWING, ATTACKING, FLEEING, HEALING}
     private State _currentState;

@@ -13,7 +13,7 @@ public partial class InGameUi : Control
 
     public override void _Ready()
     {
-        playerCharacter = GetTree().GetFirstNodeInGroup("Player") as PlayerCharacter;
+        playerCharacter = PlayerCharacter.Instance;
         //Initialize the health - Anna
         onHealthChanged(playerCharacter.BaseHealth);
 
@@ -34,7 +34,7 @@ public partial class InGameUi : Control
         healthLabel.Text = "Health: " + current;
     }
 
-    public void onXPChanged(int current)
+    public void onXPChanged(float current)
     {
         xpBar.Value = current;
     }

@@ -1,6 +1,7 @@
 namespace PawsofInferno.scripts;
 
 using System;
+using System.Linq;
 using Godot;
 
 
@@ -26,11 +27,14 @@ public partial class PlayerCharacter : CharacterTemplate
     private float _currentRunningSpeed;
     private bool _isRunning;
     
+    // static player instance to allow other scripts to access the player character without needing to find it in the scene tree. - AL
+    public static PlayerCharacter Instance { get; private set; }
+    
     // Signal initialization for updating the UI
     [Signal]
     public delegate void HealthChangedEventHandler(int current);
     [Signal]
-    public delegate void XPChangedEventHandler(int current);
+    public delegate void XPChangedEventHandler(float current);
 	
     // No contructor Needed as the exported fields are initialized in the Godot editor.
 
@@ -52,6 +56,9 @@ public partial class PlayerCharacter : CharacterTemplate
 		MyTeam = Team.PLAYER;
 
         AddChild(damageTimer);
+        // static instance of the player character initialization for easy access from other scripts. - AL
+        Instance = this;
+        
     }
 
     public override void _PhysicsProcess(double delta)
@@ -65,6 +72,7 @@ public partial class PlayerCharacter : CharacterTemplate
 
         processMovement();
         MoveAndSlide();
+
     }
 
     // MOVEMENT
@@ -149,32 +157,8 @@ public partial class PlayerCharacter : CharacterTemplate
 		GD.Print("PLAYER | Emitting Signal - Health Changed");
 		EmitSignal(SignalName.HealthChanged, _currentHealth);
 
-  //       // Checks the damage type and subtracts health accordingly. 
-		// switch (damageType)
-		// {
-		// 	case AttackType.MELEE:
-		// 		GD.Print("sword damaged - PLAYER");
-		// 		GD.Print("damaging -PLAYER" + damage);
-		// 		_currentHealth -= damage;
-		// 		break;
-		// 	case AttackType.RANGED:
-		// 		GD.Print("arrow damaged - PLAYER");
-		// 		GD.Print("damaging -PLAYER" + damage);
-		// 		_currentHealth -= damage;
-		// 		break;
-		// 	case AttackType.MAGIC:
-		// 		GD.Print("magic damaged - PLAYER");
-		// 		GD.Print("damaging - PLAYER " + damage);
-		// 		_currentHealth -= damage;
-		// 		break;
-		// 	default:
-		// 		GD.Print("ERROR - PLAYER");
-		// 		break;
-		// }
-
-        // HONESTLY, I DON'T THINK WE NEED TO CHANGE THE DAMAGE BASED ON TYPE.
-        // I THINK THIS IS SOMETHING THAT SHOULD ONLY AFFECT THE ENEMY, NOT THE PLAYER.
-        // - MATTHEW HOULE
+        // cleaned out the redundant code for damage types calculations
+        // Anna
 
         // Starts the damage timer and plays the hurt animation.
 		damageTimer.Start(0.5f);
@@ -215,12 +199,21 @@ public partial class PlayerCharacter : CharacterTemplate
         }
     }
 
+    public void GainXP(float amount)
+    {
+        // Here it is, assuming that the player gains the full XP value of the enemy killed. - AL
+        _currentXP += amount;
+        GD.Print("PLAYER | Gained XP: " + amount);
+        EmitSignal(SignalName.XPChanged, _currentXP);
+    }
+
     public override void RegisterKill(CharacterTemplate other)
     {
         // We can put EXP gain logic here.
+        
 
 		// Sending signal to the puzzles that require enemies to be killed.
-		base.onKilledOtherCharacter(other);
+		onKilledOtherCharacter(other);
 
 		// - Matthew Houle [0461754]
     }

@@ -24,6 +24,7 @@ public abstract partial class CharacterTemplate : CharacterBody2D, IDamageable {
 
     [Export] public int BaseMovementSpeed{ get; protected set; }
     public float _currentMovementSpeed{ get; protected set; }
+    [Export] public float XPValue;
     
 
     // Character attributes
