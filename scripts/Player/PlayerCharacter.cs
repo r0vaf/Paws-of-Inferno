@@ -14,8 +14,11 @@ public partial class PlayerCharacter : CharacterTemplate
 	[Export] public WeaponTemplate[] MyWeapons = new WeaponTemplate[3];
 	
     // Player Leveling Attributes
-    public int _currentLevel { get; private set; }
-    public float _currentXP { get; private set; }
+    public int _currentLevel { get; private set; } = 0; // Current level of the player
+    public int  MaxLevel { get; private set; } = 100; //
+    public float _currentXP { get; private set; } = 0f; // Current XP the player has
+    public float _currentMaxXP { get; private set; } = 100f; // Default XP needed for leveling up
+    public float XPMULTIPLIER { get; private set; } = 1.5f; // Multiplier for XP needed for next level
     //
     // // Health
     // public int _currentHealth { get; private set; }
@@ -35,6 +38,8 @@ public partial class PlayerCharacter : CharacterTemplate
     public delegate void HealthChangedEventHandler(int current);
     [Signal]
     public delegate void XPChangedEventHandler(float current);
+    [Signal]
+    public delegate void LevelChangedEventHandler(int current);
 	
     // No contructor Needed as the exported fields are initialized in the Godot editor.
 
@@ -43,8 +48,6 @@ public partial class PlayerCharacter : CharacterTemplate
     public override void _Ready()
     {
         // Initialize base attributes for the player character.
-        _currentLevel = 1;
-        _currentXP = 0f;
         _currentRunningSpeed = _baseRunningSpeed;
 
         _currentMaxHealth = BaseHealth;
@@ -205,6 +208,18 @@ public partial class PlayerCharacter : CharacterTemplate
         _currentXP += amount;
         GD.Print("PLAYER | Gained XP: " + amount);
         EmitSignal(SignalName.XPChanged, _currentXP);
+    }
+
+    // Levels up the player if they have enough XP, and emits a signal to update the UI. - AL
+    public void LevelUp()
+    {
+        if(_currentLevel >= MaxLevel) { return; } // Check if the player has reached the max level
+        if (_currentXP < _currentMaxXP) { return; } // Check if the player has enough XP to level up
+        _currentXP -= _currentMaxXP; // Subtract the XP needed for leveling up
+        _currentLevel++;
+        _currentMaxXP *= XPMULTIPLIER; // Increase the XP needed for the next level 
+        GD.Print("PLAYER | Leveled Up! New Level: " + _currentLevel);
+        EmitSignal(SignalName.LevelChanged, _currentLevel);
     }
 
     public override void RegisterKill(CharacterTemplate other)

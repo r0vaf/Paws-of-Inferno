@@ -168,7 +168,8 @@ public partial class MeleeEnemy : EnemyTemplate
 		// This will be used for puzzles and exp tracking. - Matthew Houle [0461754]
 		attacker?.RegisterKill(this);
 
-		PlayerCharacter.Instance?.GainXP(XPValue);
+		// calls function in PlayerCharacter to gain XP when an enemy is killed. - AL
+		PlayerCharacter.Instance.GainXP(XPValue);
 
 		QueueFree();
 	}
