@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://b1qi2jnfq8yfm"]
+
+[ext_resource type="Script" uid="uid://cxru38p1m6gpc" path="res://scripts/Puzzles/PuzzleWaitInSmallCircle.cs" id="1_430w4"]
+[ext_resource type="Texture2D" uid="uid://rrdwhok30rx5" path="res://assets/PlaceHolders/PlaceHolderEventBoss.png" id="2_px66j"]
+
+[node name="PuzzleNode(Waiting)" type="Area2D" unique_id=1344278934 node_paths=PackedStringArray("_rangeSparkles")]
+script = ExtResource("1_430w4")
+_rangeSparkles = NodePath("GPUParticles2D")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=457934923]
+modulate = Color(0.20392157, 1, 1, 1)
+texture = ExtResource("2_px66j")
+
+[node name="HoldTimer" type="Timer" parent="." unique_id=418541898]
+wait_time = 10.0
+one_shot = true
+
+[node name="GPUParticles2D" type="GPUParticles2D" parent="." unique_id=2008083192]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1101083824]

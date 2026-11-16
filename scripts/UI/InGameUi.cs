@@ -4,45 +4,57 @@ using PawsofInferno.scripts;
 
 public partial class InGameUi : Control
 {
-    [Export] public Button PauseButton;
-    [Export] public PauseMenu pauseMenu;
-    [Export] public ProgressBar xpBar;
-    [Export] public Label healthLabel;
-    [Export] public Label PlayerLevelLabel;
-    
-    private PlayerCharacter playerCharacter;
+	[Export] public Button PauseButton;
+	[Export] public PauseMenu pauseMenu;
+	[Export] public ProgressBar xpBar;
+	[Export] public Label healthLabel;
+	[Export] public Label PlayerLevelLabel;
+	
+	private PlayerCharacter playerCharacter;
 
-    public override void _Ready()
-    {
-        playerCharacter = PlayerCharacter.Instance;
-        //Initialize the health - Anna
-        onHealthChanged(playerCharacter.BaseHealth);
-        onLevelChanged(playerCharacter._currentLevel);
+	public override void _Ready()
+	{
+		PauseButton.Pressed += pauseGame;
 
-        PauseButton.Pressed += pauseGame;
-        playerCharacter.HealthChanged += onHealthChanged;
-        playerCharacter.XPChanged += onXPChanged;
-        playerCharacter.LevelChanged += onLevelChanged;
-    }
+		// Wait for the player to finish _Ready() before reading its stats.
+		Callable.From(InitializePlayerHud).CallDeferred();
+	}
 
-    public void pauseGame()
-    {
-        GetTree().Paused = true;
-        pauseMenu.Visible = true;
-    }
+	private void InitializePlayerHud()
+	{
+		playerCharacter = PlayerCharacter.Instance;
+		if (!IsInstanceValid(playerCharacter))
+		{
+			GD.PushError($"{GetPath()}: PlayerCharacter.Instance is missing.");
+			return;
+		}
 
-    public void onHealthChanged(int current)
-    {
-        healthLabel.Text = "Health: " + current;
-    }
+		onHealthChanged(playerCharacter.BaseHealth);
+		onLevelChanged(playerCharacter._currentLevel);
 
-    public void onXPChanged(float current)
-    {
-        xpBar.Value = current;
-    }
+		playerCharacter.HealthChanged += onHealthChanged;
+		playerCharacter.XPChanged += onXPChanged;
+		playerCharacter.LevelChanged += onLevelChanged;
+	}
 
-    public void onLevelChanged(int current)
-    {
-        PlayerLevelLabel.Text = "Level: " + current;
-    }
+	public void pauseGame()
+	{
+		GetTree().Paused = true;
+		pauseMenu.Visible = true;
+	}
+
+	public void onHealthChanged(int current)
+	{
+		healthLabel.Text = "Health: " + current;
+	}
+
+	public void onXPChanged(float current)
+	{
+		xpBar.Value = current;
+	}
+
+	public void onLevelChanged(int current)
+	{
+		PlayerLevelLabel.Text = "Level: " + current;
+	}
 }

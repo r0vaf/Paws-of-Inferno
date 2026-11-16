@@ -49,7 +49,9 @@ public partial class PuzzleFightTheBoss : Area2D
 		// Error if the boss scene or spawn marker is not assigned.
 		if (_bossScene is null || _bossSpawnMarker is null)
 		{
-			GD.PushError("Assign Boss Scene and Boss Spawn Marker in the Inspector.");
+			GD.PushError(
+				$"{GetPath()} | Boss Scene missing: {_bossScene is null} | " +
+				$"Boss Spawn Marker missing: {_bossSpawnMarker is null}");
 			return;
 		}
 
