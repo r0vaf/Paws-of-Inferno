@@ -8,18 +8,21 @@ public partial class InGameUi : Control
     [Export] public PauseMenu pauseMenu;
     [Export] public ProgressBar xpBar;
     [Export] public Label healthLabel;
+    [Export] public Label PlayerLevelLabel;
     
     private PlayerCharacter playerCharacter;
 
     public override void _Ready()
     {
-        playerCharacter = GetTree().GetFirstNodeInGroup("Player") as PlayerCharacter;
+        playerCharacter = PlayerCharacter.Instance;
         //Initialize the health - Anna
         onHealthChanged(playerCharacter.BaseHealth);
+        onLevelChanged(playerCharacter._currentLevel);
 
         PauseButton.Pressed += pauseGame;
         playerCharacter.HealthChanged += onHealthChanged;
         playerCharacter.XPChanged += onXPChanged;
+        playerCharacter.LevelChanged += onLevelChanged;
     }
 
     public void pauseGame()
@@ -30,12 +33,16 @@ public partial class InGameUi : Control
 
     public void onHealthChanged(int current)
     {
-        GD.Print("UI | Receiving Signal - Health Changed");
         healthLabel.Text = "Health: " + current;
     }
 
-    public void onXPChanged(int current)
+    public void onXPChanged(float current)
     {
         xpBar.Value = current;
+    }
+
+    public void onLevelChanged(int current)
+    {
+        PlayerLevelLabel.Text = "Level: " + current;
     }
 }
