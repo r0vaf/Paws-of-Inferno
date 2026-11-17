@@ -2,7 +2,7 @@ namespace PawsofInferno.scripts;
 
 using Godot;
 
-public partial class PuzzleWaitInSmallCircle : Area2D
+public partial class PuzzleWaitInSmallCircle : RewardPuzzle
 {
     [ExportGroup("PuzzleSettings")]
     [Export] private float _puzzleRadius = 100f;
@@ -84,7 +84,7 @@ public partial class PuzzleWaitInSmallCircle : Area2D
         // Complete the puzzle only if the player is still inside and alive.
         if (!IsInstanceValid(player) || !player.Alive) return;
 
-        QueueFree();
+        CompletePuzzle();
     }
 
     private void SetRangeActive(bool active)

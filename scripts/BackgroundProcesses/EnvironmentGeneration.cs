@@ -52,6 +52,8 @@ public partial class EnvironmentGeneration : Node2D
     [Export] private PackedScene[] puzzleScenes;
     [Export] private PackedScene[] bushScenes;
     [Export] private PackedScene[] pillarScenes;
+    [Export] private PackedScene _keyScene;
+    [Export] private Door _door;
 
 
     private Vector2[] puzzleSpawnPositions;
@@ -107,16 +109,32 @@ public partial class EnvironmentGeneration : Node2D
 
     private void GeneratePuzzles()
     {
-        // Generate puzzle instances at the chosen spawn positions
         for (int i = 0; i < puzzleSpawnCount; i++)
         {
-            if (puzzleScenes.Length == 0) continue;
+            if (puzzleScenes.Length == 0)
+                continue;
+
             PackedScene puzzleScene = puzzleScenes[Random.Shared.Next(puzzleScenes.Length)];
-            Node2D puzzleInstance = (Node2D)puzzleScene.Instantiate();
+            var puzzleInstance = puzzleScene.Instantiate<RewardPuzzle>();
+
             puzzleInstance.Position = puzzleSpawnPositions[i];
+            puzzleInstance.Completed += SpawnKey;
+
             AddChild(puzzleInstance);
             GD.Print($"Generated puzzle instance at position {puzzleSpawnPositions[i]}");
         }
+    }
+
+    private void SpawnKey(Vector2 worldPosition)
+    {
+        var key = _keyScene.Instantiate<KeyPickup>();
+        key.Position = ToLocal(worldPosition);
+
+        // Count the key when the player picks it up.
+        key.Collected += _door.OnKeyCollected;
+
+        // The puzzle can complete during a physics callback.
+        CallDeferred(Node.MethodName.AddChild, key);
     }
 
     private void GenerateEnvironment()

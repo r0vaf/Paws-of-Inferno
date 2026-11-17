@@ -1,0 +1,118 @@
+[gd_scene format=3 uid="uid://bjd6781uehcp6"]
+
+[ext_resource type="Script" uid="uid://ycqyn7aoxnna" path="res://scripts/Puzzles/Door.cs" id="1_v7euy"]
+[ext_resource type="Texture2D" uid="uid://e3bjsso5slib" path="res://assets/Environment/limbo_gate_2.png" id="2_d23ok"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_501u1"]
+atlas = ExtResource("2_d23ok")
+region = Rect2(0, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_icsim"]
+atlas = ExtResource("2_d23ok")
+region = Rect2(0, 48, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mksxa"]
+atlas = ExtResource("2_d23ok")
+region = Rect2(48, 48, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_uyysp"]
+atlas = ExtResource("2_d23ok")
+region = Rect2(96, 48, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2qy17"]
+atlas = ExtResource("2_d23ok")
+region = Rect2(144, 48, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_sb0mw"]
+atlas = ExtResource("2_d23ok")
+region = Rect2(192, 48, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_b7dwc"]
+atlas = ExtResource("2_d23ok")
+region = Rect2(240, 48, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qrv4p"]
+atlas = ExtResource("2_d23ok")
+region = Rect2(288, 48, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nqfw8"]
+atlas = ExtResource("2_d23ok")
+region = Rect2(336, 48, 48, 48)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_jyont"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_501u1")
+}],
+"loop": 1,
+"name": &"closed",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_icsim")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_icsim")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_icsim")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mksxa")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_uyysp")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2qy17")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_sb0mw")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_sb0mw")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_sb0mw")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_b7dwc")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_b7dwc")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_b7dwc")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qrv4p")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qrv4p")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qrv4p")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nqfw8")
+}],
+"loop": 0,
+"name": &"open",
+"speed": 8.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_h7n1j"]
+radius = 256.0
+
+[node name="Door" type="Area2D" unique_id=1512465375]
+script = ExtResource("1_v7euy")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=617864530]
+scale = Vector2(4, 4)
+sprite_frames = SubResource("SpriteFrames_jyont")
+animation = &"closed"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1823966102]
+shape = SubResource("CircleShape2D_h7n1j")

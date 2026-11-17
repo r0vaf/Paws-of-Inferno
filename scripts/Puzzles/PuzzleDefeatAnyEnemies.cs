@@ -2,7 +2,7 @@ namespace PawsofInferno.scripts;
 
 using Godot;
 
-public partial class PuzzleDefeatAnyEnemies : Area2D
+public partial class PuzzleDefeatAnyEnemies : RewardPuzzle
 {
 	[ExportSubgroup("PuzzleSettings")]
 	[Export] private float _puzzleRadius;
@@ -77,7 +77,7 @@ public partial class PuzzleDefeatAnyEnemies : Area2D
 		// Prevent another kill in the same frame from completing the puzzle twice.
 		_awardGiven = true;
 		GD.Print("Puzzle completed!");
-		QueueFree();
+		CompletePuzzle();
 	}
 
 	private void SetRangeActive(bool active)

@@ -2,7 +2,7 @@ namespace PawsofInferno.scripts;
 
 using Godot;
 
-public partial class PuzzleFightTheBoss : Area2D
+public partial class PuzzleFightTheBoss : RewardPuzzle
 {
 	[ExportGroup("PuzzleSettings")]
 	[Export] private float _puzzleRadius = 200f;
@@ -113,7 +113,7 @@ public partial class PuzzleFightTheBoss : Area2D
 	private void OnBossDied()
 	{
 		_bossAlive = false;
-		QueueFree();
+		CompletePuzzle();
 	}
 
 	private void SetRangeActive(bool active)
