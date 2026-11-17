@@ -10,6 +10,7 @@ public partial class HordSpawning : Node2D {
 
 	[ExportSubgroup("Enemies")]
 	[Export] private PackedScene[] enemyScenes;
+	[Export] private PackedScene[] rangedEnemyScenes;
 
 	[Export] private float DistanceFromPlayer;
 	

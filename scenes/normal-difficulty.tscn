@@ -2,8 +2,9 @@
 
 [ext_resource type="PackedScene" uid="uid://bjc35tilmd1oa" path="res://scenes/playerCharacter.tscn" id="1_f6nu1"]
 [ext_resource type="Script" uid="uid://b0fudk0k861wr" path="res://scripts/Levels/NormalDifficulty.cs" id="1_pagtr"]
+[ext_resource type="PackedScene" uid="uid://mu0lva808rfu" path="res://scenes/enemies/Enemy-Warrior.tscn" id="3_d8g4p"]
 [ext_resource type="Script" uid="uid://dphelur65e1nq" path="res://scripts/BackgroundProcesses/HordSpawning.cs" id="3_yc8sf"]
-[ext_resource type="PackedScene" uid="uid://mu0lva808rfu" path="res://scenes/greenEnemy.tscn" id="4_iw6lr"]
+[ext_resource type="PackedScene" uid="uid://bsn313s4ejofj" path="res://scenes/enemies/Enemy-Imp.tscn" id="4_dg5eg"]
 [ext_resource type="PackedScene" uid="uid://c2oljymgukwpn" path="res://scenes/gun1.tscn" id="4_vm47e"]
 [ext_resource type="PackedScene" uid="uid://caxvfashu20e0" path="res://scenes/in_game_ui.tscn" id="6_iw6lr"]
 [ext_resource type="PackedScene" uid="uid://1ynmrpbtmj0h" path="res://scenes/gameOver.tscn" id="6_yc8sf"]
@@ -23,7 +24,8 @@ EndScreen = NodePath("CanvasLayer/GameOver")
 
 [node name="HordSpawner" type="Node2D" parent="." unique_id=1757758034]
 script = ExtResource("3_yc8sf")
-enemyScenes = Array[PackedScene]([ExtResource("4_iw6lr")])
+enemyScenes = Array[PackedScene]([ExtResource("3_d8g4p")])
+rangedEnemyScenes = Array[PackedScene]([ExtResource("4_dg5eg")])
 DistanceFromPlayer = 200.0
 SpawnCooldown = 10.0
 WaveSpawnCd = 5.0

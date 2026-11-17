@@ -5,7 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://c2oljymgukwpn" path="res://scenes/gun1.tscn" id="2_f4bko"]
 [ext_resource type="PackedScene" uid="uid://dthgmrii1bmxg" path="res://scenes/sword.tscn" id="3_jap1b"]
 [ext_resource type="Script" uid="uid://dphelur65e1nq" path="res://scripts/BackgroundProcesses/HordSpawning.cs" id="3_qmv6j"]
-[ext_resource type="PackedScene" uid="uid://mu0lva808rfu" path="res://scenes/greenEnemy.tscn" id="4_yfxqf"]
+[ext_resource type="PackedScene" uid="uid://mu0lva808rfu" path="res://scenes/enemies/Enemy-Warrior.tscn" id="4_yfxqf"]
 [ext_resource type="PackedScene" uid="uid://1ynmrpbtmj0h" path="res://scenes/gameOver.tscn" id="6_qmv6j"]
 [ext_resource type="PackedScene" uid="uid://caxvfashu20e0" path="res://scenes/in_game_ui.tscn" id="7_yfxqf"]
 [ext_resource type="Script" uid="uid://d5egq1iv0bjc" path="res://scripts/BackgroundProcesses/EnvironmentGeneration.cs" id="9_243nr"]
@@ -29,6 +29,7 @@ scale = Vector2(1, 1)
 MyWeapons = [NodePath("Gun1"), NodePath("Sword"), null]
 _baseRunningSpeed = 300.0
 EntityName = "Player"
+Description = null
 BaseHealth = 10
 BaseStrength = 3
 BaseMovementSpeed = 150
@@ -36,10 +37,14 @@ BaseMovementSpeed = 150
 [node name="Sword" parent="PlayerCharacter" unique_id=408896033 node_paths=PackedStringArray("Wielder") instance=ExtResource("3_jap1b")]
 visible = false
 Wielder = NodePath("..")
+MyAttackType = null
 
 [node name="Gun1" parent="PlayerCharacter" unique_id=2019252556 node_paths=PackedStringArray("Wielder") instance=ExtResource("2_f4bko")]
 TriggerRadius = 200.0
-AttackDuration = 0.0
+WeaponName = null
+Description = null
+AttackDuration = null
+Range = null
 Wielder = NodePath("..")
 
 [node name="Camera2D" type="Camera2D" parent="PlayerCharacter" unique_id=1927034563]
@@ -49,6 +54,7 @@ scale = Vector2(1.25, 1.25)
 script = ExtResource("3_qmv6j")
 enemyScenes = Array[PackedScene]([ExtResource("4_yfxqf")])
 DistanceFromPlayer = 200.0
+MAX_ENEMIES = null
 SpawnCooldown = 10.0
 WaveSpawnCd = 5.0
 WaveCD = 10.0
@@ -63,6 +69,9 @@ visible = false
 
 [node name="Environment" type="Node2D" parent="." unique_id=1236282590 node_paths=PackedStringArray("_door")]
 script = ExtResource("9_243nr")
+playAreaRadius = null
+puzzleSpawnCount = null
+puzzlePlayAreaRadius = null
 puzzleMinSpawnRadius = 512.0
 puzzleMaxSpawnRadius = 1024.0
 density = 10.0

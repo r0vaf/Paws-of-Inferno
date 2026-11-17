@@ -9,24 +9,14 @@ public partial class MeleeEnemy : EnemyTemplate
 	
 	Timer attackTimer = new Timer() {OneShot = true};
 
+	[ExportGroup("Imports")]
 	[Export] AnimatedSprite2D animatedSprite2D;
-	[Export] Area2D sight;
 
 	private PlayerCharacter playerCharacter;
 	
-	// Don't need Level
-	// _Strength is on parent class
-
-	[ExportGroup ("Stats")]
-	[Export] protected int reloadTime;
-	[Export] protected double attackRange;
-
-	private bool _attacking;
-
-	// Movement
-	private State _currentState;
-	private FacingDirection _currentFacingDirection;
 	private Vector2 _targetPosition;
+
+	// ----- GODOT OVERRIDES -----
 
 	public override void _Ready()
 	{
@@ -69,6 +59,8 @@ public partial class MeleeEnemy : EnemyTemplate
 
 	}
 
+	
+
 	// MOVEMENT
 	// Applies movement for the frame: runs attack check, syncs hitbox, sets velocity, animates, moves.
 	public void processMovement(double delta, Vector2 direction)
@@ -82,9 +74,7 @@ public partial class MeleeEnemy : EnemyTemplate
 		Velocity = velocity;
 		playWalkAnimation(direction);
 
-
 		MoveAndSlide();
-
 	}
 
 	// ANIMATION
@@ -110,6 +100,8 @@ public partial class MeleeEnemy : EnemyTemplate
 		}
 	}
 
+
+	// ----- CHARACTER TEMPLATE OVERRIDES -----
 
 	// I REPLACED SIGHT WITH THE FACT THAT THE ENEMY ALWAYS KNOW WHERE THE PLAYER IS.
 
@@ -157,6 +149,12 @@ public partial class MeleeEnemy : EnemyTemplate
 		return true;
 	}
 
+	public override void RegisterKill(CharacterTemplate other)
+	{
+		return; // Melee enemies do not track kills. Abstract method implementation.
+	}
+
+	// ----- ENEMY TEMPLATE OVERRIDES -----
 	public override void killEnemy(CharacterTemplate attacker = null)
 	{
 		Alive = false;
@@ -209,12 +207,6 @@ public partial class MeleeEnemy : EnemyTemplate
 		_targetPosition = new Vector2();
 		_attacking = false;
 		//myWeapon.attackFinished();
-	}
-
-
-	public override void RegisterKill(CharacterTemplate other)
-	{
-		return; // Melee enemies do not track kills. Abstract method implementation.
 	}
 
 }

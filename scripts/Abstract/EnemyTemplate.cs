@@ -14,10 +14,17 @@ public abstract partial class EnemyTemplate : CharacterTemplate {
     [Export] public float XPValue = 5.0f; // Default XP value for killing this enemy
     // ENEMY BEHAVIOR
     protected enum State {ROAMING, FOLLOWING, ATTACKING, FLEEING, HEALING}
-    private State _currentState;
+    protected State _currentState;
+    protected FacingDirection _currentFacingDirection;
+
+    [Export] protected int reloadTime;
+	[Export] protected double attackRange;
+    protected bool _attacking;
 
     public abstract Vector2 followTarget(double delta, Node2D target);
     public abstract void attack();
     public abstract void attackDone();
     public abstract void killEnemy(CharacterTemplate attacker = null);
+
+    
 }
