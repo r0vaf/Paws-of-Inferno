@@ -1,116 +1,146 @@
 namespace PawsofInferno.scripts;
 
 using System;
+using System.Collections.Generic;
+using System.Linq;
 using Godot;
 
-public partial class HordSpawning : Node2D {
-	
-	const bool DEBUG = true;
+public partial class HordSpawning : Node2D
+{
+    [ExportGroup("Settings")]
+    [ExportSubgroup("WaveSettings")]
+    // Trickle, Trickle +, Hoard --, Hoard -, Hoard
+    [Export] private float[] stageSeconds = { 30f, 30f, 30f, 30f, 30f };
+    [Export] private float[] spawnIntervals = { 5f, 3f, 1.5f, 1f, 0.5f };
 
+    [ExportSubgroup("Enemies")]
+    [Export] private float DistanceFromPlayer = 150f;
+    [Export] private float healthMultiplierPerLoop = 1.25f;
+    [Export] private float damageMultiplierPerLoop = 1.20f;
+    [Export] private float xpMultiplierPerLoop = 1f;
+    [Export] private int MAX_ENEMIES = 100;
 
-	[ExportSubgroup("Enemies")]
-	[Export] private PackedScene[] enemyScenes;
-	[Export] private PackedScene[] rangedEnemyScenes;
+    [ExportGroup("Imports")]
+    [ExportSubgroup("Enemies")]
+    [Export] private PackedScene[] enemyScenes;
+    [Export] private PackedScene[] rangedEnemyScenes;
 
-	[Export] private float DistanceFromPlayer;
-	
-	// This is technically a constant, but we are using Export to make it adjustable in the editor.
-	[Export] private int MAX_ENEMIES = 100;
+    private readonly Timer stageTimer = new() { OneShot = true };
+    private readonly Timer spawnTimer = new();
 
-	private PlayerCharacter playerCharacter;
-	
-	private int _currentEnemies;
-	
-	//Default spawn cooldown and spawn cooldown during wave
-	Timer spawnTimer = new  Timer(){OneShot = false};
-	[Export] private float SpawnCooldown;
-	[Export] private float WaveSpawnCd;
-	
-	// Wave timer, sets how much time is between waves and keeps track of that
-	Timer waveCDTimer = new Timer(){OneShot = false};
-	[Export] private float WaveCD;
-	
-	// Wave timer, how long does the wave last 
-	Timer waveRuntimeTimer = new Timer(){OneShot = false};
-	[Export] private float WaveRuntime;
+    private readonly Queue<PackedScene> _meleeQueue = new();
+    private readonly Queue<PackedScene> _rangedQueue = new();
 
-	public override void _Ready() {
+    private PlayerCharacter playerCharacter;
+    private PackedScene _waveMeleeScene;
+    private PackedScene _waveRangedScene;
+    private int _currentStage;
+    private int _completedLoops;
+    private int _currentEnemies;
 
-		// Get the player character from the scene tree.
-		// Please update if the name of the player character group changes.
-		playerCharacter = GetTree().GetFirstNodeInGroup("Player") as PlayerCharacter;
-		
-		AddChild(spawnTimer);
-		AddChild(waveCDTimer);
-		AddChild(waveRuntimeTimer);
-		spawnTimer.Start(SpawnCooldown);
-		waveCDTimer.Start(WaveCD);
-		spawnTimer.Timeout += SpawnEnemy;
-		waveCDTimer.Timeout += startWave;
-		waveRuntimeTimer.Timeout += endWave;
-	}
-	
+    // Stage indices start at zero.
+    private bool IsHoardStage => _currentStage is >= 2 and <= 4;
 
-	public override void _Process(double delta) {
-		
-	}
+    public override void _Ready()
+    {
+        playerCharacter = GetTree().GetFirstNodeInGroup("Player") as PlayerCharacter;
 
-	private void startWave()
-	{
-		waveRuntimeTimer.Start(WaveRuntime);
-		spawnTimer.Start(WaveSpawnCd);
-	}
+        AddChild(stageTimer);
+        AddChild(spawnTimer);
 
-	private void endWave()
-	{
-		waveCDTimer.Start(WaveCD);
-		spawnTimer.Start(SpawnCooldown);
-	}
+        stageTimer.Timeout += AdvanceStage;
+        spawnTimer.Timeout += SpawnEnemy;
 
-	private void SpawnEnemy() {
-		// Check if the maximum number of enemies has been reached.
-		if (_currentEnemies >= MAX_ENEMIES) {
-			return;
-		}
+        StartStage();
+    }
 
-		// Check if there are any enemy scenes available to spawn.
-		// This avoids trying to spawn an enemy when no enemy scenes are available.
-		if (enemyScenes.Length == 0) {
-			return;
-		}
+    private void StartStage()
+    {
+        // Pick the enemy types once for the whole stage.
+        _waveMeleeScene = PickWaveScene(enemyScenes, _meleeQueue, _waveMeleeScene);
 
-		if (playerCharacter == null)
-		{
-			GD.PrintErr("PLAYER IS NULL!");
-			return;
-		}
+        if (IsHoardStage)
+        {
+            _waveRangedScene = PickWaveScene(
+                rangedEnemyScenes, _rangedQueue, _waveRangedScene);
+        }
 
-		// For now we are doing random selection of enemy scenes.
-		// Will update later for wave management
-		var enemyScene = enemyScenes[GD.Randi() % enemyScenes.Length];
-		var enemyInstance = enemyScene.Instantiate() as Node2D;
-		if (enemyInstance != null) {
-			
-			if (DEBUG) { GD.Print("Spawning enemy instance: ", enemyInstance); }
+        stageTimer.Start(stageSeconds[_currentStage]);
+        spawnTimer.Start(spawnIntervals[_currentStage]);
+    }
 
-			// Configure the enemy instance before adding it to the scene.
-			AddChild(enemyInstance);
+    private void AdvanceStage()
+    {
+        _currentStage++;
 
-			// Increase the size of the enemy x2.
-			enemyInstance.Scale *= 1;  
+        if (_currentStage == stageSeconds.Length)
+        {
+            _currentStage = 0;
+            _completedLoops++;
+        }
 
-			// Pick a random angle around the player.
-			float angle = (float)GD.RandRange(0, Math.Tau);
+        StartStage();
+    }
 
-			// Converts the angle + distance into a position relative to the player.
-			Vector2 spawnOffset = new Vector2(Mathf.Cos(angle), Mathf.Sin(angle)) * DistanceFromPlayer;
+    private static PackedScene PickWaveScene(
+        PackedScene[] pool, Queue<PackedScene> remaining, PackedScene previous)
+    {
+        if (remaining.Count == 0)
+        {
+            var scenes = (pool ?? Array.Empty<PackedScene>())
+                .Where(scene => scene != null)
+                .Distinct()
+                .ToArray();
 
-			// Spawn relative to the player.
-			enemyInstance.GlobalPosition = playerCharacter.GlobalPosition + spawnOffset;
+            if (scenes.Length == 0)
+                return null;
 
-			if (DEBUG) { GD.Print("Enemy spawned at position: ", enemyInstance.GlobalPosition); }
+            Random.Shared.Shuffle(scenes);
 
-			_currentEnemies++;
-		}
-	}
+            // Avoid repeating the last type across a reshuffle.
+            if (scenes.Length > 1 && scenes[0] == previous)
+                (scenes[0], scenes[1]) = (scenes[1], scenes[0]);
+
+            foreach (PackedScene scene in scenes)
+                remaining.Enqueue(scene);
+        }
+
+        return remaining.Dequeue();
+    }
+
+    private void SpawnEnemy()
+    {
+        if (_currentEnemies >= MAX_ENEMIES ||
+            !IsInstanceValid(playerCharacter) || !playerCharacter.Alive)
+        {
+            return;
+        }
+
+        PackedScene scene = _waveMeleeScene;
+
+        // When both types are available, give each a 50% chance per spawn.
+        if (IsHoardStage && _waveRangedScene != null &&
+            (scene == null || Random.Shared.Next(2) == 0))
+        {
+            scene = _waveRangedScene;
+        }
+
+        if (scene == null)
+            return;
+
+        var enemy = scene.Instantiate<EnemyTemplate>();
+
+        float angle = (float)GD.RandRange(0.0, Math.Tau);
+        Vector2 offset = new Vector2(Mathf.Cos(angle), Mathf.Sin(angle)) * DistanceFromPlayer;
+        enemy.Position = ToLocal(playerCharacter.GlobalPosition + offset);
+
+        // Scale base stats before the enemy initializes its current stats in _Ready().
+        enemy.multiplyBaseHealth(Mathf.Pow(healthMultiplierPerLoop, _completedLoops));
+        enemy.multiplyBaseDamage(Mathf.Pow(damageMultiplierPerLoop, _completedLoops));
+        enemy.multiplyXPValue(Mathf.Pow(xpMultiplierPerLoop, _completedLoops));
+
+        _currentEnemies++;
+        enemy.TreeExited += () => _currentEnemies--;
+        AddChild(enemy);
+    }
 }

@@ -24,13 +24,10 @@ EndScreen = NodePath("CanvasLayer/GameOver")
 
 [node name="HordSpawner" type="Node2D" parent="." unique_id=1757758034]
 script = ExtResource("3_yc8sf")
+DistanceFromPlayer = 200.0
+xpMultiplierPerLoop = 1.15
 enemyScenes = Array[PackedScene]([ExtResource("3_d8g4p")])
 rangedEnemyScenes = Array[PackedScene]([ExtResource("4_dg5eg")])
-DistanceFromPlayer = 200.0
-SpawnCooldown = 10.0
-WaveSpawnCd = 5.0
-WaveCD = 10.0
-WaveRuntime = 10.0
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=435587420]
 

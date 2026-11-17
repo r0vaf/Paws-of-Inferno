@@ -26,5 +26,19 @@ public abstract partial class EnemyTemplate : CharacterTemplate {
     public abstract void attackDone();
     public abstract void killEnemy(CharacterTemplate attacker = null);
 
+    public void multiplyBaseHealth(float multiplier)
+    {
+        BaseHealth = (int) (BaseHealth * multiplier);
+    }
+
+    public void multiplyBaseDamage(float multiplier)
+    {
+        BaseStrength = (int) (BaseStrength * multiplier);
+    }
+
+    public void multiplyXPValue(float multiplier)
+    {
+        XPValue *= multiplier;
+    }
     
 }
