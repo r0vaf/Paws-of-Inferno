@@ -12,6 +12,12 @@ public partial class Door : Area2D
     private int _keysRemaining;
     private bool _opened;
 
+    [Signal] public delegate void PlayerExitedEventHandler();
+
+    private Area2D _exitArea;
+    private bool _fullyOpen;
+    private bool _playerExited;
+
     public override void _Ready()
     {
         _sprite = GetNode<AnimatedSprite2D>("AnimatedSprite2D");
@@ -28,6 +34,10 @@ public partial class Door : Area2D
         }
 
         BodyEntered += OnBodyEntered;
+
+        _exitArea = GetNode<Area2D>("ExitArea");
+        _exitArea.BodyEntered += TryPlayerExit;
+        _sprite.AnimationFinished += OnDoorAnimationFinished;
     }
 
     public void OnKeyCollected()
@@ -53,5 +63,29 @@ public partial class Door : Area2D
     {
         if (_keysLabel != null)
             _keysLabel.Text = $"Keys remaining: {_keysRemaining}";
+    }
+
+    private void OnDoorAnimationFinished()
+    {
+        if (!_opened || _sprite.Animation != "open")
+            return;
+
+        _fullyOpen = true;
+
+        // The player may already be standing in the doorway as it opens.
+        foreach (Node2D body in _exitArea.GetOverlappingBodies())
+            TryPlayerExit(body);
+    }
+
+    private void TryPlayerExit(Node2D body)
+    {
+        if (!_fullyOpen || _playerExited ||
+            body is not PlayerCharacter player || !player.Alive)
+        {
+            return;
+        }
+
+        _playerExited = true;
+        EmitSignal(SignalName.PlayerExited);
     }
 }

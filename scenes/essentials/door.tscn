@@ -106,6 +106,9 @@ animations = [{
 [sub_resource type="CircleShape2D" id="CircleShape2D_h7n1j"]
 radius = 256.0
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_h7n1j"]
+size = Vector2(96, 20)
+
 [node name="Door" type="Area2D" unique_id=1512465375]
 script = ExtResource("1_v7euy")
 
@@ -116,3 +119,9 @@ animation = &"closed"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1823966102]
 shape = SubResource("CircleShape2D_h7n1j")
+
+[node name="ExitArea" type="Area2D" parent="." unique_id=2058787237]
+position = Vector2(0, 78)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ExitArea" unique_id=4232700]
+shape = SubResource("RectangleShape2D_h7n1j")
