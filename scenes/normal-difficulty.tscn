@@ -15,6 +15,7 @@
 [ext_resource type="PackedScene" uid="uid://chwwu8e1pfp0q" path="res://scenes/environment/pillars_1.tscn" id="14_d8g4p"]
 [ext_resource type="PackedScene" uid="uid://btcg7vq7hk50k" path="res://scenes/essentials/key.tscn" id="14_dg5eg"]
 [ext_resource type="PackedScene" uid="uid://bjd6781uehcp6" path="res://scenes/essentials/door.tscn" id="15_sjxsm"]
+[ext_resource type="PackedScene" uid="uid://b3v42cnfchx07" path="res://scenes/puzzles/puzzle_node(surrounded).tscn" id="15_wu8fs"]
 [ext_resource type="PackedScene" uid="uid://dwnfmotanj7fa" path="res://scenes/weapons/weapon_sword.tscn" id="16_weapon_sword"]
 [ext_resource type="PackedScene" uid="uid://dnrqglebdle1c" path="res://scenes/weapons/weapon_hot_lava.tscn" id="17_weapon_lava"]
 [ext_resource type="PackedScene" uid="uid://b2oi58alfrc5t" path="res://scenes/weapons/weapon_chain_lightning.tscn" id="18_weapon_lightning"]
@@ -60,7 +61,7 @@ puzzleMaxSpawnRadius = 1024.0
 density = 10.0
 bushWeight = 10.0
 pillarWeight = 6.0
-puzzleScenes = Array[PackedScene]([ExtResource("9_mlll2"), ExtResource("8_1nhe3"), ExtResource("10_epcf1")])
+puzzleScenes = Array[PackedScene]([ExtResource("9_mlll2"), ExtResource("8_1nhe3"), ExtResource("10_epcf1"), ExtResource("15_wu8fs")])
 bushScenes = Array[PackedScene]([ExtResource("13_epcf1")])
 pillarScenes = Array[PackedScene]([ExtResource("14_d8g4p")])
 _keyScene = ExtResource("14_dg5eg")

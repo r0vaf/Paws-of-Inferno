@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://b3v42cnfchx07"]
+
+[ext_resource type="Script" uid="uid://bcwxaono8laat" path="res://scripts/Puzzles/PuzzleSurrounded.cs" id="1_4kr3t"]
+[ext_resource type="PackedScene" uid="uid://bsn313s4ejofj" path="res://scenes/enemies/Enemy-Imp.tscn" id="2_5gk7p"]
+[ext_resource type="Texture2D" uid="uid://ojkny85d3xtl" path="res://assets/PlaceHolders/MoreCircles.png" id="3_k0jq6"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_h7n1j"]
+radius = 16.0
+
+[node name="puzzle_node(surrounded)" type="Area2D" unique_id=804625663]
+script = ExtResource("1_4kr3t")
+EnemyScene = ExtResource("2_5gk7p")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1611344616]
+texture = ExtResource("3_k0jq6")
+hframes = 5
+frame = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=198137725]
+shape = SubResource("CircleShape2D_h7n1j")
