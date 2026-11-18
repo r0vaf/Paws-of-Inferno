@@ -1,0 +1,113 @@
+[gd_scene format=3 uid="uid://dwnfmotanj7fa"]
+
+[ext_resource type="Script" uid="uid://bs7tp4ocw7ptp" path="res://scripts/Weapons/Sword.cs" id="1_ruf80"]
+[ext_resource type="Texture2D" uid="uid://c3brj8re60ogk" path="res://assets/weapons/weapon1_sword.png" id="2_vk8bs"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_4n47x"]
+radius = 18.027756
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7vero"]
+atlas = ExtResource("2_vk8bs")
+region = Rect2(0, 96, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_p7abf"]
+atlas = ExtResource("2_vk8bs")
+region = Rect2(48, 96, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_efyfk"]
+atlas = ExtResource("2_vk8bs")
+region = Rect2(96, 96, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lfi43"]
+atlas = ExtResource("2_vk8bs")
+region = Rect2(144, 96, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ammso"]
+atlas = ExtResource("2_vk8bs")
+region = Rect2(192, 96, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jg5rj"]
+atlas = ExtResource("2_vk8bs")
+region = Rect2(240, 96, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_uag8q"]
+atlas = ExtResource("2_vk8bs")
+region = Rect2(288, 96, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_afa3s"]
+atlas = ExtResource("2_vk8bs")
+region = Rect2(336, 96, 48, 48)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_h7n1j"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7vero")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_p7abf")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_efyfk")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_lfi43")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ammso")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jg5rj")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_uag8q")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_afa3s")
+}],
+"loop": 0,
+"name": &"attack",
+"speed": 8.0
+}]
+
+[node name="Weapon-Sword" type="Node2D" unique_id=1724566931 node_paths=PackedStringArray("AttackRegion", "sprite", "Wielder", "PrimaryIcon", "SecondaryIcon")]
+script = ExtResource("1_ruf80")
+AttackRegion = NodePath("Area2D")
+sprite = NodePath("Area2D/AnimatedSprite2D")
+WeaponName = "Sword"
+AttackDuration = 2.0
+Damage = 10
+Range = 15.0
+Wielder = NodePath("")
+MyAttackType = 1
+PrimaryIcon = NodePath("Icon1")
+SecondaryIcon = NodePath("Icon2")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1953119187]
+position = Vector2(0, 10)
+scale = Vector2(3, 3)
+collision_mask = 3
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=224524523]
+shape = SubResource("CircleShape2D_4n47x")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Area2D" unique_id=1670271250]
+sprite_frames = SubResource("SpriteFrames_h7n1j")
+animation = &"attack"
+
+[node name="Icon1" type="Sprite2D" parent="." unique_id=102283153]
+position = Vector2(25, 0)
+scale = Vector2(0.75, 0.75)
+texture = ExtResource("2_vk8bs")
+hframes = 8
+vframes = 3
+frame = 15
+
+[node name="Icon2" type="Sprite2D" parent="." unique_id=13224075]
+position = Vector2(-25, 0)
+rotation = 3.1415927
+scale = Vector2(0.75, 0.75)
+texture = ExtResource("2_vk8bs")
+hframes = 8
+vframes = 3
+frame = 15

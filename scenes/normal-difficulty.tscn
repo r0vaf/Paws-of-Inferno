@@ -5,10 +5,11 @@
 [ext_resource type="PackedScene" uid="uid://mu0lva808rfu" path="res://scenes/enemies/Enemy-Warrior.tscn" id="3_d8g4p"]
 [ext_resource type="Script" uid="uid://dphelur65e1nq" path="res://scripts/BackgroundProcesses/HordSpawning.cs" id="3_yc8sf"]
 [ext_resource type="PackedScene" uid="uid://bsn313s4ejofj" path="res://scenes/enemies/Enemy-Imp.tscn" id="4_dg5eg"]
-[ext_resource type="PackedScene" uid="uid://c2oljymgukwpn" path="res://scenes/gun1.tscn" id="4_vm47e"]
 [ext_resource type="PackedScene" uid="uid://caxvfashu20e0" path="res://scenes/in_game_ui.tscn" id="6_iw6lr"]
 [ext_resource type="PackedScene" uid="uid://1ynmrpbtmj0h" path="res://scenes/gameOver.tscn" id="6_yc8sf"]
 [ext_resource type="PackedScene" uid="uid://b1byx8jxv3678" path="res://scenes/puzzles/puzzle_node(defeat_x).tscn" id="8_1nhe3"]
+[ext_resource type="Texture2D" uid="uid://bby2lfi4e61no" path="res://assets/PlaceHolders/PlaceHolderWeapons.png" id="8_dg5eg"]
+[ext_resource type="Script" uid="uid://cxj3a5sup0odd" path="res://scripts/Weapons/ChainLightning.cs" id="8_sjxsm"]
 [ext_resource type="PackedScene" uid="uid://dntuqmsnfwgcm" path="res://scenes/puzzles/puzzle_node(boss_fight).tscn" id="9_mlll2"]
 [ext_resource type="PackedScene" uid="uid://b1qi2jnfq8yfm" path="res://scenes/puzzles/puzzle_node(waiting).tscn" id="10_epcf1"]
 [ext_resource type="Script" uid="uid://d5egq1iv0bjc" path="res://scripts/BackgroundProcesses/EnvironmentGeneration.cs" id="12_d8g4p"]
@@ -16,6 +17,9 @@
 [ext_resource type="PackedScene" uid="uid://chwwu8e1pfp0q" path="res://scenes/environment/pillars_1.tscn" id="14_d8g4p"]
 [ext_resource type="PackedScene" uid="uid://btcg7vq7hk50k" path="res://scenes/essentials/key.tscn" id="14_dg5eg"]
 [ext_resource type="PackedScene" uid="uid://bjd6781uehcp6" path="res://scenes/essentials/door.tscn" id="15_sjxsm"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_h7n1j"]
+radius = 0.01
 
 [node name="Main" type="Node2D" unique_id=839167982 node_paths=PackedStringArray("Player", "EndScreen")]
 script = ExtResource("1_pagtr")
@@ -37,9 +41,9 @@ rangedEnemyScenes = Array[PackedScene]([ExtResource("4_dg5eg")])
 visible = false
 
 [node name="PlayerCharacter" parent="." unique_id=153213945 node_paths=PackedStringArray("MyWeapons") instance=ExtResource("1_f6nu1")]
-position = Vector2(0, 50)
+position = Vector2(0, 250)
 scale = Vector2(1, 1)
-MyWeapons = [NodePath("Gun1"), null, null]
+MyWeapons = [NodePath("Weapon-ChainLightning"), null, null]
 _baseRunningSpeed = 300.0
 EntityName = "Player"
 Description = "The Player Character"
@@ -50,11 +54,41 @@ BaseMovementSpeed = 150
 [node name="Camera2D" type="Camera2D" parent="PlayerCharacter" unique_id=1927034563]
 zoom = Vector2(1.25, 1.25)
 
-[node name="Gun1" parent="PlayerCharacter" unique_id=589316681 node_paths=PackedStringArray("Wielder") instance=ExtResource("4_vm47e")]
+[node name="Weapon-ChainLightning" type="Node2D" parent="PlayerCharacter" unique_id=1479445247 node_paths=PackedStringArray("Wielder", "PrimaryIcon", "SecondaryIcon")]
+script = ExtResource("8_sjxsm")
+WeaponName = "Chain Lightning"
+Description = "Zaps an amount of enemies dealing Magic Damage."
 AttackDuration = 3.0
-Range = 15.0
+Damage = 3
+Range = 250.0
 Wielder = NodePath("..")
-MyAttackType = 2
+MyAttackType = 3
+PrimaryIcon = NodePath("Icon1")
+SecondaryIcon = NodePath("Icon2")
+
+[node name="CastArea" type="Area2D" parent="PlayerCharacter/Weapon-ChainLightning" unique_id=1017870360]
+position = Vector2(0, 12)
+collision_mask = 3
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PlayerCharacter/Weapon-ChainLightning/CastArea" unique_id=413641141]
+shape = SubResource("CircleShape2D_h7n1j")
+
+[node name="Bolt" type="Line2D" parent="PlayerCharacter/Weapon-ChainLightning" unique_id=273643951]
+
+[node name="Cooldown" type="Timer" parent="PlayerCharacter/Weapon-ChainLightning" unique_id=337809025]
+one_shot = true
+
+[node name="Icon1" type="Sprite2D" parent="PlayerCharacter/Weapon-ChainLightning" unique_id=964407228]
+position = Vector2(30, 0)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("8_dg5eg")
+hframes = 2
+
+[node name="Icon2" type="Sprite2D" parent="PlayerCharacter/Weapon-ChainLightning" unique_id=1791832923]
+position = Vector2(-30, 0)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("8_dg5eg")
+hframes = 2
 
 [node name="Environment" type="Node2D" parent="." unique_id=1206360758 node_paths=PackedStringArray("_door")]
 script = ExtResource("12_d8g4p")
@@ -73,3 +107,5 @@ _door = NodePath("../Door")
 [node name="Door" parent="." unique_id=1512465375 instance=ExtResource("15_sjxsm")]
 position = Vector2(0, -125)
 _requiredKeys = 6
+
+[editable path="PlayerCharacter"]

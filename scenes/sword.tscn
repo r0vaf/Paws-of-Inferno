@@ -62,7 +62,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_p4x8v")
 }],
-"loop": 1,
+"loop": 0,
 "name": &"attack",
 "speed": 8.0
 }]
@@ -91,7 +91,6 @@ metadata/_edit_group_ = true
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="AttackRegion" unique_id=176307581]
 sprite_frames = SubResource("SpriteFrames_vcqtk")
 animation = &"attack"
-autoplay = "attack"
 frame_progress = 0.36106274
 offset = Vector2(-13.5, 0)
 

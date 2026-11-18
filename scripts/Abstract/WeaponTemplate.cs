@@ -15,7 +15,16 @@ public abstract partial class WeaponTemplate : Node2D {
     [Export] public CharacterTemplate Wielder {get; protected set;}
     [Export] public AttackType MyAttackType { get; protected set; }
     
-    
+    [ExportGroup("Imports")]
+    [ExportSubgroup("Icons")]
+    [Export] public Sprite2D PrimaryIcon { get; private set; }
+    [Export] public Sprite2D SecondaryIcon { get; private set; }
+
+    protected int WeaponLevel = 1;
+    public int Level => WeaponLevel;
+    public const int MaxWeaponLevel = 10;
+    public virtual bool CanLevelUp => false;
+    public virtual bool LevelUp() => false;
     
     // Making abstract ensures that all specific weapon types must implement their own attack behavior.
     public abstract void attack(int damageBonus, CharacterTemplate weilder);

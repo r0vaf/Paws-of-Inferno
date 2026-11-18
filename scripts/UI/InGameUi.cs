@@ -30,7 +30,9 @@ public partial class InGameUi : Control
 		}
 
 		onHealthChanged(playerCharacter.BaseHealth);
+		CreateWeaponUpgradeControls();
 		onLevelChanged(playerCharacter._currentLevel);
+		onXPChanged(playerCharacter._currentXP);
 
 		playerCharacter.HealthChanged += onHealthChanged;
 		playerCharacter.XPChanged += onXPChanged;
@@ -50,11 +52,13 @@ public partial class InGameUi : Control
 
 	public void onXPChanged(float current)
 	{
+		xpBar.MaxValue = playerCharacter._currentMaxXP;
 		xpBar.Value = current;
 	}
 
 	public void onLevelChanged(int current)
 	{
 		PlayerLevelLabel.Text = "Level: " + current;
+		UpdateWeaponUpgradeButtons();
 	}
 }

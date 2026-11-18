@@ -18,6 +18,8 @@ public partial class PlayerCharacter : CharacterTemplate
 	public int  MaxLevel { get; private set; } = 1000; //
 	public float _currentXP { get; private set; } = 0f; // Current XP the player has
 	public float _currentMaxXP { get; private set; } = 100f; // Default XP needed for leveling up
+	private int _pendingWeaponUpgrades;
+	public int PendingWeaponUpgrades => _pendingWeaponUpgrades;
 	public float XPMULTIPLIER { get; private set; } = 1.5f; // Multiplier for XP needed for next level
 	//
 	// // Health
@@ -204,22 +206,37 @@ public partial class PlayerCharacter : CharacterTemplate
 
 	public void GainXP(float amount)
 	{
-		// Here it is, assuming that the player gains the full XP value of the enemy killed. - AL
 		_currentXP += amount;
-		GD.Print("PLAYER | Gained XP: " + amount);
+		LevelUp();
 		EmitSignal(SignalName.XPChanged, _currentXP);
 	}
 
-	// Levels up the player if they have enough XP, and emits a signal to update the UI. - AL
 	public void LevelUp()
 	{
-		if(_currentLevel >= MaxLevel) { return; } // Check if the player has reached the max level
-		if (_currentXP < _currentMaxXP) { return; } // Check if the player has enough XP to level up
-		_currentXP -= _currentMaxXP; // Subtract the XP needed for leveling up
-		_currentLevel++;
-		_currentMaxXP *= XPMULTIPLIER; // Increase the XP needed for the next level 
-		GD.Print("PLAYER | Leveled Up! New Level: " + _currentLevel);
-		EmitSignal(SignalName.LevelChanged, _currentLevel);
+		while (_currentLevel < MaxLevel && _currentXP >= _currentMaxXP)
+		{
+			_currentXP -= _currentMaxXP;
+			_currentLevel++;
+			_currentMaxXP *= XPMULTIPLIER;
+
+			if (MyWeapons.Any(weapon => IsInstanceValid(weapon) && weapon.CanLevelUp))
+				_pendingWeaponUpgrades++;
+
+			EmitSignal(SignalName.LevelChanged, _currentLevel);
+		}
+	}
+
+	public bool TryUpgradeWeapon(int slot)
+	{
+		if (!Alive || _pendingWeaponUpgrades == 0 || slot < 0 || slot >= MyWeapons.Length)
+			return false;
+
+		WeaponTemplate weapon = MyWeapons[slot];
+		if (!IsInstanceValid(weapon) || !weapon.CanLevelUp || !weapon.LevelUp())
+			return false;
+
+		_pendingWeaponUpgrades--;
+		return true;
 	}
 
 	public override void RegisterKill(CharacterTemplate other)
