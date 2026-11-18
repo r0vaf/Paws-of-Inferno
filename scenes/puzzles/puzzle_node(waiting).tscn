@@ -5,6 +5,7 @@
 
 [node name="PuzzleNode(Waiting)" type="Area2D" unique_id=1344278934 node_paths=PackedStringArray("_rangeSparkles")]
 script = ExtResource("1_430w4")
+_puzzleRadius = 50.0
 _rangeSparkles = NodePath("GPUParticles2D")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=457934923]

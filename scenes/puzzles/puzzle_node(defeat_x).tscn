@@ -15,8 +15,8 @@ gravity = Vector3(0, 98, 0)
 
 [node name="PuzzleNode(DefeatX)" type="Area2D" unique_id=598611080 node_paths=PackedStringArray("_rangeSparkles")]
 script = ExtResource("1_5jfdm")
-_puzzleRadius = 300.0
-_enemiesRequired = 2
+_puzzleRadius = 500.0
+_enemiesRequired = 25
 _rangeSparkles = NodePath("GPUParticles2D")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1164765848]

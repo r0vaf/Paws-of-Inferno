@@ -6,21 +6,23 @@
 [sub_resource type="CircleShape2D" id="CircleShape2D_h7n1j"]
 radius = 0.01
 
-[node name="Weapon-ChainLightning" type="Node2D" unique_id=1779061588 node_paths=PackedStringArray("Wielder", "PrimaryIcon", "SecondaryIcon")]
+[node name="Weapon-ChainLightning" type="Node2D" unique_id=1779061588 node_paths=PackedStringArray("PrimaryIcon", "SecondaryIcon")]
 script = ExtResource("1_iccrh")
+JumpRange = 150.0
+DamageIncrease = 10
 WeaponName = "Chain Lightning"
 Description = "Zaps an amount of enemies dealing Magic Damage."
 AttackDuration = 3.0
-Damage = 3
-Range = 250.0
-Wielder = NodePath("")
+Damage = 25
+Range = 200.0
 MyAttackType = 3
 PrimaryIcon = NodePath("Icon1")
 SecondaryIcon = NodePath("Icon2")
 
 [node name="CastArea" type="Area2D" parent="." unique_id=505182305]
 position = Vector2(0, 12)
-collision_mask = 3
+collision_layer = 0
+collision_mask = 6
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="CastArea" unique_id=461543602]
 shape = SubResource("CircleShape2D_h7n1j")

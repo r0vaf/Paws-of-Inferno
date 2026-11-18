@@ -102,7 +102,6 @@ public partial class PuzzleFightTheBoss : RewardPuzzle
 
 
 
-		_boss.Scale *= 4f;
 
 
 		// ----- END BOSS CHANGES ----- ///

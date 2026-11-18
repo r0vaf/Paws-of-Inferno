@@ -121,6 +121,7 @@ public partial class EnvironmentGeneration : Node2D
             puzzleInstance.Completed += SpawnKey;
 
             AddChild(puzzleInstance);
+            GeneratePuzzleArrow(puzzleSpawnPositions[i]);
             GD.Print($"Generated puzzle instance at position {puzzleSpawnPositions[i]}");
         }
     }

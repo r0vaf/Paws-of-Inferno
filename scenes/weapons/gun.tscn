@@ -10,11 +10,11 @@ radius = 0.01
 [node name="Gun" type="Node2D" unique_id=792237398 node_paths=PackedStringArray("PrimaryIcon", "SecondaryIcon")]
 script = ExtResource("1_mfrst")
 BulletScene = ExtResource("2_imjbj")
-DamageIncrease = 3
+DamageIncrease = 30
 WeaponName = "Gun"
 Description = "Fires Bullets at Enemies."
 AttackDuration = 1.5
-Damage = 5
+Damage = 50
 Range = 200.0
 MyAttackType = 2
 PrimaryIcon = NodePath("Icon1")
@@ -31,7 +31,7 @@ position = Vector2(0, 10)
 
 [node name="TargetArea" type="Area2D" parent="Icon1" unique_id=1996701762]
 collision_layer = 0
-collision_mask = 2
+collision_mask = 6
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Icon1/TargetArea" unique_id=188789827]
 shape = SubResource("CircleShape2D_jyont")
@@ -47,7 +47,7 @@ position = Vector2(0, 10)
 
 [node name="TargetArea" type="Area2D" parent="Icon2" unique_id=853898349]
 collision_layer = 0
-collision_mask = 2
+collision_mask = 6
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Icon2/TargetArea" unique_id=1779944821]
 shape = SubResource("CircleShape2D_jyont")

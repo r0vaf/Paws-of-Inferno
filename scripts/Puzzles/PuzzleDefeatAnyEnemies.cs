@@ -72,6 +72,7 @@ public partial class PuzzleDefeatAnyEnemies : RewardPuzzle
 		if (_awardGiven) return;
 
 		_enemiesDefeated++;
+		QueueRedraw();
 		if (_enemiesDefeated < _enemiesRequired) return;
 
 		// Prevent another kill in the same frame from completing the puzzle twice.
@@ -90,11 +91,39 @@ public partial class PuzzleDefeatAnyEnemies : RewardPuzzle
 		QueueRedraw();
 	}
 
-	public override void _Draw()
-	{
-		if (_showRange)
-			DrawCircle(Vector2.Zero, _puzzleRadius, _rangeFillColor);
-	}
+    public override void _Draw()
+    {
+        if (!_showRange) return;
+
+        DrawCircle(Vector2.Zero, _puzzleRadius, _rangeFillColor);
+
+        const float borderWidth = 4f;
+        const int segments = 64;
+
+        // Start at the top of the circle and fill clockwise.
+        float startAngle = -Mathf.Pi / 2f;
+
+        // Each credited kill fills another portion of the ring.
+        float progress = _enemiesRequired > 0
+            ? Mathf.Clamp((float)_enemiesDefeated / _enemiesRequired, 0f, 1f)
+            : 1f;
+
+        var trackColor = new Color(
+            _rangeFillColor.R, _rangeFillColor.G, _rangeFillColor.B, 0.35f);
+        var progressColor = new Color(
+            _rangeFillColor.R, _rangeFillColor.G, _rangeFillColor.B);
+
+        // Draw the faint outline first, then overlay the completed part.
+        DrawArc(Vector2.Zero, _puzzleRadius, startAngle, startAngle + Mathf.Tau,
+            segments, trackColor, borderWidth, true);
+
+        if (progress > 0f)
+        {
+            DrawArc(Vector2.Zero, _puzzleRadius, startAngle,
+                startAngle + Mathf.Tau * progress,
+                segments, progressColor, borderWidth, true);
+        }
+    }
 
 	public override void _ExitTree()
 	{

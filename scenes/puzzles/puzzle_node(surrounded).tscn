@@ -10,6 +10,7 @@ radius = 16.0
 [node name="puzzle_node(surrounded)" type="Area2D" unique_id=804625663]
 script = ExtResource("1_4kr3t")
 EnemyScene = ExtResource("2_5gk7p")
+SpawnRadius = 300.0
 EnemyTint = Color(0.67567825, 0.003423059, 0.9581, 1)
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1611344616]

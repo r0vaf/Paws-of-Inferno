@@ -19,7 +19,7 @@ animations = [{
 
 [node name="Bullet" type="Area2D" unique_id=995518862]
 collision_layer = 0
-collision_mask = 3
+collision_mask = 6
 script = ExtResource("1_y25gk")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=267437476]

@@ -57,6 +57,8 @@ animations = [{
 radius = 2.3962018
 
 [node name="Fireball" type="Area2D" unique_id=1550947718]
+collision_layer = 0
+collision_mask = 7
 script = ExtResource("1_31e3c")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=368864777]

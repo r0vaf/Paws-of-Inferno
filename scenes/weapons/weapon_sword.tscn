@@ -70,15 +70,16 @@ animations = [{
 "speed": 8.0
 }]
 
-[node name="Weapon-Sword" type="Node2D" unique_id=1724566931 node_paths=PackedStringArray("AttackRegion", "sprite", "Wielder", "PrimaryIcon", "SecondaryIcon")]
+[node name="Weapon-Sword" type="Node2D" unique_id=1724566931 node_paths=PackedStringArray("AttackRegion", "sprite", "PrimaryIcon", "SecondaryIcon")]
 script = ExtResource("1_ruf80")
+DamageIncrease = 30
 AttackRegion = NodePath("Area2D")
 sprite = NodePath("Area2D/AnimatedSprite2D")
 WeaponName = "Sword"
+Description = "Swing a sword to deal damage in a radius."
 AttackDuration = 2.0
-Damage = 10
+Damage = 50
 Range = 15.0
-Wielder = NodePath("")
 MyAttackType = 1
 PrimaryIcon = NodePath("Icon1")
 SecondaryIcon = NodePath("Icon2")
@@ -86,7 +87,8 @@ SecondaryIcon = NodePath("Icon2")
 [node name="Area2D" type="Area2D" parent="." unique_id=1953119187]
 position = Vector2(0, 10)
 scale = Vector2(3, 3)
-collision_mask = 3
+collision_layer = 0
+collision_mask = 6
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=224524523]
 shape = SubResource("CircleShape2D_4n47x")
