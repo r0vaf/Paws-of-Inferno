@@ -320,9 +320,9 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_e5dip")
 }],
-"loop": 1,
+"loop": 0,
 "name": &"dying_back",
-"speed": 5.0
+"speed": 6.0
 }, {
 "frames": [{
 "duration": 1.0,
@@ -351,7 +351,7 @@ animations = [{
 }],
 "loop": 0,
 "name": &"dying_front",
-"speed": 5.0
+"speed": 6.0
 }, {
 "frames": [{
 "duration": 1.0,
@@ -378,9 +378,9 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_c0dt1")
 }],
-"loop": 1,
+"loop": 0,
 "name": &"dying_left",
-"speed": 5.0
+"speed": 6.0
 }, {
 "frames": [{
 "duration": 1.0,
@@ -407,9 +407,9 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_nrtip")
 }],
-"loop": 1,
+"loop": 0,
 "name": &"dying_right",
-"speed": 5.0
+"speed": 6.0
 }, {
 "frames": [{
 "duration": 1.0,
@@ -424,9 +424,9 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_jfehs")
 }],
-"loop": 1,
+"loop": 0,
 "name": &"hurt_back",
-"speed": 5.0
+"speed": 6.0
 }, {
 "frames": [{
 "duration": 1.0,
@@ -441,9 +441,9 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_db1ny")
 }],
-"loop": 1,
+"loop": 0,
 "name": &"hurt_front",
-"speed": 5.0
+"speed": 6.0
 }, {
 "frames": [{
 "duration": 1.0,
@@ -458,9 +458,9 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_pr1cn")
 }],
-"loop": 1,
+"loop": 0,
 "name": &"hurt_left",
-"speed": 5.0
+"speed": 6.0
 }, {
 "frames": [{
 "duration": 1.0,
@@ -475,9 +475,9 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_5k5g4")
 }],
-"loop": 1,
+"loop": 0,
 "name": &"hurt_right",
-"speed": 5.0
+"speed": 6.0
 }, {
 "frames": [{
 "duration": 1.0,
@@ -582,10 +582,6 @@ collision_layer = 2
 collision_mask = 2
 script = ExtResource("1_65cnt")
 animatedSprite2D = NodePath("AnimatedSprite2D")
-enemyType = null
-enemyDamage = null
-enemyWeakness = null
-enemyResistance = null
 XPValue = 25.0
 reloadTime = 2
 attackRange = 50.0
@@ -597,8 +593,9 @@ BaseMovementSpeed = 50
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=41102188]
 sprite_frames = SubResource("SpriteFrames_vcqtk")
-animation = &"run_right"
-frame_progress = 0.5041955
+animation = &"dying_back"
+frame = 7
+frame_progress = 1.0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1173675261]
 position = Vector2(-0.5, 4.75)
