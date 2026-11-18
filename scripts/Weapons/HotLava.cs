@@ -4,9 +4,6 @@ using Godot;
 
 public partial class HotLava : WeaponTemplate
 {
-	[ExportGroup("Lava Settings")]
-	[Export] private float TickInterval = 0.5f;
-
 	[ExportGroup("Stat Increases")]
 	[Export] private float SizeMultiplier = 1.15f;
 	[Export] private int DamageIncrease = 5;
@@ -33,7 +30,7 @@ public partial class HotLava : WeaponTemplate
 		particles.ProcessMaterial = _particleMaterial;
 
 		UpdateRadius();
-		_secondsUntilTick = TickInterval;
+		_secondsUntilTick = AttackDuration;
 	}
 
 	public override void _PhysicsProcess(double delta)
@@ -51,7 +48,7 @@ public partial class HotLava : WeaponTemplate
 		if (_secondsUntilTick > 0 || !IsInstanceValid(wielder) || !wielder.Alive)
 			return;
 
-		_secondsUntilTick += TickInterval;
+		_secondsUntilTick += AttackDuration;
 		int tickDamage = Damage + (damageBonus / 10);
 
 		foreach (Node2D body in _damageArea.GetOverlappingBodies())
@@ -75,12 +72,12 @@ public partial class HotLava : WeaponTemplate
 			case 4:
 			case 6:
 			case 8:
-				_circle.Radius *= SizeMultiplier;
+				Range *= SizeMultiplier;
 				UpdateRadius();
 				break;
 
 			case 5:
-				TickInterval /= 1.5f;
+				AttackDuration /= 1.5f;
 				_secondsUntilTick /= 1.5;
 				break;
 		}
@@ -90,9 +87,13 @@ public partial class HotLava : WeaponTemplate
 
 	private void UpdateRadius()
 	{
-		Range = _circle.Radius;
+		_circle.Radius = Range;
 		_particleMaterial.EmissionSphereRadius = Range;
 		_lavaFill.QueueRedraw();
+
+		GD.Print(
+		$"LAVA | Level {Level} | Range {Range} | " +
+		$"Hitbox {_circle.Radius} | Fill {_lavaFill.GetPath()}");
 	}
 
 	public override void attackFinished() { }
