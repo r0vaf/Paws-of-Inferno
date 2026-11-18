@@ -159,7 +159,7 @@ public partial class EnvironmentGeneration : Node2D
             Mathf.Pi * playAreaRadius * playAreaRadius / areaPerProp * density);
 
         // Leave twice as much room around the player start as around each puzzle.
-        float originClearance = puzzlePlayAreaRadius * 2f;
+        float originClearance = puzzlePlayAreaRadius;
         var random = Random.Shared;
 
         for (int i = 0; i < propCount; i++)

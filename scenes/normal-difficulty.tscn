@@ -10,6 +10,7 @@
 [ext_resource type="PackedScene" uid="uid://b1byx8jxv3678" path="res://scenes/puzzles/puzzle_node(defeat_x).tscn" id="8_1nhe3"]
 [ext_resource type="PackedScene" uid="uid://dntuqmsnfwgcm" path="res://scenes/puzzles/puzzle_node(boss_fight).tscn" id="9_mlll2"]
 [ext_resource type="PackedScene" uid="uid://b1qi2jnfq8yfm" path="res://scenes/puzzles/puzzle_node(waiting).tscn" id="10_epcf1"]
+[ext_resource type="PackedScene" uid="uid://dlp86egjfj1n6" path="res://scenes/weapons/gun.tscn" id="11_7vero"]
 [ext_resource type="Script" uid="uid://d5egq1iv0bjc" path="res://scripts/BackgroundProcesses/EnvironmentGeneration.cs" id="12_d8g4p"]
 [ext_resource type="PackedScene" uid="uid://dyp6geq8r2y6i" path="res://scenes/environment/bushes_1.tscn" id="13_epcf1"]
 [ext_resource type="PackedScene" uid="uid://chwwu8e1pfp0q" path="res://scenes/environment/pillars_1.tscn" id="14_d8g4p"]
@@ -42,7 +43,7 @@ visible = false
 [node name="PlayerCharacter" parent="." unique_id=153213945 instance=ExtResource("1_f6nu1")]
 position = Vector2(0, 125)
 scale = Vector2(1, 1)
-WeaponPool = [ExtResource("18_weapon_lightning"), ExtResource("17_weapon_lava"), ExtResource("16_weapon_sword")]
+WeaponPool = [ExtResource("18_weapon_lightning"), ExtResource("17_weapon_lava"), ExtResource("16_weapon_sword"), ExtResource("11_7vero")]
 _baseRunningSpeed = 300.0
 EntityName = "Player"
 Description = "The Player Character"
