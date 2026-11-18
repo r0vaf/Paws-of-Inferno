@@ -12,7 +12,7 @@ public abstract partial class WeaponTemplate : Node2D {
     [Export] public int Damage { get; protected set; }
     [Export] public float Range { get; protected set; }
     public bool IsAttacking { get; protected set; }
-    [Export] public CharacterTemplate Wielder {get; protected set;}
+    [Export] public CharacterTemplate Wielder {get; protected internal set;}
     [Export] public AttackType MyAttackType { get; protected set; }
     
     [ExportGroup("Imports")]

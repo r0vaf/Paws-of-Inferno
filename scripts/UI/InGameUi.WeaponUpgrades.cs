@@ -5,6 +5,8 @@ public partial class InGameUi
 	private ColorRect _weaponUpgradeOverlay;
 	private Label _weaponUpgradeTitle;
 	private Button[] _weaponUpgradeButtons;
+	private PackedScene[] _weaponUnlocksByButton;
+	private (PackedScene Scene, string Name)[] _offeredUnlocks;
 	private bool _pausedForWeaponUpgrade;
 
 	private void CreateWeaponUpgradeControls()
@@ -32,13 +34,21 @@ public partial class InGameUi
 		rows.AddChild(_weaponUpgradeTitle);
 
 		_weaponUpgradeButtons = new Button[playerCharacter.MyWeapons.Length];
+		_weaponUnlocksByButton = new PackedScene[_weaponUpgradeButtons.Length];
 		for (int index = 0; index < _weaponUpgradeButtons.Length; index++)
 		{
 			int slot = index;
 			var button = new Button();
 			button.Pressed += () =>
 			{
-				playerCharacter.TryUpgradeWeapon(slot);
+				PackedScene scene = _weaponUnlocksByButton[slot];
+				bool chosen = scene != null
+					? playerCharacter.TryUnlockWeapon(scene)
+					: playerCharacter.TryUpgradeWeapon(slot);
+
+				if (chosen)
+					_offeredUnlocks = null;
+
 				RefreshWeaponUpgradeControls();
 			};
 
@@ -67,21 +77,47 @@ public partial class InGameUi
 		if (tree.Paused && !_pausedForWeaponUpgrade)
 			return;
 
+		bool starting = playerCharacter.NeedsStartingWeapon;
 		int pending = playerCharacter.PendingWeaponUpgrades;
-		_weaponUpgradeTitle.Text = $"Choose a weapon to upgrade ({pending} available)";
+		bool canChoose = starting || pending > 0;
+		_weaponUpgradeTitle.Text = starting
+			? "Choose your starting weapon"
+			: $"Choose a weapon to unlock or upgrade ({pending} available)";
 
+		if (canChoose && _offeredUnlocks == null)
+			_offeredUnlocks = playerCharacter.RollWeaponUnlocks();
+
+		int unlockIndex = 0;
 		Button firstChoice = null;
 		for (int slot = 0; slot < _weaponUpgradeButtons.Length; slot++)
 		{
 			Button button = _weaponUpgradeButtons[slot];
 			WeaponTemplate weapon = playerCharacter.MyWeapons[slot];
-			button.Visible = pending > 0 && IsInstanceValid(weapon) && weapon.CanLevelUp;
+			_weaponUnlocksByButton[slot] = null;
+			button.Hide();
 
-			if (button.Visible)
+			if (!canChoose)
+				continue;
+
+			if (IsInstanceValid(weapon))
 			{
+				if (starting || !weapon.CanLevelUp)
+					continue;
+
 				button.Text = $"{weapon.WeaponName}  Lv. {weapon.Level} → {weapon.Level + 1}";
-				firstChoice ??= button;
 			}
+			else
+			{
+				if (unlockIndex >= _offeredUnlocks.Length)
+					continue;
+
+				var offer = _offeredUnlocks[unlockIndex++];
+				_weaponUnlocksByButton[slot] = offer.Scene;
+				button.Text = $"Unlock {offer.Name}";
+			}
+
+			button.Show();
+			firstChoice ??= button;
 		}
 
 		if (firstChoice == null)

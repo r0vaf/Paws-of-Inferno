@@ -1,6 +1,7 @@
 namespace PawsofInferno.scripts;
 
 using System;
+using System.Collections.Generic;
 using System.Linq;
 using Godot;
 
@@ -12,6 +13,8 @@ public partial class PlayerCharacter : CharacterTemplate
 	[ExportGroup ("Imports")]
 	[Export] AnimatedSprite2D animatedSprite2D;
 	[Export] public WeaponTemplate[] MyWeapons = new WeaponTemplate[3];
+	[Export] private PackedScene[] WeaponPool = Array.Empty<PackedScene>();
+	private readonly List<(PackedScene Scene, string Name)> _weaponPool = new();
 	
 	// Player Leveling Attributes
 	public int _currentLevel { get; private set; } = 0; // Current level of the player
@@ -63,6 +66,7 @@ public partial class PlayerCharacter : CharacterTemplate
 		AddChild(damageTimer);
 		// static instance of the player character initialization for easy access from other scripts. - AL
 		Instance = this;
+		InitializeWeaponPool();
 		
 	}
 
@@ -219,7 +223,9 @@ public partial class PlayerCharacter : CharacterTemplate
 			_currentLevel++;
 			_currentMaxXP *= XPMULTIPLIER;
 
-			if (MyWeapons.Any(weapon => IsInstanceValid(weapon) && weapon.CanLevelUp))
+			if (MyWeapons.Any(weapon => IsInstanceValid(weapon) && weapon.CanLevelUp) ||
+				(MyWeapons.Any(weapon => !IsInstanceValid(weapon)) &&
+					_weaponPool.Any(offer => !IsWeaponEquipped(offer.Scene))))
 				_pendingWeaponUpgrades++;
 
 			EmitSignal(SignalName.LevelChanged, _currentLevel);
@@ -236,6 +242,61 @@ public partial class PlayerCharacter : CharacterTemplate
 			return false;
 
 		_pendingWeaponUpgrades--;
+		return true;
+	}
+
+	public bool NeedsStartingWeapon { get; private set; }
+
+	private void InitializeWeaponPool()
+	{
+		foreach (PackedScene scene in WeaponPool.Where(scene => IsInstanceValid(scene)).Distinct())
+		{
+			Node preview = scene.Instantiate();
+			if (preview is WeaponTemplate weapon)
+				_weaponPool.Add((scene, weapon.WeaponName));
+			else
+				GD.PushError($"Weapon pool scene {scene.ResourcePath} must have a WeaponTemplate root.");
+			preview.Free();
+		}
+
+		NeedsStartingWeapon = _weaponPool.Count > 0 &&
+			MyWeapons.Length > 0 && !MyWeapons.Any(IsInstanceValid);
+	}
+
+	private bool IsWeaponEquipped(PackedScene scene)
+	{
+		return MyWeapons.Any(weapon =>
+			IsInstanceValid(weapon) && weapon.SceneFilePath == scene.ResourcePath);
+	}
+
+	public (PackedScene Scene, string Name)[] RollWeaponUnlocks()
+	{
+		int emptySlots = MyWeapons.Count(weapon => !IsInstanceValid(weapon));
+		var choices = _weaponPool.Where(offer => !IsWeaponEquipped(offer.Scene)).ToArray();
+		Random.Shared.Shuffle(choices.AsSpan());
+		return choices.Take(emptySlots).ToArray();
+	}
+
+	public bool TryUnlockWeapon(PackedScene scene)
+	{
+		if (!Alive || (!NeedsStartingWeapon && _pendingWeaponUpgrades == 0) ||
+			!_weaponPool.Any(offer => offer.Scene == scene) || IsWeaponEquipped(scene))
+			return false;
+
+		int slot = Array.FindIndex(MyWeapons, weapon => !IsInstanceValid(weapon));
+		if (slot < 0)
+			return false;
+
+		var weapon = scene.Instantiate<WeaponTemplate>();
+		weapon.Wielder = this;
+		MyWeapons[slot] = weapon;
+		AddChild(weapon);
+
+		if (NeedsStartingWeapon)
+			NeedsStartingWeapon = false;
+		else
+			_pendingWeaponUpgrades--;
+
 		return true;
 	}
 
