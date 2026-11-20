@@ -11,6 +11,9 @@ public abstract partial class BaseLevel : Node2D
     public override void _Ready()
     {
         Player.onDied += showEndScreen;
+
+        if (GetNodeOrNull<Door>("Door") is Door door) // MORE TEMP FOR DOOR
+            door.PlayerExited += ReturnToMenu;
     }
 
     public void showEndScreen()
@@ -18,6 +21,15 @@ public abstract partial class BaseLevel : Node2D
         GD.Print("Showing end screen");
         EndScreen.Visible = true;
         GetTree().Paused = true;
+    }
+
+    // THIS IS A TEMPORARY METHOD FOR RETURNING TO THE MENU AFTER THE PLAYER EXITS THE DOOR
+    // NEED TO ADD A WIN CONDITION WHEN THE PLAYER COMPLETES THE LEVEL
+    private void ReturnToMenu()
+    {
+        GetTree().CallDeferred(
+            SceneTree.MethodName.ChangeSceneToFile,
+            "res://scenes/start-menu.tscn");
     }
     
 }

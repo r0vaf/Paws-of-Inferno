@@ -33,8 +33,6 @@ public partial class Gun1 : WeaponTemplate
         base._Ready();
     }
     
-    
-    
     public override void attack(int damageBonus, CharacterTemplate weilder)
     {
         if(IsAttacking) return;
@@ -43,7 +41,8 @@ public partial class Gun1 : WeaponTemplate
         
         var b = Bullet.Instantiate() as Bullet;
         b.LifeTime = LifetimeBullet;
-        b.MyWeapon =  this;
+        b.Shooter = weilder;
+        b.Damage = Damage;
         b.Velocity = (_target.GlobalPosition - GlobalPosition).Normalized();
         b.Velocity *= BulletSpeed;
         GetTree().GetRoot().AddChild(b);

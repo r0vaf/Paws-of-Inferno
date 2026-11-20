@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://c1b0pxhqlm7g7"]
+
+[ext_resource type="Texture2D" uid="uid://d0x6gqwqq8hbp" path="res://assets/PlaceHolders/arrow.png" id="1_umosx"]
+
+[node name="Arrow" type="Sprite2D" unique_id=663547696]
+texture = ExtResource("1_umosx")

@@ -1,0 +1,62 @@
+[gd_scene format=3 uid="uid://dnrqglebdle1c"]
+
+[ext_resource type="Script" uid="uid://cux6iga2xud5f" path="res://scripts/Weapons/HotLava.cs" id="1_7evtn"]
+[ext_resource type="Texture2D" uid="uid://bby2lfi4e61no" path="res://assets/PlaceHolders/PlaceHolderWeapons.png" id="2_q6qkn"]
+[ext_resource type="Script" uid="uid://bq5tyhnyc6smq" path="res://scripts/Weapons/LavaFill.cs" id="3_lebbk"]
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_1ev64"]
+particle_flag_disable_z = true
+emission_shape = 1
+emission_sphere_radius = 60.0
+initial_velocity_max = 5.0
+gravity = Vector3(0, 0, 0)
+color = Color(1, 0.3372549, 0.05490196, 1)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_rp6nc"]
+radius = 60.0
+
+[node name="Weapon-HotLava" type="Node2D" unique_id=553298088 node_paths=PackedStringArray("PrimaryIcon", "SecondaryIcon")]
+script = ExtResource("1_7evtn")
+DamageIncrease = 7
+WeaponName = "Hot Lava"
+Description = "Enemies burn under the might of your Lava!"
+AttackDuration = 0.5
+Damage = 7
+Range = 75.0
+MyAttackType = 3
+PrimaryIcon = NodePath("Icon1")
+SecondaryIcon = NodePath("Icon2")
+
+[node name="Icon1" type="Sprite2D" parent="." unique_id=1376931599]
+position = Vector2(-30, 0)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("2_q6qkn")
+hframes = 2
+frame = 1
+
+[node name="Icon2" type="Sprite2D" parent="." unique_id=732663867]
+position = Vector2(30, 0)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("2_q6qkn")
+hframes = 2
+frame = 1
+
+[node name="Area2D" type="Area2D" parent="." unique_id=2086549552]
+position = Vector2(0, 23)
+collision_layer = 0
+collision_mask = 6
+
+[node name="GPUParticles2D" type="GPUParticles2D" parent="Area2D" unique_id=1463073387]
+amount = 60
+lifetime = 0.8
+preprocess = 0.8
+local_coords = true
+process_material = SubResource("ParticleProcessMaterial_1ev64")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1454783848]
+shape = SubResource("CircleShape2D_rp6nc")
+
+[node name="LavaFill" type="Node2D" parent="Area2D/CollisionShape2D" unique_id=349495316]
+z_index = -1
+z_as_relative = false
+script = ExtResource("3_lebbk")

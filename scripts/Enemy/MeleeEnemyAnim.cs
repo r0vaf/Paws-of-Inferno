@@ -104,4 +104,17 @@ public partial class MeleeEnemy
     //             return "attack_front";
     //     }
     // }
+
+    public virtual string getAttackAnimation(FacingDirection direction)
+    {
+        return direction switch
+        {
+            FacingDirection.UP => "attack_back",
+            FacingDirection.DOWN => "attack_front",
+            FacingDirection.RIGHT => "attack_right",
+            FacingDirection.LEFT => "attack_left",
+            _ => "attack_front"
+        };
+    }
+
 }

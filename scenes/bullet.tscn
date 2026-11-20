@@ -1,10 +1,10 @@
 [gd_scene format=3 uid="uid://jxe1c7vf4okn"]
 
 [ext_resource type="Texture2D" uid="uid://frlhnyii6pay" path="res://assets/1 Main Character/2 Weapons/Projectiles/3.png" id="1_mkf8s"]
-[ext_resource type="Script" uid="uid://cllicgwm4m0r" path="res://scripts/Abstract/Bullet.cs" id="1_y25gk"]
+[ext_resource type="Script" uid="uid://7533reymubqu" path="res://scripts/Weapons/Projectiles/Bullet.cs" id="1_y25gk"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_vcqtk"]
-radius = 21.0
+radius = 5.0
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_vcqtk"]
 animations = [{
@@ -19,12 +19,11 @@ animations = [{
 
 [node name="Bullet" type="Area2D" unique_id=995518862]
 collision_layer = 0
-collision_mask = 3
+collision_mask = 6
 script = ExtResource("1_y25gk")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=267437476]
 shape = SubResource("CircleShape2D_vcqtk")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=940650720]
-scale = Vector2(4, 4)
 sprite_frames = SubResource("SpriteFrames_vcqtk")
