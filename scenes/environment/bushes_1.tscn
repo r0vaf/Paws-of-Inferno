@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://dyp6geq8r2y6i"]
+
+[ext_resource type="Texture2D" uid="uid://dj7u2e5r00gh7" path="res://assets/Environment/limbo_bushes_2.png" id="1_aik2e"]
+
+[node name="Bushes_1" type="Sprite2D" unique_id=620259694]
+texture = ExtResource("1_aik2e")
+hframes = 6

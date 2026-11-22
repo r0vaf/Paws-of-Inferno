@@ -2,43 +2,37 @@
 
 [ext_resource type="PackedScene" uid="uid://bjc35tilmd1oa" path="res://scenes/playerCharacter.tscn" id="1_f6nu1"]
 [ext_resource type="Script" uid="uid://b0fudk0k861wr" path="res://scripts/Levels/NormalDifficulty.cs" id="1_pagtr"]
+[ext_resource type="PackedScene" uid="uid://mu0lva808rfu" path="res://scenes/enemies/Enemy-Warrior.tscn" id="3_d8g4p"]
 [ext_resource type="Script" uid="uid://dphelur65e1nq" path="res://scripts/BackgroundProcesses/HordSpawning.cs" id="3_yc8sf"]
-[ext_resource type="PackedScene" uid="uid://mu0lva808rfu" path="res://scenes/greenEnemy.tscn" id="4_iw6lr"]
-[ext_resource type="PackedScene" uid="uid://c2oljymgukwpn" path="res://scenes/gun1.tscn" id="4_vm47e"]
+[ext_resource type="PackedScene" uid="uid://bsn313s4ejofj" path="res://scenes/enemies/Enemy-Imp.tscn" id="4_dg5eg"]
 [ext_resource type="PackedScene" uid="uid://caxvfashu20e0" path="res://scenes/in_game_ui.tscn" id="6_iw6lr"]
 [ext_resource type="PackedScene" uid="uid://1ynmrpbtmj0h" path="res://scenes/gameOver.tscn" id="6_yc8sf"]
-[ext_resource type="Script" uid="uid://bsuyh0a7goi1f" path="res://scripts/Puzzles/PuzzleDefeatAnyEnemies.cs" id="8_7f78q"]
-[ext_resource type="Texture2D" uid="uid://bg6jr67qked7o" path="res://assets/PlaceHolders/PlaceHolderEventSurvive.png" id="9_vm47e"]
+[ext_resource type="PackedScene" uid="uid://b1byx8jxv3678" path="res://scenes/puzzles/puzzle_node(defeat_x).tscn" id="8_1nhe3"]
+[ext_resource type="PackedScene" uid="uid://dntuqmsnfwgcm" path="res://scenes/puzzles/puzzle_node(boss_fight).tscn" id="9_mlll2"]
+[ext_resource type="PackedScene" uid="uid://c1b0pxhqlm7g7" path="res://scenes/arrow.tscn" id="9_sjxsm"]
+[ext_resource type="PackedScene" uid="uid://b1qi2jnfq8yfm" path="res://scenes/puzzles/puzzle_node(waiting).tscn" id="10_epcf1"]
+[ext_resource type="Script" uid="uid://d5egq1iv0bjc" path="res://scripts/BackgroundProcesses/EnvironmentGeneration.cs" id="12_d8g4p"]
+[ext_resource type="PackedScene" uid="uid://dyp6geq8r2y6i" path="res://scenes/environment/bushes_1.tscn" id="13_epcf1"]
+[ext_resource type="PackedScene" uid="uid://chwwu8e1pfp0q" path="res://scenes/environment/pillars_1.tscn" id="14_d8g4p"]
+[ext_resource type="PackedScene" uid="uid://btcg7vq7hk50k" path="res://scenes/essentials/key.tscn" id="14_dg5eg"]
+[ext_resource type="PackedScene" uid="uid://bjd6781uehcp6" path="res://scenes/essentials/door.tscn" id="15_sjxsm"]
+[ext_resource type="PackedScene" uid="uid://b3v42cnfchx07" path="res://scenes/puzzles/puzzle_node(surrounded).tscn" id="15_wu8fs"]
 
 [node name="Main" type="Node2D" unique_id=839167982 node_paths=PackedStringArray("Player", "EndScreen")]
 script = ExtResource("1_pagtr")
 Player = NodePath("PlayerCharacter")
 EndScreen = NodePath("CanvasLayer/GameOver")
 
-[node name="PlayerCharacter" parent="." unique_id=153213945 node_paths=PackedStringArray("MyWeapons") instance=ExtResource("1_f6nu1")]
-MyWeapons = [NodePath("Gun1"), null, null]
-EntityName = "Player"
-Description = "The Player Character"
-BaseHealth = 10
-BaseStrength = 10
-BaseMovementSpeed = 300
-
-[node name="Camera2D" type="Camera2D" parent="PlayerCharacter" unique_id=1927034563]
-
-[node name="Gun1" parent="PlayerCharacter" unique_id=589316681 node_paths=PackedStringArray("Wielder") instance=ExtResource("4_vm47e")]
-AttackDuration = 3.0
-Range = 15.0
-Wielder = NodePath("..")
-MyAttackType = 2
-
 [node name="HordSpawner" type="Node2D" parent="." unique_id=1757758034]
 script = ExtResource("3_yc8sf")
-enemyScenes = Array[PackedScene]([ExtResource("4_iw6lr")])
-DistanceFromPlayer = 200.0
-SpawnCooldown = 10.0
-WaveSpawnCd = 5.0
-WaveCD = 10.0
-WaveRuntime = 10.0
+stageSeconds = PackedFloat32Array(45, 45, 45, 45, 45)
+spawnIntervals = PackedFloat32Array(2.5, 1.75, 1.25, 0.75, 0.3)
+DistanceFromPlayer = 300.0
+healthMultiplierPerLoop = 1.5
+damageMultiplierPerLoop = 1.3
+xpMultiplierPerLoop = 1.45
+enemyScenes = Array[PackedScene]([ExtResource("3_d8g4p")])
+rangedEnemyScenes = Array[PackedScene]([ExtResource("4_dg5eg")])
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=435587420]
 
@@ -47,10 +41,34 @@ WaveRuntime = 10.0
 [node name="GameOver" parent="CanvasLayer" unique_id=663658846 instance=ExtResource("6_yc8sf")]
 visible = false
 
-[node name="PuzzleNode(DefeatX)" type="Area2D" parent="." unique_id=937360946]
-script = ExtResource("8_7f78q")
+[node name="PlayerCharacter" parent="." unique_id=153213945 instance=ExtResource("1_f6nu1")]
+position = Vector2(0, 125)
+scale = Vector2(1, 1)
+_baseRunningSpeed = 300.0
+EntityName = "Player"
+Description = "The Player Character"
+BaseHealth = 100
+BaseMovementSpeed = 150
 
-[node name="Sprite2D" type="Sprite2D" parent="PuzzleNode(DefeatX)" unique_id=892284671]
-position = Vector2(629, -306)
-scale = Vector2(2, 2)
-texture = ExtResource("9_vm47e")
+[node name="Camera2D" type="Camera2D" parent="PlayerCharacter" unique_id=1927034563]
+zoom = Vector2(1.25, 1.25)
+
+[node name="Environment" type="Node2D" parent="." unique_id=1206360758 node_paths=PackedStringArray("_door")]
+script = ExtResource("12_d8g4p")
+_puzzleArrowScene = ExtResource("9_sjxsm")
+_puzzleArrowDistance = 500.0
+puzzleSpawnCount = 6
+density = 10.0
+bushWeight = 10.0
+pillarWeight = 6.0
+puzzleScenes = Array[PackedScene]([ExtResource("9_mlll2"), ExtResource("8_1nhe3"), ExtResource("10_epcf1"), ExtResource("15_wu8fs")])
+bushScenes = Array[PackedScene]([ExtResource("13_epcf1")])
+pillarScenes = Array[PackedScene]([ExtResource("14_d8g4p")])
+_keyScene = ExtResource("14_dg5eg")
+_door = NodePath("../Door")
+
+[node name="Door" parent="." unique_id=1512465375 instance=ExtResource("15_sjxsm")]
+position = Vector2(0, -92)
+_requiredKeys = 6
+
+[editable path="PlayerCharacter"]

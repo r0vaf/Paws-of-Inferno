@@ -1,220 +1,199 @@
 namespace PawsofInferno.scripts;
 
 using Godot;
-using System;
-using System.Collections.Generic;
 
 public partial class MeleeEnemy : EnemyTemplate
 {
-	
-	Timer attackTimer = new Timer() {OneShot = true};
+    private readonly Timer attackTimer = new() { OneShot = true };
 
-	[Export] AnimatedSprite2D animatedSprite2D;
-	[Export] Area2D sight;
+    [ExportGroup("Imports")]
+    [Export] AnimatedSprite2D animatedSprite2D;
 
-	private PlayerCharacter playerCharacter;
-	
-	// Don't need Level
-	// _Strength is on parent class
+    private PlayerCharacter playerCharacter;
 
-	[ExportGroup ("Stats")]
-	[Export] protected int reloadTime;
-	[Export] protected double attackRange;
+    public override void _Ready()
+    {
+        _currentState = State.ROAMING;
+        _currentMaxHealth = BaseHealth;
+        _currentHealth = _currentMaxHealth;
+        _currentStrength = BaseStrength;
+        _currentMovementSpeed = BaseMovementSpeed;
+        MyTeam = Team.ENEMIES;
 
-	private bool _attacking;
+        // Each enemy can adjust its animation playback without changing other instances.
+        animatedSprite2D.SpriteFrames = (SpriteFrames)animatedSprite2D.SpriteFrames.Duplicate();
+        foreach (StringName animation in animatedSprite2D.SpriteFrames.GetAnimationNames())
+        {
+            string name = animation.ToString();
+            if (name.StartsWith("hurt_") || name.StartsWith("dying_") ||
+                name.StartsWith("attack_"))
+                animatedSprite2D.SpriteFrames.SetAnimationLoopMode(animation, SpriteFrames.LoopMode.None);
+        }
+        animatedSprite2D.AnimationFinished += OnAnimationFinished;
 
-	// Movement
-	private State _currentState;
-	private FacingDirection _currentFacingDirection;
-	private Vector2 _targetPosition;
+        AddChild(attackTimer);
+        attackTimer.Timeout += attackDone;
+        playerCharacter = GetTree().GetFirstNodeInGroup("Player") as PlayerCharacter;
+    }
 
-	public override void _Ready()
-	{
-		_currentState = State.ROAMING;
-		_currentMaxHealth = BaseHealth;
-		_currentHealth = _currentMaxHealth; 
-		_currentStrength = BaseStrength;
-		_currentMovementSpeed = BaseMovementSpeed;
-		MyTeam = Team.ENEMIES;
+    public override void _Process(double delta)
+    {
+        if (!Alive || !IsInstanceValid(playerCharacter) || !playerCharacter.Alive)
+        {
+            Velocity = Vector2.Zero;
+            _attacking = false;
+            return;
+        }
 
-		AddChild(attackTimer);
-		attackTimer.Timeout += attackDone;
+        Vector2 direction = followTarget(delta, playerCharacter);
+        _attacking = GlobalPosition.DistanceTo(playerCharacter.GlobalPosition) <= attackRange;
+        processMovement(delta, direction);
+    }
 
-		playerCharacter = GetTree().GetFirstNodeInGroup("Player") as PlayerCharacter;
-	}
+    public void processMovement(double delta, Vector2 direction)
+    {
+        if (!Alive)
+            return;
 
-	// UPDATES EVERY FRAME
-	// Chase the player. Changed from when visible to always, will just despawn if too far away.
-	public override void _Process(double delta)
-	{
-		if (!Alive) return;
+        if (_attacking)
+            attack();
 
-		Vector2 direction = new Vector2();
-		if (playerCharacter != null)
-		{
-			direction = followTarget(delta, playerCharacter);
-			if (!_attacking && GlobalPosition.DistanceTo(playerCharacter.GlobalPosition) <= attackRange)
-			{
-				_attacking = true;
-				animatedSprite2D.Play(getRunAnimation(_currentFacingDirection));
-				GD.Print("ENEMY | Attacking player");
-			} 
+        Velocity = direction * _currentMovementSpeed;
+        MoveAndSlide();
+        playWalkAnimation(direction);
+    }
 
+    private bool IsActionAnimationPlaying()
+    {
+        string animation = animatedSprite2D.Animation.ToString();
+        return animatedSprite2D.IsPlaying() &&
+            (animation.StartsWith("hurt_") || animation.StartsWith("attack_"));
+    }
 
-			// Will need to write logic to despawn the enemy if it gets too far away from the player.
+    public void playWalkAnimation(Vector2 direction)
+    {
+        if (!Alive || IsActionAnimationPlaying())
+            return;
 
-		}
+        updateFacingDirection(direction);
+        string animation = getRunAnimation(_currentFacingDirection);
 
-		processMovement(delta, direction);
+        if (direction != Vector2.Zero)
+        {
+            animatedSprite2D.Play(animation);
+        }
+        else
+        {
+            animatedSprite2D.Stop();
+            animatedSprite2D.Animation = animation;
+            animatedSprite2D.Frame = 0;
+        }
+    }
 
-	}
+    public void updateFacingDirection(Vector2 direction)
+    {
+        if (direction == Vector2.Zero || IsActionAnimationPlaying())
+            return;
 
-	// MOVEMENT
-	// Applies movement for the frame: runs attack check, syncs hitbox, sets velocity, animates, moves.
-	public void processMovement(double delta, Vector2 direction)
-	{
-		if (_attacking)
-		{
-			attack();
-		}
+        if (Mathf.Abs(direction.X) > Mathf.Abs(direction.Y))
+            _currentFacingDirection = direction.X > 0 ? FacingDirection.RIGHT : FacingDirection.LEFT;
+        else
+            _currentFacingDirection = direction.Y > 0 ? FacingDirection.DOWN : FacingDirection.UP;
+    }
 
-		var velocity = direction * _currentMovementSpeed;
-		Velocity = velocity;
-		playWalkAnimation(direction);
+    public override bool TakeDamage(int damage, AttackType damageType, CharacterTemplate attacker = null)
+    {
+        if (!Alive)
+            return false;
 
+        int appliedDamage = damage;
+        if (enemyWeakness != AttackType.NONE)
+        {
+            if (damageType == enemyWeakness)
+                appliedDamage = (int)(damage * 1.2f);
+            else if (damageType == enemyResistance)
+                appliedDamage = (int)(damage * 0.8f);
+        }
 
-		MoveAndSlide();
+        // Test for death after applying resistance or weakness.
+        _currentHealth -= appliedDamage;
+        if (_currentHealth <= 0)
+        {
+            killEnemy(attacker);
+            return true;
+        }
 
-	}
+        animatedSprite2D.Stop();
+        animatedSprite2D.Play(getHurtAnimation(_currentFacingDirection));
+        return true;
+    }
 
-	// ANIMATION
-	// Updates facing from the movement direction and plays the matching run animation.
-	public void playWalkAnimation(Vector2 direction)
-	{
-		updateFacingDirection(direction);
-		animatedSprite2D.Play(getRunAnimation(_currentFacingDirection));
-	}
+    public override void RegisterKill(CharacterTemplate other) { }
 
-	// Picks facing from the dominant axis. +Y is DOWN in Godot 2D.
-	public void updateFacingDirection(Vector2 direction)
-	{
-		if (direction == Vector2.Zero) return;
+    public override void killEnemy(CharacterTemplate attacker = null)
+    {
+        if (!Alive)
+            return;
 
-		if (Mathf.Abs(direction.X) > Mathf.Abs(direction.Y))
-		{
-			_currentFacingDirection = direction.X > 0 ? FacingDirection.RIGHT : FacingDirection.LEFT;
-		}
-		else
-		{
-			_currentFacingDirection = direction.Y > 0 ? FacingDirection.DOWN : FacingDirection.UP;
-		}
-	}
+        Alive = false;
+        _currentHealth = 0;
+        Velocity = Vector2.Zero;
+        _attacking = false;
+        attackTimer.Stop();
 
+        SetDeferred("collision_layer", 0);
+        SetDeferred("collision_mask", 0);
 
-	// I REPLACED SIGHT WITH THE FACT THAT THE ENEMY ALWAYS KNOW WHERE THE PLAYER IS.
+        // Start the death animation before notifying puzzles or granting XP.
+        animatedSprite2D.Stop();
+        animatedSprite2D.Play(getDyingAnimation(_currentFacingDirection));
 
-	// THE ENEMY DOES NOT NEED TO HEAL.
+        onDied?.Invoke();
+        attacker?.RegisterKill(this);
 
-	public override bool TakeDamage(int damage, AttackType damageType, CharacterTemplate attacker = null)
-	{
-		if (!Alive) return false;
+        if (IsInstanceValid(PlayerCharacter.Instance))
+            PlayerCharacter.Instance.GainXP(XPValue);
+    }
 
-		if (_currentHealth - damage <= 0)
-		{ killEnemy(attacker); }
-		else
-		{
-			if (enemyWeakness == AttackType.NONE)
-			{ // No weakness
-				GD.Print("ENEMY | Has no weakness");
-				GD.Print("ENEMY | Taking damage: " + damage);
-				_currentHealth -= damage;
-			} 
-			else
-			{
-				if (damageType == enemyWeakness)
-				{
-					GD.Print("ENEMY | Weak to attack type: " + damageType);
-					GD.Print("ENEMY | Taking damage: " + damage);
-					_currentHealth -= (int)(damage * 1.2);
-				}
-				else if (damageType == enemyResistance)
-				{
-					GD.Print("ENEMY | Resistant to attack type: " + damageType);
-					GD.Print("ENEMY | Taking damage: " + damage);
-					_currentHealth -= (int)(damage * 0.8);
-				}
-				else
-				{
-					GD.Print("ENEMY | Default case for attack type: " + damageType);
-					GD.Print("ENEMY | Taking damage: " + damage);
-					_currentHealth -= damage;
-				}
-			}
-		}
-		// Play hurt animation
-		animatedSprite2D.Play(getHurtAnimation(_currentFacingDirection));
-		animatedSprite2D.SetFrame(0);
-		return true;
-	}
+    private void OnAnimationFinished()
+    {
+        if (!Alive && animatedSprite2D.Animation.ToString().StartsWith("dying_"))
+            QueueFree();
+    }
 
-	public override void killEnemy(CharacterTemplate attacker = null)
-	{
-		Alive = false;
-		_currentHealth = 0;
-		GD.Print("ENEMY | Killed by: " + (attacker != null ? attacker.EntityName : "Unknown"));
-		onDied?.Invoke();
-
-		// Sending an event to the player that an enemy has been killed.
-		// This will be used for puzzles and exp tracking. - Matthew Houle [0461754]
-		attacker?.RegisterKill(this);
-
-		// calls function in PlayerCharacter to gain XP when an enemy is killed. - AL
-		PlayerCharacter.Instance.GainXP(XPValue);
-
-		QueueFree();
-	}
-
-    // INTERACTIONS
     public override void attack()
-	{
-		if (!IsInstanceValid(playerCharacter) || !playerCharacter.Alive)
-		return;
+    {
+        if (!Alive || !IsInstanceValid(playerCharacter) || !playerCharacter.Alive ||
+            !attackTimer.IsStopped() || IsActionAnimationPlaying())
+            return;
 
-		// Stop attacking when the player leaves melee range.
-		if (GlobalPosition.DistanceTo(playerCharacter.GlobalPosition) > attackRange)
-		{
-			_attacking = false;
-			return;
-		}
+        if (GlobalPosition.DistanceTo(playerCharacter.GlobalPosition) > attackRange)
+        {
+            _attacking = false;
+            return;
+        }
 
-		// Wait until the previous attack's cooldown finishes.
-		if (!attackTimer.IsStopped())
-			return;
+        string animation = getAttackAnimation(_currentFacingDirection);
+        if (animatedSprite2D.SpriteFrames.HasAnimation(animation))
+        {
+            animatedSprite2D.Stop();
+            animatedSprite2D.Play(animation);
+        }
 
-		// Write new attack logic here.
-		playerCharacter.TakeDamage(_currentStrength, AttackType.MELEE, this);
-		attackTimer.Start(Mathf.Max(0.1, reloadTime));
-	}
+        attackTimer.Start(Mathf.Max(0.1, reloadTime));
+        playerCharacter.TakeDamage(_currentStrength, AttackType.MELEE, this);
+    }
 
-	public override Vector2 followTarget(double delta, Node2D target)
-	{
-		var dir = (target.GlobalPosition - GlobalPosition).Normalized();
+    public override Vector2 followTarget(double delta, Node2D target)
+    {
+        Vector2 direction = (target.GlobalPosition - GlobalPosition).Normalized();
+        updateFacingDirection(direction);
+        return direction;
+    }
 
-		updateFacingDirection(dir);
-		return dir;
-	}
-
-	public override void attackDone()
-	{
-		_targetPosition = new Vector2();
-		_attacking = false;
-		//myWeapon.attackFinished();
-	}
-
-
-	public override void RegisterKill(CharacterTemplate other)
-	{
-		return; // Melee enemies do not track kills. Abstract method implementation.
-	}
-
+    public override void attackDone()
+    {
+        _attacking = false;
+    }
 }
+

@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://chwwu8e1pfp0q"]
+
+[ext_resource type="Texture2D" uid="uid://wwjdrtwbdofr" path="res://assets/Environment/limbo_pillars_2.png" id="1_h6qgf"]
+
+[node name="Pillars_1" type="Sprite2D" unique_id=254150394]
+texture = ExtResource("1_h6qgf")
+hframes = 5
