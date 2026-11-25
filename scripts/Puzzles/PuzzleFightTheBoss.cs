@@ -18,6 +18,9 @@ public partial class PuzzleFightTheBoss : RewardPuzzle
 	[Export] private GpuParticles2D _rangeSparkles;
 	private bool _showRange;
 
+	[ExportGroup("Imports")]
+	[Export] private AudioStreamPlayer _bossSpawnSFX;
+
 	private PlayerCharacter player;
 	private Timer _holdTimer;
 
@@ -105,7 +108,7 @@ public partial class PuzzleFightTheBoss : RewardPuzzle
 
 
 		// ----- END BOSS CHANGES ----- ///
-
+		_bossSpawnSFX?.Play();
 		level.AddChild(_boss);
 	}
 

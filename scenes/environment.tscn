@@ -1,0 +1,39 @@
+[gd_scene format=3 uid="uid://cqotum0lvlm4f"]
+
+[ext_resource type="Script" uid="uid://d5egq1iv0bjc" path="res://scripts/BackgroundProcesses/EnvironmentGeneration.cs" id="1_a3oai"]
+[ext_resource type="PackedScene" uid="uid://c1b0pxhqlm7g7" path="res://scenes/arrow.tscn" id="2_ysate"]
+[ext_resource type="PackedScene" uid="uid://dntuqmsnfwgcm" path="res://scenes/puzzles/puzzle_node(boss_fight).tscn" id="3_7yrbd"]
+[ext_resource type="PackedScene" uid="uid://b1byx8jxv3678" path="res://scenes/puzzles/puzzle_node(defeat_x).tscn" id="4_8sbm4"]
+[ext_resource type="PackedScene" uid="uid://b1qi2jnfq8yfm" path="res://scenes/puzzles/puzzle_node(waiting).tscn" id="5_0hc8i"]
+[ext_resource type="PackedScene" uid="uid://b3v42cnfchx07" path="res://scenes/puzzles/puzzle_node(surrounded).tscn" id="6_yyxhd"]
+[ext_resource type="PackedScene" uid="uid://dyp6geq8r2y6i" path="res://scenes/environment/bushes_1.tscn" id="7_dmsi2"]
+[ext_resource type="PackedScene" uid="uid://chwwu8e1pfp0q" path="res://scenes/environment/pillars_1.tscn" id="8_ofm7x"]
+[ext_resource type="PackedScene" uid="uid://btcg7vq7hk50k" path="res://scenes/essentials/key.tscn" id="9_80s2q"]
+[ext_resource type="AudioStream" uid="uid://da4mmgktqxia6" path="res://soundefx/music/MainGame-1.wav" id="10_8sbm4"]
+[ext_resource type="AudioStream" uid="uid://cf7jhus7tqegm" path="res://soundefx/music/MainGame.wav" id="11_0hc8i"]
+[ext_resource type="AudioStream" uid="uid://b6eb0pcdnv68p" path="res://soundefx/music/MainGame+1.wav" id="12_yyxhd"]
+
+[node name="Environment" type="Node2D" unique_id=1281668816 node_paths=PackedStringArray("_music0", "_music1", "_music2")]
+script = ExtResource("1_a3oai")
+_puzzleArrowScene = ExtResource("2_ysate")
+_puzzleArrowDistance = 500.0
+puzzleSpawnCount = 6
+density = 10.0
+bushWeight = 10.0
+pillarWeight = 6.0
+puzzleScenes = Array[PackedScene]([ExtResource("3_7yrbd"), ExtResource("4_8sbm4"), ExtResource("5_0hc8i"), ExtResource("6_yyxhd")])
+bushScenes = Array[PackedScene]([ExtResource("7_dmsi2")])
+pillarScenes = Array[PackedScene]([ExtResource("8_ofm7x")])
+_keyScene = ExtResource("9_80s2q")
+_music0 = NodePath("Music+0")
+_music1 = NodePath("Music+1")
+_music2 = NodePath("Music+2")
+
+[node name="Music+0" type="AudioStreamPlayer" parent="." unique_id=557733303]
+stream = ExtResource("10_8sbm4")
+
+[node name="Music+1" type="AudioStreamPlayer" parent="." unique_id=2068491473]
+stream = ExtResource("11_0hc8i")
+
+[node name="Music+2" type="AudioStreamPlayer" parent="." unique_id=1357231907]
+stream = ExtResource("12_yyxhd")

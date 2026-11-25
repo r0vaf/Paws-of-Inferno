@@ -164,7 +164,12 @@ public partial class MeleeEnemy : EnemyTemplate
     public override void attack()
     {
         if (!Alive || !IsInstanceValid(playerCharacter) || !playerCharacter.Alive ||
-            !attackTimer.IsStopped() || IsActionAnimationPlaying())
+            !attackTimer.IsStopped())
+            return;
+
+        // Hurt is visual feedback: repeated damage must not prevent retaliation.
+        if (animatedSprite2D.IsPlaying() &&
+            animatedSprite2D.Animation.ToString().StartsWith("attack_"))
             return;
 
         if (GlobalPosition.DistanceTo(playerCharacter.GlobalPosition) > attackRange)

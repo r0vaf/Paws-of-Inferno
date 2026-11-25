@@ -133,23 +133,12 @@ public partial class PlayerCharacter : CharacterTemplate
 	// Restores health, capped at MAX_HEALTH.
 	public void heal(int amount)
 	{
-		// If the player is not alive, do not heal.
-		if (!Alive) {return;}
-		
-		// If the player is already at max health, do not heal.
-		if (_currentHealth + amount >= _currentMaxHealth)
-		{
-			_currentHealth = _currentMaxHealth;
-			GD.Print("Max Health Reached - PLAYER");
-		}
-		else
-		{
-			GD.Print("healing - PLAYER " + amount);
-			_currentHealth += amount;
-			GD.Print("PLAYER | Emitting Signal - Health Changed");
-			EmitSignal(SignalName.HealthChanged, _currentHealth);
-		}
-		
+		if (!Alive || amount <= 0 || _currentHealth >= _currentMaxHealth)
+			return;
+
+		_currentHealth += Mathf.Min(amount, _currentMaxHealth - _currentHealth);
+		// Notify the HUD even when healing reaches full health.
+		EmitSignal(SignalName.HealthChanged, _currentHealth);
 	}
 
 	public override bool TakeDamage(int damage, AttackType damageType, CharacterTemplate attacker = null)

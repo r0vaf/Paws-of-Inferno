@@ -2,6 +2,8 @@
 
 [ext_resource type="Script" uid="uid://cqk4lbojvwkv3" path="res://scripts/Puzzles/KeyPickup.cs" id="1_vlcbo"]
 [ext_resource type="Texture2D" uid="uid://dkinpyjlucvry" path="res://assets/Environment/limbo_key_2.png" id="2_3q1l5"]
+[ext_resource type="AudioStream" uid="uid://cs46xovt3483d" path="res://soundefx/objectives/KeySpawn.wav" id="3_agfs7"]
+[ext_resource type="AudioStream" uid="uid://b7f0mhrcldw0k" path="res://soundefx/objectives/KeyPickup.wav" id="4_rvrpu"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_tchmg"]
 atlas = ExtResource("2_3q1l5")
@@ -124,8 +126,9 @@ animations = [{
 [sub_resource type="CircleShape2D" id="CircleShape2D_ssy2m"]
 radius = 20.0
 
-[node name="Key" type="Area2D" unique_id=1603077206]
+[node name="Key" type="Area2D" unique_id=1603077206 node_paths=PackedStringArray("CollectSFX")]
 script = ExtResource("1_vlcbo")
+CollectSFX = NodePath("PickupSFX")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1651850213]
 sprite_frames = SubResource("SpriteFrames_h7n1j")
@@ -133,3 +136,10 @@ animation = &"idle"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=408063111]
 shape = SubResource("CircleShape2D_ssy2m")
+
+[node name="SpawnSFX" type="AudioStreamPlayer" parent="." unique_id=2048457053]
+stream = ExtResource("3_agfs7")
+autoplay = true
+
+[node name="PickupSFX" type="AudioStreamPlayer" parent="." unique_id=506183883]
+stream = ExtResource("4_rvrpu")
