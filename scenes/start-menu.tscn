@@ -56,12 +56,10 @@ size_flags_horizontal = 4
 
 [node name="TOUT" type="Button" parent="CenterContainer/VBoxContainer2/VBoxContainer" unique_id=485555830]
 layout_mode = 2
-disabled = true
 text = "TUTORIAL"
 
 [node name="EASY" type="Button" parent="CenterContainer/VBoxContainer2/VBoxContainer" unique_id=362717752]
 layout_mode = 2
-disabled = true
 text = "EASY"
 
 [node name="NORMAL" type="Button" parent="CenterContainer/VBoxContainer2/VBoxContainer" unique_id=306500854]

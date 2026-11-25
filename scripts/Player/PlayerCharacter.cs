@@ -31,7 +31,7 @@ public partial class PlayerCharacter : CharacterTemplate
 	// Adds Running Speed to the Stats group in the Godot editor, 
 	// allowing it to be set in the inspector.
 	[ExportGroup ("Stats")]
-	[Export] protected float _baseRunningSpeed = 600f;
+	[Export] public float _baseRunningSpeed { get; protected set; } = 600f;
 	private float _currentRunningSpeed;
 	private bool _isRunning;
 	

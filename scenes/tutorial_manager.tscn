@@ -1,0 +1,57 @@
+[gd_scene format=3 uid="uid://fqvyiktgbbgv"]
+
+[ext_resource type="Script" uid="uid://46bk4161s3r6" path="res://scripts/UI/Toutorial/ToutorialPrompter.cs" id="1_o3net"]
+[ext_resource type="Script" uid="uid://cbne7buw0ufhc" path="res://scripts/UI/Toutorial/WASDToutorialPrompt.cs" id="2_ubejk"]
+[ext_resource type="Script" uid="uid://dmsixi5xmxj8b" path="res://scripts/UI/Toutorial/SprintToutorialPrompt.cs" id="3_xnhi8"]
+[ext_resource type="Script" uid="uid://lwfutmgrf5gc" path="res://scripts/UI/Toutorial/EmptyToutorialPrompt.cs" id="4_ghxh3"]
+
+[node name="tutorial-manager" type="CanvasLayer" unique_id=1349947629 node_paths=PackedStringArray("_prompts", "_promptLabel", "container")]
+script = ExtResource("1_o3net")
+_prompts = [NodePath("WASD"), NodePath("WaitPronpt"), NodePath("Sprint")]
+_promptLabel = NodePath("PanelContainer/MarginContainer/CenterContainer/Label")
+container = NodePath("PanelContainer")
+
+[node name="PanelContainer" type="PanelContainer" parent="." unique_id=720522186]
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 0.836
+anchor_right = 0.5
+anchor_bottom = 0.836
+offset_left = -44.0
+offset_top = -59.728027
+offset_right = 44.0
+offset_bottom = -19.728027
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="PanelContainer" unique_id=820397884]
+root_node = NodePath("../MarginContainer/CenterContainer")
+
+[node name="MarginContainer" type="MarginContainer" parent="PanelContainer" unique_id=502628777]
+layout_mode = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 5
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 5
+
+[node name="CenterContainer" type="CenterContainer" parent="PanelContainer/MarginContainer" unique_id=1646476845]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="PanelContainer/MarginContainer/CenterContainer" unique_id=495238344]
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "Test Text"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="WASD" type="Node" parent="." unique_id=1378201838]
+script = ExtResource("2_ubejk")
+Text = "Use WASD to move around."
+
+[node name="WaitPronpt" type="Node" parent="." unique_id=1678242092]
+script = ExtResource("4_ghxh3")
+TimerTime = 5
+
+[node name="Sprint" type="Node" parent="." unique_id=2121165207]
+script = ExtResource("3_xnhi8")
+Text = "Press SHIFT to move faster!"

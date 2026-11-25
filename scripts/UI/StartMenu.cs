@@ -26,7 +26,7 @@ public partial class StartMenu : Control
 
     void Tutorial()
     {
-        GetTree().ChangeSceneToFile("res://scenes/Tutorial.tscn");
+        GetTree().ChangeSceneToFile("res://scenes/tutorial.tscn");
     }
 
     void Easy()
