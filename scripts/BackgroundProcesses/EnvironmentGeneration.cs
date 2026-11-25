@@ -61,6 +61,8 @@ public partial class EnvironmentGeneration : Node2D
 
     public override void _Ready()
     {
+        CreatePlayAreaBackground();
+        InitializePuzzleMusic();
         ChoosePuzzleSpawnPositions();
         GeneratePuzzles();
         GenerateEnvironment();
@@ -119,6 +121,8 @@ public partial class EnvironmentGeneration : Node2D
 
             puzzleInstance.Position = puzzleSpawnPositions[i];
             puzzleInstance.Completed += SpawnKey;
+            puzzleInstance.Completed += OnPuzzleCompletedMusic;
+            _musicPuzzleCount++;
 
             AddChild(puzzleInstance);
             GeneratePuzzleArrow(puzzleSpawnPositions[i]);

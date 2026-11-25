@@ -3,14 +3,16 @@
 [ext_resource type="Script" uid="uid://c1k1hwl1dom7x" path="res://scripts/Weapons/Gun.cs" id="1_mfrst"]
 [ext_resource type="PackedScene" uid="uid://jxe1c7vf4okn" path="res://scenes/bullet.tscn" id="2_imjbj"]
 [ext_resource type="Texture2D" uid="uid://bqlhjjpyuggx5" path="res://assets/1 Main Character/2 Weapons/1.png" id="3_nurr2"]
+[ext_resource type="AudioStream" uid="uid://6mdh6qjwnwxl" path="res://soundefx/weapons/GunShot.wav" id="4_imjbj"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_jyont"]
 radius = 0.01
 
-[node name="Gun" type="Node2D" unique_id=792237398 node_paths=PackedStringArray("PrimaryIcon", "SecondaryIcon")]
+[node name="Gun" type="Node2D" unique_id=792237398 node_paths=PackedStringArray("AttackSFX", "PrimaryIcon", "SecondaryIcon")]
 script = ExtResource("1_mfrst")
 BulletScene = ExtResource("2_imjbj")
 DamageIncrease = 30
+AttackSFX = NodePath("AttackSFX")
 WeaponName = "Gun"
 Description = "Fires Bullets at Enemies."
 AttackDuration = 1.5
@@ -54,3 +56,6 @@ shape = SubResource("CircleShape2D_jyont")
 
 [node name="Cooldown" type="Timer" parent="." unique_id=1812386940]
 one_shot = true
+
+[node name="AttackSFX" type="AudioStreamPlayer" parent="." unique_id=390527210]
+stream = ExtResource("4_imjbj")

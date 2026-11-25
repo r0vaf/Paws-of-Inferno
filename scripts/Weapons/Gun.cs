@@ -12,6 +12,9 @@ public partial class Gun : WeaponTemplate
     [ExportGroup("Stat Increases")]
     [Export] private int DamageIncrease = 1;
 
+    [ExportGroup("Imports")]
+    [Export] private AudioStreamPlayer AttackSFX;
+
     private Area2D _primaryArea;
     private Area2D _secondaryArea;
     private Marker2D _primaryMuzzle;
@@ -118,6 +121,7 @@ public partial class Gun : WeaponTemplate
         _cooldown.Start(Mathf.Max(0.1f, AttackDuration));
 
         int shotDamage = Damage + damageBonus / 10;
+        AttackSFX?.Play();
         FireGun(PrimaryIcon, _primaryMuzzle, first, shotDamage, wielder);
 
         if (Level >= 5)

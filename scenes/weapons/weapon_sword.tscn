@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://bs7tp4ocw7ptp" path="res://scripts/Weapons/Sword.cs" id="1_ruf80"]
 [ext_resource type="Texture2D" uid="uid://c3brj8re60ogk" path="res://assets/weapons/weapon1_sword.png" id="2_vk8bs"]
+[ext_resource type="AudioStream" uid="uid://l5gmqsumb2pw" path="res://soundefx/weapons/SwordSwing.wav" id="3_vk8bs"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_4n47x"]
 radius = 18.027756
@@ -70,9 +71,10 @@ animations = [{
 "speed": 8.0
 }]
 
-[node name="Weapon-Sword" type="Node2D" unique_id=1724566931 node_paths=PackedStringArray("AttackRegion", "sprite", "PrimaryIcon", "SecondaryIcon")]
+[node name="Weapon-Sword" type="Node2D" unique_id=1724566931 node_paths=PackedStringArray("AttackSFX", "AttackRegion", "sprite", "PrimaryIcon", "SecondaryIcon")]
 script = ExtResource("1_ruf80")
 DamageIncrease = 30
+AttackSFX = NodePath("AttackSFX")
 AttackRegion = NodePath("Area2D")
 sprite = NodePath("Area2D/AnimatedSprite2D")
 WeaponName = "Sword"
@@ -113,3 +115,6 @@ texture = ExtResource("2_vk8bs")
 hframes = 8
 vframes = 3
 frame = 15
+
+[node name="AttackSFX" type="AudioStreamPlayer" parent="." unique_id=983233747]
+stream = ExtResource("3_vk8bs")

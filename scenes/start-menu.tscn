@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://ys205g1ok2wp" path="res://scripts/UI/StartMenu.cs" id="1_xf5ny"]
 [ext_resource type="PackedScene" uid="uid://bch5yq7j5h6c5" path="res://scenes/Settings.tscn" id="2_ycvuw"]
+[ext_resource type="AudioStream" uid="uid://ccwc6shqup7it" path="res://soundefx/music/menu_theme.ogg" id="3_3xs3o"]
 
 [node name="startMenu" type="Control" unique_id=1360217627 node_paths=PackedStringArray("TutorialButton", "EasyButton", "NormalButton", "SettingsButton", "ExitButton", "settings")]
 layout_mode = 3
@@ -79,3 +80,7 @@ text = "EXIT"
 [node name="Setttings" parent="." unique_id=943917375 instance=ExtResource("2_ycvuw")]
 visible = false
 layout_mode = 1
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=238319379]
+stream = ExtResource("3_3xs3o")
+autoplay = true

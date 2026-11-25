@@ -12,6 +12,7 @@ public partial class Sword : WeaponTemplate
     [Export] private int DamageIncrease = 5;
 
     [ExportGroup("Imports")]
+    [Export] private AudioStreamPlayer AttackSFX;
     [Export] private Area2D AttackRegion;
     [Export] private AnimatedSprite2D sprite;
 
@@ -67,6 +68,7 @@ public partial class Sword : WeaponTemplate
             return;
 
         IsAttacking = true;
+        AttackSFX?.Play();
         PlaySwing(sprite);
 
         if (IsInstanceValid(_secondSprite))

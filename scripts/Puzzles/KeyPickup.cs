@@ -6,6 +6,9 @@ public partial class KeyPickup : Area2D
 {
 	[Signal] public delegate void CollectedEventHandler();
 
+	[ExportGroup("Imports")]
+	[Export] private AudioStreamPlayer CollectSFX;
+
 	private AnimatedSprite2D _sprite;
 	private bool _collected;
 
@@ -24,6 +27,7 @@ public partial class KeyPickup : Area2D
 			return;
 
 		_collected = true;
+		CollectSFX?.Play();
 		_sprite.Play("collected");
 		EmitSignal(SignalName.Collected);
 	}

@@ -2,14 +2,16 @@
 
 [ext_resource type="Script" uid="uid://cxj3a5sup0odd" path="res://scripts/Weapons/ChainLightning.cs" id="1_iccrh"]
 [ext_resource type="Texture2D" uid="uid://bby2lfi4e61no" path="res://assets/PlaceHolders/PlaceHolderWeapons.png" id="2_go5uv"]
+[ext_resource type="AudioStream" uid="uid://gcm2uifvepa1" path="res://soundefx/weapons/Lightning.wav" id="3_go5uv"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_h7n1j"]
 radius = 0.01
 
-[node name="Weapon-ChainLightning" type="Node2D" unique_id=1779061588 node_paths=PackedStringArray("PrimaryIcon", "SecondaryIcon")]
+[node name="Weapon-ChainLightning" type="Node2D" unique_id=1779061588 node_paths=PackedStringArray("AttackSFX", "PrimaryIcon", "SecondaryIcon")]
 script = ExtResource("1_iccrh")
 JumpRange = 150.0
 DamageIncrease = 10
+AttackSFX = NodePath("AttackSFX")
 WeaponName = "Chain Lightning"
 Description = "Zaps an amount of enemies dealing Magic Damage."
 AttackDuration = 3.0
@@ -28,6 +30,8 @@ collision_mask = 6
 shape = SubResource("CircleShape2D_h7n1j")
 
 [node name="Bolt" type="Line2D" parent="." unique_id=1872383532]
+width = 4.0
+default_color = Color(1, 1, 0.60784316, 1)
 
 [node name="Cooldown" type="Timer" parent="." unique_id=2066721386]
 one_shot = true
@@ -43,3 +47,6 @@ position = Vector2(-30, 0)
 scale = Vector2(0.5, 0.5)
 texture = ExtResource("2_go5uv")
 hframes = 2
+
+[node name="AttackSFX" type="AudioStreamPlayer" parent="." unique_id=818488917]
+stream = ExtResource("3_go5uv")

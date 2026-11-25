@@ -17,6 +17,9 @@ public partial class PuzzleSurrounded : RewardPuzzle
 
     private readonly Dictionary<EnemyTemplate, Action> _remainingEnemies = new();
 
+    [ExportGroup("Imports")]
+    [Export] private AudioStreamPlayer _enemySpawnSFX;
+
     private bool _activated;
     private bool _spawning;
     private bool _completed;
@@ -109,6 +112,7 @@ public partial class PuzzleSurrounded : RewardPuzzle
 
         GetNode<Sprite2D>("Sprite2D").Modulate = ActiveColor;
 
+        _enemySpawnSFX?.Play();
         _spawning = false;
         TryCompletePuzzle();
     }

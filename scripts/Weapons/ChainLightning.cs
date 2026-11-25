@@ -13,6 +13,9 @@ public partial class ChainLightning : WeaponTemplate
     [Export] private int DamageIncrease = 1;
     [Export] private float CastRangeMultiplier = 1.15f;
 
+    [ExportGroup("Imports")]
+    [Export] private AudioStreamPlayer AttackSFX;
+
     private Area2D _castArea;
     private CircleShape2D _castCircle;
     private Line2D _bolt;
@@ -89,6 +92,8 @@ public partial class ChainLightning : WeaponTemplate
 
         IsAttacking = true;
         _cooldown.Start(AttackDuration);
+
+        AttackSFX?.Play();
 
         var hostiles = GetTree().GetNodesInGroup("Hostiles");
         int damage = Damage + damageBonus / 10;

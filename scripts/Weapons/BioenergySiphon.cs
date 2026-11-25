@@ -12,6 +12,9 @@ public partial class BioenergySiphon : WeaponTemplate
 	[ExportGroup("Stat Increases")]
 	[Export] private float RangeMultiplier = 1.15f;
 
+	[ExportGroup("Imports")]
+	[Export] private AudioStreamPlayer AttackSFX;
+
 	private Area2D _targetArea;
 	private CircleShape2D _targetCircle;
 	private Timer _tickTimer;
@@ -111,6 +114,7 @@ public partial class BioenergySiphon : WeaponTemplate
 		if (_tickTimer == null || !_tickTimer.IsStopped() ||
 			!IsInstanceValid(wielder) || !wielder.Alive || _targets.Count == 0)
 			return;
+		AttackSFX?.Play();
 
 		// Continuous visuals, timed damage. Strength follows the other weapons.
 		_tickTimer.Start(Mathf.Max(0.05f, AttackDuration));
