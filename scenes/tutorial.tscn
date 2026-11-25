@@ -16,6 +16,7 @@
 [ext_resource type="PackedScene" uid="uid://chwwu8e1pfp0q" path="res://scenes/environment/pillars_1.tscn" id="14_sbw1o"]
 [ext_resource type="PackedScene" uid="uid://btcg7vq7hk50k" path="res://scenes/essentials/key.tscn" id="15_06rsu"]
 [ext_resource type="PackedScene" uid="uid://bjd6781uehcp6" path="res://scenes/essentials/door.tscn" id="16_4gq6d"]
+[ext_resource type="PackedScene" uid="uid://fqvyiktgbbgv" path="res://scenes/tutorial_manager.tscn" id="17_vrdqu"]
 
 [node name="Main" type="Node2D" unique_id=839167982 node_paths=PackedStringArray("Player", "EndScreen")]
 script = ExtResource("1_e13mp")
@@ -68,5 +69,7 @@ _door = NodePath("../Door")
 [node name="Door" parent="." unique_id=1512465375 instance=ExtResource("16_4gq6d")]
 position = Vector2(0, -92)
 _requiredKeys = 6
+
+[node name="tutorial-manager" parent="." unique_id=1349947629 instance=ExtResource("17_vrdqu")]
 
 [editable path="PlayerCharacter"]
