@@ -118,3 +118,4 @@ frame = 15
 
 [node name="AttackSFX" type="AudioStreamPlayer" parent="." unique_id=983233747]
 stream = ExtResource("3_vk8bs")
+bus = &"SFX"

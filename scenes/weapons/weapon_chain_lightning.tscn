@@ -50,3 +50,4 @@ hframes = 2
 
 [node name="AttackSFX" type="AudioStreamPlayer" parent="." unique_id=818488917]
 stream = ExtResource("3_go5uv")
+bus = &"SFX"

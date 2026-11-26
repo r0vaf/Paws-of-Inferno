@@ -82,3 +82,4 @@ layout_mode = 1
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=238319379]
 stream = ExtResource("3_3xs3o")
 autoplay = true
+bus = &"Music"

@@ -7,11 +7,6 @@
 [ext_resource type="PackedScene" uid="uid://bsn313s4ejofj" path="res://scenes/enemies/Enemy-Imp.tscn" id="4_dg5eg"]
 [ext_resource type="PackedScene" uid="uid://caxvfashu20e0" path="res://scenes/in_game_ui.tscn" id="6_iw6lr"]
 [ext_resource type="PackedScene" uid="uid://1ynmrpbtmj0h" path="res://scenes/gameOver.tscn" id="6_yc8sf"]
-[ext_resource type="PackedScene" uid="uid://dlp86egjfj1n6" path="res://scenes/weapons/gun.tscn" id="8_efyfk"]
-[ext_resource type="PackedScene" uid="uid://b2oi58alfrc5t" path="res://scenes/weapons/weapon_chain_lightning.tscn" id="9_lfi43"]
-[ext_resource type="PackedScene" uid="uid://dnrqglebdle1c" path="res://scenes/weapons/weapon_hot_lava.tscn" id="10_ammso"]
-[ext_resource type="PackedScene" uid="uid://dwnfmotanj7fa" path="res://scenes/weapons/weapon_sword.tscn" id="11_jg5rj"]
-[ext_resource type="PackedScene" uid="uid://ygesknwc70nv" path="res://scenes/weapons/weapon_bioenergy_siphon.tscn" id="12_uag8q"]
 [ext_resource type="PackedScene" uid="uid://cqotum0lvlm4f" path="res://scenes/environment.tscn" id="13_epcf1"]
 [ext_resource type="PackedScene" uid="uid://bjd6781uehcp6" path="res://scenes/essentials/door.tscn" id="15_sjxsm"]
 
@@ -40,16 +35,6 @@ visible = false
 
 [node name="PlayerCharacter" parent="." unique_id=153213945 instance=ExtResource("1_f6nu1")]
 position = Vector2(0, 125)
-scale = Vector2(1, 1)
-WeaponPool = [ExtResource("8_efyfk"), ExtResource("9_lfi43"), ExtResource("10_ammso"), ExtResource("11_jg5rj"), ExtResource("12_uag8q")]
-_baseRunningSpeed = 300.0
-EntityName = "Player"
-Description = "The Player Character"
-BaseHealth = 100
-BaseMovementSpeed = 150
-
-[node name="Camera2D" type="Camera2D" parent="PlayerCharacter" unique_id=1927034563]
-zoom = Vector2(1.25, 1.25)
 
 [node name="Environment" parent="." unique_id=1281668816 node_paths=PackedStringArray("_door") instance=ExtResource("13_epcf1")]
 _door = NodePath("../Door")
@@ -57,5 +42,3 @@ _door = NodePath("../Door")
 [node name="Door" parent="." unique_id=1512465375 instance=ExtResource("15_sjxsm")]
 position = Vector2(0, -92)
 _requiredKeys = 6
-
-[editable path="PlayerCharacter"]
