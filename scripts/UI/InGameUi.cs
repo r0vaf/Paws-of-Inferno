@@ -15,10 +15,18 @@ public partial class InGameUi : Control
 	public override void _Ready()
 	{
 		PauseButton.Pressed += pauseGame;
-
 		// Wait for the player to finish _Ready() before reading its stats.
 		Callable.From(InitializePlayerHud).CallDeferred();
 	}
+
+    public override void _Process(double delta)
+    {
+        base._Process(delta);
+		if(Input.IsActionJustPressed("pause"))
+		{
+			pauseGame();
+		}
+    }
 
 	private void InitializePlayerHud()
 	{

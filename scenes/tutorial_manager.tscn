@@ -7,7 +7,7 @@
 
 [node name="tutorial-manager" type="CanvasLayer" unique_id=1349947629 node_paths=PackedStringArray("_prompts", "_promptLabel", "container")]
 script = ExtResource("1_o3net")
-_prompts = [NodePath("WASD"), NodePath("WaitPronpt"), NodePath("Sprint")]
+_prompts = [NodePath("WASD"), NodePath("WaitPronpt2"), NodePath("ESC"), NodePath("WaitPronpt"), NodePath("Sprint"), NodePath("WaitPronpt3"), NodePath("Challenge"), NodePath("WaitPronpt4")]
 _promptLabel = NodePath("PanelContainer/MarginContainer/CenterContainer/Label")
 container = NodePath("PanelContainer")
 
@@ -48,6 +48,15 @@ vertical_alignment = 1
 script = ExtResource("2_ubejk")
 Text = "Use WASD to move around."
 
+[node name="WaitPronpt2" type="Node" parent="." unique_id=983213055]
+script = ExtResource("4_ghxh3")
+TimerTime = 5
+
+[node name="ESC" type="Node" parent="." unique_id=1653549516]
+script = ExtResource("4_ghxh3")
+TimerTime = 5
+Text = "Press ESC to pause the game"
+
 [node name="WaitPronpt" type="Node" parent="." unique_id=1678242092]
 script = ExtResource("4_ghxh3")
 TimerTime = 5
@@ -55,3 +64,16 @@ TimerTime = 5
 [node name="Sprint" type="Node" parent="." unique_id=2121165207]
 script = ExtResource("3_xnhi8")
 Text = "Press SHIFT to move faster!"
+
+[node name="WaitPronpt3" type="Node" parent="." unique_id=1040337757]
+script = ExtResource("4_ghxh3")
+TimerTime = 5
+
+[node name="Challenge" type="Node" parent="." unique_id=1430408376]
+script = ExtResource("4_ghxh3")
+TimerTime = 5
+Text = "Now, follow the arrows to find a challenge, and press F to start it!"
+
+[node name="WaitPronpt4" type="Node" parent="." unique_id=163609715]
+script = ExtResource("4_ghxh3")
+TimerTime = 5

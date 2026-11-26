@@ -24,6 +24,7 @@ public partial class PauseMenu : Control
 
     public void resumeGame()
     {
+
         Visible = false;
         GetTree().Paused = false;
     }
