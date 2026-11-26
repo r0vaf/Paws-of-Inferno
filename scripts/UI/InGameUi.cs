@@ -14,8 +14,8 @@ public partial class InGameUi : Control
 
 	public override void _Ready()
 	{
+		pauseMenu.ParentUI = this;
 		PauseButton.Pressed += pauseGame;
-
 		// Wait for the player to finish _Ready() before reading its stats.
 		Callable.From(InitializePlayerHud).CallDeferred();
 	}
@@ -30,7 +30,6 @@ public partial class InGameUi : Control
 		}
 
 		onHealthChanged(playerCharacter.BaseHealth);
-		CreateWeaponUpgradeControls();
 		onLevelChanged(playerCharacter._currentLevel);
 		onXPChanged(playerCharacter._currentXP);
 
@@ -41,8 +40,7 @@ public partial class InGameUi : Control
 
 	public void pauseGame()
 	{
-		GetTree().Paused = true;
-		pauseMenu.Visible = true;
+		pauseMenu.pauseGame();
 	}
 
 	public void onHealthChanged(int current)
@@ -59,6 +57,5 @@ public partial class InGameUi : Control
 	public void onLevelChanged(int current)
 	{
 		PlayerLevelLabel.Text = "Level: " + current;
-		UpdateWeaponUpgradeButtons();
 	}
 }

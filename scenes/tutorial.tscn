@@ -17,7 +17,7 @@ EndScreen = NodePath("CanvasLayer/GameOver")
 
 [node name="HordSpawner" type="Node2D" parent="." unique_id=1757758034]
 script = ExtResource("2_vrdqu")
-DistanceFromPlayer = 300.0
+DistanceFromPlayer = 400.0
 MAX_ENEMIES = 10
 enemyScenes = Array[PackedScene]([ExtResource("3_cmspm")])
 
@@ -30,8 +30,34 @@ visible = false
 
 [node name="PlayerCharacter" parent="." unique_id=153213945 instance=ExtResource("6_bl2xa")]
 position = Vector2(0, 125)
+scale = Vector2(1, 1)
+_baseRunningSpeed = 300.0
+EntityName = "Player"
+Description = "The Player Character"
+BaseHealth = 100
+BaseMovementSpeed = 150
 
-[node name="Environment" parent="." unique_id=1281668816 node_paths=PackedStringArray("_door") instance=ExtResource("7_nlqja")]
+[node name="WeaponOrbit" parent="PlayerCharacter/CollisionShape2D" parent_id_path=PackedInt32Array(153213945, 859225932) index="0" unique_id=2094239829 node_paths=PackedStringArray("_slotMarkers")]
+_slotMarkers = [null, null, null]
+
+[node name="Camera2D" type="Camera2D" parent="PlayerCharacter" unique_id=1927034563]
+zoom = Vector2(1.25, 1.25)
+
+[node name="Environment" type="Node2D" parent="." unique_id=1206360758 node_paths=PackedStringArray("_door")]
+script = ExtResource("7_15kfc")
+_puzzleArrowScene = ExtResource("8_7a100")
+_puzzleArrowDistance = 300.0
+puzzleSpawnCount = 6
+puzzlePlayAreaRadius = 300.0
+puzzleMinSpawnRadius = 1000.0
+puzzleMaxSpawnRadius = 2000.0
+density = 10.0
+bushWeight = 10.0
+pillarWeight = 6.0
+puzzleScenes = Array[PackedScene]([ExtResource("9_feaue"), ExtResource("10_210s6"), ExtResource("11_5qvs7"), ExtResource("12_qbchm")])
+bushScenes = Array[PackedScene]([ExtResource("13_gxgfo")])
+pillarScenes = Array[PackedScene]([ExtResource("14_sbw1o")])
+_keyScene = ExtResource("15_06rsu")
 _door = NodePath("../Door")
 
 [node name="Door" parent="." unique_id=1512465375 instance=ExtResource("16_4gq6d")]
