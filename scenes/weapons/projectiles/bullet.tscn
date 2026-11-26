@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://rfn6w2oep0bs"]
 
-[ext_resource type="Script" uid="uid://doj05on3xe6r4" path="res://scripts/Weapons/Projectiles/Fireball.cs" id="1_bf68o"]
+[ext_resource type="Script" uid="uid://7533reymubqu" path="res://scripts/Weapons/Projectiles/Bullet.cs" id="1_bf68o"]
 [ext_resource type="Texture2D" uid="uid://diokdjthyaxdc" path="res://assets/Weapons/projectiles/gun_bullet.png" id="2_bf68o"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_lkiou"]

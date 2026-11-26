@@ -72,12 +72,14 @@ animations = [{
 "speed": 8.0
 }]
 
-[node name="Weapon-Sword" type="Node2D" unique_id=1724566931 node_paths=PackedStringArray("AttackSFX", "AttackRegion", "sprite", "PrimaryIcon", "SecondaryIcon")]
+[node name="Weapon-Sword" type="Node2D" unique_id=1724566931 node_paths=PackedStringArray("AttackSFX", "AttackRegion", "sprite", "_cooldown", "PrimaryIcon", "SecondaryIcon")]
 script = ExtResource("1_ruf80")
+DEBUG = true
 DamageIncrease = 30
 AttackSFX = NodePath("AttackSFX")
 AttackRegion = NodePath("Area2D")
 sprite = NodePath("Area2D/AnimatedSprite2D")
+_cooldown = NodePath("Cooldown")
 WeaponName = "Sword"
 Description = "Swing a sword to deal damage in a radius."
 AttackDuration = 2.0
@@ -113,3 +115,5 @@ texture = ExtResource("3_rp6nc")
 
 [node name="AttackSFX" type="AudioStreamPlayer" parent="." unique_id=983233747]
 stream = ExtResource("3_vk8bs")
+
+[node name="Cooldown" type="Timer" parent="." unique_id=1225033647]

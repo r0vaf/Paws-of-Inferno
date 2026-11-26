@@ -4,56 +4,80 @@ using Godot;
 
 public partial class Gun : WeaponTemplate
 {
-    [ExportGroup("Projectile Settings")]
+    [ExportGroup("Settings")]
+    [Export] private bool DEBUG = false;
+
+    [ExportSubgroup("ProjectileSettings")]
     [Export] private PackedScene BulletScene;
     [Export] private float BulletSpeed = 600f;
     [Export] private float BulletLifetime = 3f;
 
-    [ExportGroup("Stat Increases")]
+    [ExportSubgroup("StatIncreases")]
     [Export] private int DamageIncrease = 1;
+    [Export] private float DecreaseAttackDuration = 0.25f;
 
     [ExportGroup("Imports")]
-    [Export] private AudioStreamPlayer AttackSFX;
 
-    private Area2D _primaryArea;
-    private Area2D _secondaryArea;
-    private Marker2D _primaryMuzzle;
-    private Marker2D _secondaryMuzzle;
-    private Timer _cooldown;
+    [ExportSubgroup("PrimaryGun")]
+    [Export] private Area2D _primaryArea;
+    [Export] private CollisionShape2D _primaryShape;
+    [Export] private Marker2D _primaryMuzzle;
+
+    [ExportSubgroup("SecondaryGun")]
+    [Export] private Area2D _secondaryArea;
+    [Export] private CollisionShape2D _secondaryShape;
+    [Export] private Marker2D _secondaryMuzzle;
+
+    [ExportSubgroup("Attack")]
+    [Export] private Timer _cooldown;
+    [Export] private AudioStreamPlayer AttackSFX;
 
     public override bool CanLevelUp => Level < MaxWeaponLevel;
 
     public override void _Ready()
     {
-        _primaryArea = PrimaryIcon.GetNode<Area2D>("TargetArea");
-        _secondaryArea = SecondaryIcon.GetNode<Area2D>("TargetArea");
-        _primaryMuzzle = PrimaryIcon.GetNode<Marker2D>("Muzzle");
-        _secondaryMuzzle = SecondaryIcon.GetNode<Marker2D>("Muzzle");
+        Wielder ??= GetParent() as CharacterTemplate;
 
-        _cooldown = GetNode<Timer>("Cooldown");
+        if (PrimaryIcon == null || SecondaryIcon == null ||
+            _primaryArea == null || _secondaryArea == null ||
+            _primaryShape == null || _secondaryShape == null ||
+            _primaryMuzzle == null || _secondaryMuzzle == null ||
+            _cooldown == null || BulletScene == null)
+        {
+            GD.PushError($"{Name}: assign the gun icons, targeting nodes, cooldown and bullet scene.");
+            SetProcess(false);
+            SetPhysicsProcess(false);
+            return;
+        }
+
+        // Each gun needs its own shape so radius changes aren't shared.
+        _primaryShape.Shape = new CircleShape2D();
+        _secondaryShape.Shape = new CircleShape2D();
+        UpdateTargetRanges();
+
+        _cooldown.Stop();
         _cooldown.OneShot = true;
         _cooldown.Timeout += attackFinished;
 
-        ConfigureTargetArea(_primaryArea);
-        ConfigureTargetArea(_secondaryArea);
         SecondaryIcon.Visible = Level >= 5;
+
+        if (DEBUG)
+            GD.Print($"{WeaponName}: ready, range {Range}, cooldown {AttackDuration}s.");
     }
 
-    private void ConfigureTargetArea(Area2D area)
+    private void UpdateTargetRanges()
     {
-        var hitbox = area.GetNode<CollisionShape2D>("CollisionShape2D");
-        var circle = (CircleShape2D)hitbox.Shape.Duplicate();
+        // Compensate for icon scaling so Range stays in world units.
+        ((CircleShape2D)_primaryShape.Shape).Radius =
+            Range / _primaryShape.GlobalTransform.X.Length();
 
-        // Compensate for the icon's uniform scale.
-        // Range stays measured in world units.
-        circle.Radius = Range / area.GlobalTransform.X.Length();
-        hitbox.Shape = circle;
+        ((CircleShape2D)_secondaryShape.Shape).Radius =
+            Range / _secondaryShape.GlobalTransform.X.Length();
     }
 
     public override void _Process(double delta)
     {
-        CharacterTemplate wielder = Wielder ?? GetParent() as CharacterTemplate;
-        if (!IsInstanceValid(wielder) || !wielder.Alive)
+        if (!IsInstanceValid(Wielder) || !Wielder.Alive)
             return;
 
         AimGun(PrimaryIcon, FindTarget(_primaryArea));
@@ -64,30 +88,32 @@ public partial class Gun : WeaponTemplate
 
     public override void _PhysicsProcess(double delta)
     {
-        CharacterTemplate wielder = Wielder ?? GetParent() as CharacterTemplate;
-
-        if (IsInstanceValid(wielder) && wielder.Alive)
-            attack(wielder._currentStrength, wielder);
+        if (IsInstanceValid(Wielder) && Wielder.Alive)
+            attack(Wielder._currentStrength, Wielder);
     }
 
     private EnemyTemplate FindTarget(Area2D area)
     {
         EnemyTemplate nearest = null;
-        float bestDistanceSquared = Range * Range;
+        float nearestDistanceSquared = Range * Range;
 
         foreach (Node2D body in area.GetOverlappingBodies())
         {
             if (!IsInstanceValid(body) ||
-                body is not EnemyTemplate enemy || !enemy.Alive)
+                body is not EnemyTemplate enemy ||
+                !enemy.Alive || enemy.IsQueuedForDeletion() ||
+                enemy.MyTeam == Wielder.MyTeam)
+            {
                 continue;
+            }
 
             float distanceSquared =
                 area.GlobalPosition.DistanceSquaredTo(enemy.GlobalPosition);
 
-            if (distanceSquared <= bestDistanceSquared)
+            if (distanceSquared <= nearestDistanceSquared)
             {
                 nearest = enemy;
-                bestDistanceSquared = distanceSquared;
+                nearestDistanceSquared = distanceSquared;
             }
         }
 
@@ -99,15 +125,19 @@ public partial class Gun : WeaponTemplate
         if (!IsInstanceValid(target))
             return;
 
-        float angle = (target.GlobalPosition - icon.GlobalPosition).Angle();
-        icon.GlobalRotation = angle;
+        // The gun artwork points right at zero rotation.
+        icon.GlobalRotation =
+            (target.GlobalPosition - icon.GlobalPosition).Angle();
     }
 
     public override void attack(int damageBonus, CharacterTemplate wielder)
     {
-        if (IsAttacking || BulletScene == null ||
+        if (IsAttacking || _cooldown == null || BulletScene == null ||
+            !IsInstanceValid(Wielder) ||
             !IsInstanceValid(wielder) || !wielder.Alive)
+        {
             return;
+        }
 
         EnemyTemplate first = FindTarget(_primaryArea);
         EnemyTemplate second = Level >= 5
@@ -117,11 +147,13 @@ public partial class Gun : WeaponTemplate
         if (first == null && second == null)
             return;
 
+        int shotDamage = Mathf.Max(0, Mathf.RoundToInt(
+            Damage + damageBonus * StrengthMultiplier));
+
         IsAttacking = true;
         _cooldown.Start(Mathf.Max(0.1f, AttackDuration));
-
-        int shotDamage = Damage + damageBonus / 10;
         AttackSFX?.Play();
+
         FireGun(PrimaryIcon, _primaryMuzzle, first, shotDamage, wielder);
 
         if (Level >= 5)
@@ -132,8 +164,11 @@ public partial class Gun : WeaponTemplate
         Sprite2D icon, Marker2D muzzle, EnemyTemplate target,
         int damage, CharacterTemplate wielder)
     {
-        if (!IsInstanceValid(target) || !target.Alive)
+        if (!IsInstanceValid(target) ||
+            !target.Alive || target.IsQueuedForDeletion())
+        {
             return;
+        }
 
         AimGun(icon, target);
 
@@ -147,31 +182,19 @@ public partial class Gun : WeaponTemplate
         bullet.LifeTime = BulletLifetime;
         bullet.Velocity = direction * BulletSpeed;
 
-        var level = (Node2D)GetTree().CurrentScene;
-        bullet.Position = level.ToLocal(position);
+        // Keep projectiles independent of the player's movement.
+        Node level = GetTree().CurrentScene;
+        bullet.TopLevel = true;
+        bullet.Position = position;
+        bullet.Rotation = direction.Angle();
         level.AddChild(bullet);
-        bullet.GlobalRotation = direction.Angle();
-    }
 
-    public override bool LevelUp()
-    {
-        if (!CanLevelUp)
-            return false;
-
-        WeaponLevel++;
-        Damage += DamageIncrease;
-
-        switch (WeaponLevel)
-        {
-            case 5:
-                SecondaryIcon.Show();
-                break;
-        }
-
-        return true;
+        // Apply the weapon's damage type after Bullet._Ready().
+        bullet.DamageType = MyAttackType;
     }
 
     public override void attackFinished() => IsAttacking = false;
 
+    // Guns aim at targets independently of the player's facing direction.
     public override void updateFaceDirection(FacingDirection facingDirection) { }
 }

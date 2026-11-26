@@ -1,11 +1,48 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://bco248m6h7xtc"]
 
-[ext_resource type="Texture2D" path="res://assets/PlaceHolders/arrow.png" id="1_arrow"]
+[ext_resource type="Texture2D" uid="uid://brmlpf5ndfafc" path="res://assets/Environment/guide_arrows.png" id="1_0csdw"]
 
-[node name="PuzzleArrow" type="Node2D"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_icw08"]
+atlas = ExtResource("1_0csdw")
+region = Rect2(0, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_eit2l"]
+atlas = ExtResource("1_0csdw")
+region = Rect2(48, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ceks2"]
+atlas = ExtResource("1_0csdw")
+region = Rect2(96, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_61ht4"]
+atlas = ExtResource("1_0csdw")
+region = Rect2(144, 0, 48, 48)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_h7n1j"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_icw08")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_eit2l")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ceks2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_61ht4")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 6.0
+}]
+
+[node name="PuzzleArrow" type="Node2D" unique_id=2042907193]
 z_index = 1
 
-[node name="Sprite2D" type="Sprite2D" parent="."]
-texture_filter = 1
-rotation = 1.5707964
-texture = ExtResource("1_arrow")
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1126027071]
+rotation = -1.5707964
+sprite_frames = SubResource("SpriteFrames_h7n1j")
+autoplay = "default"
+frame_progress = 0.9465178

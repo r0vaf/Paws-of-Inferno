@@ -4,99 +4,105 @@ using Godot;
 
 public partial class HotLava : WeaponTemplate
 {
-	[ExportGroup("Stat Increases")]
+	[ExportGroup("Settings")]
+	[Export] private bool DEBUG = false;
+
+	[ExportSubgroup("StatIncreases")]
 	[Export] private float SizeMultiplier = 1.15f;
 	[Export] private int DamageIncrease = 5;
 
-	private Area2D _damageArea;
+	[ExportGroup("Imports")]
+	[Export] private Area2D _damageArea;
+	[Export] private CollisionShape2D _collisionShape;
+	[Export] private GpuParticles2D _particles;
+	[Export] private Node2D _lavaFill;
+
 	private CircleShape2D _circle;
 	private ParticleProcessMaterial _particleMaterial;
-	private Node2D _lavaFill;
 	private double _secondsUntilTick;
 
 	public override bool CanLevelUp => Level < MaxWeaponLevel;
 
 	public override void _Ready()
 	{
-		_damageArea = GetNode<Area2D>("Area2D");
+		Wielder ??= GetParent() as CharacterTemplate;
 
-		var hitbox = _damageArea.GetNode<CollisionShape2D>("CollisionShape2D");
-		_circle = (CircleShape2D)hitbox.Shape.Duplicate();
-		hitbox.Shape = _circle;
-		_lavaFill = hitbox.GetNode<Node2D>("LavaFill");
+		if (_damageArea == null || _collisionShape == null ||
+			_particles == null || _lavaFill == null ||
+			_particles.ProcessMaterial is not ParticleProcessMaterial)
+		{
+			GD.PushError($"{Name}: assign the damage area, collision shape, particles and lava fill.");
+			SetPhysicsProcess(false);
+			return;
+		}
 
-		var particles = _damageArea.GetNode<GpuParticles2D>("GPUParticles2D");
-		_particleMaterial = (ParticleProcessMaterial)particles.ProcessMaterial.Duplicate();
-		particles.ProcessMaterial = _particleMaterial;
+		// Give each weapon its own collision shape and particle settings.
+		_circle = new CircleShape2D();
+		_collisionShape.Shape = _circle;
+
+		_particleMaterial =
+			(ParticleProcessMaterial)_particles.ProcessMaterial.Duplicate();
+		_particles.ProcessMaterial = _particleMaterial;
 
 		UpdateRadius();
-		_secondsUntilTick = AttackDuration;
+		_secondsUntilTick = Mathf.Max(0.1f, AttackDuration);
 	}
 
 	public override void _PhysicsProcess(double delta)
 	{
-		CharacterTemplate wielder = Wielder ?? GetParent() as CharacterTemplate;
-		if (!IsInstanceValid(wielder) || !wielder.Alive)
+		if (!IsInstanceValid(Wielder) || !Wielder.Alive)
 			return;
 
 		_secondsUntilTick -= delta;
-		attack(wielder._currentStrength, wielder);
+		attack(Wielder._currentStrength, Wielder);
 	}
 
 	public override void attack(int damageBonus, CharacterTemplate wielder)
 	{
-		if (_secondsUntilTick > 0 || !IsInstanceValid(wielder) || !wielder.Alive)
+		if (_circle == null || _secondsUntilTick > 0 ||
+			!IsInstanceValid(wielder) || !wielder.Alive)
+		{
 			return;
+		}
 
-		_secondsUntilTick += AttackDuration;
-		int tickDamage = Damage + (damageBonus / 10);
+		// Deal one tick, then wait for the next interval.
+		_secondsUntilTick = Mathf.Max(0.1f, AttackDuration);
+
+		int tickDamage = Mathf.Max(0, Mathf.RoundToInt(
+			Damage + damageBonus * StrengthMultiplier));
 
 		foreach (Node2D body in _damageArea.GetOverlappingBodies())
 		{
-			if (IsInstanceValid(body) && body is EnemyTemplate enemy && enemy.Alive)
-				enemy.TakeDamage(tickDamage, AttackType.MAGIC, wielder);
+			if (!IsInstanceValid(body) ||
+				body is not EnemyTemplate enemy ||
+				!enemy.Alive || enemy.IsQueuedForDeletion() ||
+				enemy.MyTeam == wielder.MyTeam)
+			{
+				continue;
+			}
+
+			enemy.TakeDamage(tickDamage, MyAttackType, wielder);
 		}
-	}
-
-	public override bool LevelUp()
-	{
-		if (!CanLevelUp)
-			return false;
-
-		WeaponLevel++;
-		Damage += DamageIncrease;
-
-		switch (WeaponLevel)
-		{
-			case 2:
-			case 4:
-			case 6:
-			case 8:
-				Range *= SizeMultiplier;
-				UpdateRadius();
-				break;
-
-			case 5:
-				AttackDuration /= 1.5f;
-				_secondsUntilTick /= 1.5;
-				break;
-		}
-
-		return true;
 	}
 
 	private void UpdateRadius()
 	{
-		_circle.Radius = Range;
-		_particleMaterial.EmissionSphereRadius = Range;
-		_lavaFill.QueueRedraw();
+		// Compensate for uniform scaling to keep Range in world units.
+		_circle.Radius =
+			Range / _collisionShape.GlobalTransform.X.Length();
 
-		GD.Print(
-		$"LAVA | Level {Level} | Range {Range} | " +
-		$"Hitbox {_circle.Radius} | Fill {_lavaFill.GetPath()}");
-	}
+		_particleMaterial.EmissionSphereRadius =
+			Range / _particles.GlobalTransform.X.Length();
 
-	public override void attackFinished() { }
+		// LavaFill draws using the collision shape's radius.
+        _lavaFill.QueueRedraw();
 
-	public override void updateFaceDirection(FacingDirection facingDirection) { }
+        if (DEBUG)
+            GD.Print($"{WeaponName}: level {Level}, range {Range}, tick interval {AttackDuration:0.##}s.");
+    }
+
+    // Lava deals repeated damage without an attack animation.
+    public override void attackFinished() { }
+
+    public override void updateFaceDirection(FacingDirection facingDirection) { }
 }

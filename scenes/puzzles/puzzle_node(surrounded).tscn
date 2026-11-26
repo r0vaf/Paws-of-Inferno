@@ -8,7 +8,7 @@
 [sub_resource type="CircleShape2D" id="CircleShape2D_h7n1j"]
 radius = 16.0
 
-[node name="puzzle_node(surrounded)" type="Area2D" unique_id=804625663 node_paths=PackedStringArray("_sprite", "_enemySpawnSFX")]
+[node name="puzzle_node(surrounded)" type="Area2D" unique_id=804625663 node_paths=PackedStringArray("_sprite", "_enemySpawnSFX") groups=["Puzzle"]]
 script = ExtResource("1_4kr3t")
 DEBUG = true
 SpawnRadius = 300.0

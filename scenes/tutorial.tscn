@@ -1,8 +1,7 @@
 [gd_scene format=3 uid="uid://djmqq4lum4q2c"]
 
 [ext_resource type="Script" uid="uid://dhm2elc8mc0p7" path="res://scripts/Levels/Tutorial.cs" id="1_e13mp"]
-[ext_resource type="Script" uid="uid://dphelur65e1nq" path="res://scripts/BackgroundProcesses/HordSpawning.cs" id="2_vrdqu"]
-[ext_resource type="PackedScene" uid="uid://mu0lva808rfu" path="res://scenes/enemies/Enemy-Warrior.tscn" id="3_cmspm"]
+[ext_resource type="PackedScene" uid="uid://brggqxvf68udi" path="res://scenes/hord_spawner.tscn" id="4_0epgs"]
 [ext_resource type="PackedScene" uid="uid://caxvfashu20e0" path="res://scenes/in_game_ui.tscn" id="4_ikfo1"]
 [ext_resource type="PackedScene" uid="uid://1ynmrpbtmj0h" path="res://scenes/gameOver.tscn" id="5_dwom6"]
 [ext_resource type="PackedScene" uid="uid://bjc35tilmd1oa" path="res://scenes/playerCharacter.tscn" id="6_bl2xa"]
@@ -15,11 +14,13 @@ script = ExtResource("1_e13mp")
 Player = NodePath("PlayerCharacter")
 EndScreen = NodePath("CanvasLayer/GameOver")
 
-[node name="HordSpawner" type="Node2D" parent="." unique_id=1757758034]
-script = ExtResource("2_vrdqu")
+[node name="HordSpawner" parent="." unique_id=188494952 instance=ExtResource("4_0epgs")]
+stageSeconds = PackedFloat32Array(65, 65, 85, 5, 5)
+spawnIntervals = PackedFloat32Array(5, 3, 1.5, 1.5, 0.5)
 DistanceFromPlayer = 400.0
+healthMultiplierPerLoop = 1.1
+damageMultiplierPerLoop = 1.15
 MAX_ENEMIES = 10
-enemyScenes = Array[PackedScene]([ExtResource("3_cmspm")])
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=435587420]
 
@@ -36,10 +37,9 @@ EntityName = "Player"
 zoom = Vector2(1.25, 1.25)
 
 [node name="Environment" parent="." unique_id=1714964875 node_paths=PackedStringArray("_door") instance=ExtResource("7_nlqja")]
-_puzzleArrowDistance = 300.0
-puzzlePlayAreaRadius = 300.0
-puzzleMinSpawnRadius = 1000.0
-puzzleMaxSpawnRadius = 2000.0
+puzzleSpawnCount = 2
+puzzleMinSpawnRadius = 1024.0
+puzzleMaxSpawnRadius = 2048.0
 _door = NodePath("../Door")
 
 [node name="Door" parent="." unique_id=1512465375 instance=ExtResource("16_4gq6d")]
