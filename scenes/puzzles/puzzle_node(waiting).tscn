@@ -14,6 +14,7 @@ gravity = Vector3(0, 98, 0)
 
 [node name="PuzzleNode(Waiting)" type="Area2D" unique_id=1344278934 node_paths=PackedStringArray("_sprite", "_collisionShape", "_holdTimer", "_rangeSparkles")]
 script = ExtResource("1_430w4")
+DEBUG = true
 _puzzleRadius = 75.0
 _holdTime = 10.0
 _sprite = NodePath("Sprite2D")

@@ -16,11 +16,11 @@ gravity = Vector3(0, 98, 0)
 [sub_resource type="CircleShape2D" id="CircleShape2D_nlqja"]
 radius = 0.01
 
-[node name="PuzzleNode(DefeatX)" type="Area2D" unique_id=598611080 node_paths=PackedStringArray("_collisionShape", "_rangeSparkles")]
+[node name="PuzzleNode(DefeatX)" type="Area2D" unique_id=598611080 node_paths=PackedStringArray("_sprite", "_collisionShape", "_rangeSparkles")]
 script = ExtResource("1_5jfdm")
 DEBUG = true
 _puzzleRadius = 500.0
-_enemiesRequired = 25
+_sprite = NodePath("Sprite2D")
 _collisionShape = NodePath("CollisionShape2D")
 _rangeSparkles = NodePath("GPUParticles2D")
 
