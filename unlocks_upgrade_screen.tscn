@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://c6yd66yryapr1" path="res://scripts/UI/LevelUpUnlocksScreen.cs" id="1_i6xkc"]
 [ext_resource type="Script" uid="uid://ce6m5x77o7jax" path="res://scripts/UI/LevelUpUnlocksButton.cs" id="2_4fltl"]
+[ext_resource type="Theme" uid="uid://dvlb2djntiwob" path="res://assets/UserInterface/GameTheme.tres" id="2_pprwo"]
 
 [node name="UnlocksUpgradeScreen" type="CanvasLayer" unique_id=1332907609 node_paths=PackedStringArray("ScreenHeader", "UpgradeButtons")]
 script = ExtResource("1_i6xkc")
@@ -25,6 +26,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
+theme = ExtResource("2_pprwo")
 
 [node name="PanelContainer" type="PanelContainer" parent="CenterContainer" unique_id=1902339705]
 layout_mode = 2

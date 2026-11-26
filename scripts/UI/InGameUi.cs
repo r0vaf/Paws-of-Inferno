@@ -7,7 +7,7 @@ public partial class InGameUi : Control
 	[Export] public Button PauseButton;
 	[Export] public PauseMenu pauseMenu;
 	[Export] public ProgressBar xpBar;
-	[Export] public Label healthLabel;
+	[Export] public ProgressBar healthBar;
 	[Export] public Label PlayerLevelLabel;
 	
 	private PlayerCharacter playerCharacter;
@@ -45,7 +45,8 @@ public partial class InGameUi : Control
 
 	public void onHealthChanged(int current)
 	{
-		healthLabel.Text = "Health: " + current;
+		healthBar.MaxValue = playerCharacter._currentMaxHealth;
+		healthBar.Value = current;
 	}
 
 	public void onXPChanged(float current)
@@ -56,6 +57,6 @@ public partial class InGameUi : Control
 
 	public void onLevelChanged(int current)
 	{
-		PlayerLevelLabel.Text = "Level: " + current;
+		PlayerLevelLabel.Text = "" + current;
 	}
 }

@@ -20,10 +20,17 @@ public partial class ToutorialPrompter : CanvasLayer
         }
     }
 
+    private SceneTree _tree;
+
+    public override void _Ready()
+    {
+        _tree = GetTree();
+    }
+
     int currentPromptIndex = 0;
     public override void _Process(double delta)
     {
-        if (_prompts.Length > currentPromptIndex)
+        if (_prompts.Length > currentPromptIndex && !_tree.Paused)
         {
             if (_prompts[currentPromptIndex].CriteriaMet())
             {
