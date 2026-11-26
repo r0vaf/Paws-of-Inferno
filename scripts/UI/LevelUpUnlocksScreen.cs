@@ -37,6 +37,7 @@ public partial class LevelUpUnlocksScreen : CanvasLayer
         
         foreach (LevelUpUnlocksButton upgradeButton in UpgradeButtons)
         {
+            upgradeButton.Show();
             if (NewUnlocks.Count > 0)
             {
                 upgradeButton.ApplyInfo(NewUnlocks.Pop());
