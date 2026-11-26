@@ -38,7 +38,6 @@ visible = false
 [node name="PlayerCharacter" parent="." unique_id=153213945 instance=ExtResource("1_17sqj")]
 position = Vector2(0, 125)
 scale = Vector2(1, 1)
-WeaponPool = []
 _baseRunningSpeed = 300.0
 EntityName = "Player"
 Description = "The Player Character"
