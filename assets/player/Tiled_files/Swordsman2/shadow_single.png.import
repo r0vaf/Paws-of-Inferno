@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bcdkx35sde11a"
-path="res://.godot/imported/shadow_single.png-f41369570118bbe6eed95e5fef50c32f.ctex"
+uid="uid://brfoli6d27spd"
+path="res://.godot/imported/shadow_single.png-23e2decc76ccb1724929bd0e48d0c0f6.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/player/Tiled_files/Swordsman2/shadow_single.png"
-dest_files=["res://.godot/imported/shadow_single.png-f41369570118bbe6eed95e5fef50c32f.ctex"]
+source_file="res://assets/Player/Tiled_files/Swordsman2/shadow_single.png"
+dest_files=["res://.godot/imported/shadow_single.png-23e2decc76ccb1724929bd0e48d0c0f6.ctex"]
 
 [params]
 

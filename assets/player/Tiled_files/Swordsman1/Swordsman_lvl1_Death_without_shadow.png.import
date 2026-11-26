@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dt11h6ccglqe0"
-path="res://.godot/imported/Swordsman_lvl1_Death_without_shadow.png-9baaba6b43402d0bef6aae9fa170898c.ctex"
+uid="uid://u2dlgvja8i43"
+path="res://.godot/imported/Swordsman_lvl1_Death_without_shadow.png-2b8fe9e9837551f4b22ff5c1e998a708.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/player/Tiled_files/Swordsman1/Swordsman_lvl1_Death_without_shadow.png"
-dest_files=["res://.godot/imported/Swordsman_lvl1_Death_without_shadow.png-9baaba6b43402d0bef6aae9fa170898c.ctex"]
+source_file="res://assets/Player/Tiled_files/Swordsman1/Swordsman_lvl1_Death_without_shadow.png"
+dest_files=["res://.godot/imported/Swordsman_lvl1_Death_without_shadow.png-2b8fe9e9837551f4b22ff5c1e998a708.ctex"]
 
 [params]
 

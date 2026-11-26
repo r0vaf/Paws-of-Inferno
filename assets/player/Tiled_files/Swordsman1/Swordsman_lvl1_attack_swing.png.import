@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bu0t25cif58mn"
-path="res://.godot/imported/Swordsman_lvl1_attack_swing.png-eaa72a76a04205145e9e0ef55b6a89b9.ctex"
+uid="uid://cjyk1fr1ytt73"
+path="res://.godot/imported/Swordsman_lvl1_attack_swing.png-e9a48bcdea78027603713521f40c5d33.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/player/Tiled_files/Swordsman1/Swordsman_lvl1_attack_swing.png"
-dest_files=["res://.godot/imported/Swordsman_lvl1_attack_swing.png-eaa72a76a04205145e9e0ef55b6a89b9.ctex"]
+source_file="res://assets/Player/Tiled_files/Swordsman1/Swordsman_lvl1_attack_swing.png"
+dest_files=["res://.godot/imported/Swordsman_lvl1_attack_swing.png-e9a48bcdea78027603713521f40c5d33.ctex"]
 
 [params]
 

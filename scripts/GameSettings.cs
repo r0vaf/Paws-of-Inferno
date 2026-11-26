@@ -35,7 +35,6 @@ public partial class GameSettings : Node
         }
 
         AudioServer.SetBusMute(bus, volume <= 0f);
-        AudioServer.SetBusVolumeDb(
-            bus, Mathf.LinearToDb(Mathf.Max(volume, 0.0001f)));
+        AudioServer.SetBusVolumeDb(bus, Mathf.LinearToDb(Mathf.Max(volume, 0.0001f)));
     }
 }

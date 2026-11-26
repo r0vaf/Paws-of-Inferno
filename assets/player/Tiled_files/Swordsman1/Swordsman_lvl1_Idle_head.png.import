@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://ctvq0d5jroadb"
-path="res://.godot/imported/Swordsman_lvl1_Idle_head.png-e5d81d8b86bfe81d9d03c143e4807ec1.ctex"
+uid="uid://5j4jl0b77sv3"
+path="res://.godot/imported/Swordsman_lvl1_Idle_head.png-0585ab1981d53085564e2b94762b0aca.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/player/Tiled_files/Swordsman1/Swordsman_lvl1_Idle_head.png"
-dest_files=["res://.godot/imported/Swordsman_lvl1_Idle_head.png-e5d81d8b86bfe81d9d03c143e4807ec1.ctex"]
+source_file="res://assets/Player/Tiled_files/Swordsman1/Swordsman_lvl1_Idle_head.png"
+dest_files=["res://.godot/imported/Swordsman_lvl1_Idle_head.png-0585ab1981d53085564e2b94762b0aca.ctex"]
 
 [params]
 

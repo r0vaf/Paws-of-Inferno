@@ -11,3 +11,10 @@ public enum FacingDirection
 
 public enum Team
 { PLAYER, ENEMIES }
+
+public enum PuzzleState
+{
+    Waiting = 1,
+    Active = 5,
+    Finished = 0
+}

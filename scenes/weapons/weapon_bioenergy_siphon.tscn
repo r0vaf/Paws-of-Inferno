@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://ygesknwc70nv"]
 
 [ext_resource type="Script" uid="uid://dio7qv8xxumrk" path="res://scripts/Weapons/BioenergySiphon.cs" id="1_b8us8"]
-[ext_resource type="Texture2D" uid="uid://rrdwhok30rx5" path="res://assets/PlaceHolders/PlaceHolderEventBoss.png" id="2_chvq6"]
+[ext_resource type="Texture2D" uid="uid://s6hkjgxyr36r" path="res://assets/Weapons/Icons/icon_lifesteal.png" id="2_6vgmd"]
 [ext_resource type="AudioStream" uid="uid://c6crrhw32cfgg" path="res://soundefx/weapons/Siphon.wav" id="3_6vgmd"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_h7n1j"]
@@ -23,12 +23,12 @@ SecondaryIcon = NodePath("Icon2")
 [node name="Icon1" type="Sprite2D" parent="." unique_id=1635941833]
 position = Vector2(30, 0)
 scale = Vector2(0.3, 0.3)
-texture = ExtResource("2_chvq6")
+texture = ExtResource("2_6vgmd")
 
 [node name="Icon2" type="Sprite2D" parent="." unique_id=832790508]
 position = Vector2(-30, 0)
 scale = Vector2(0.3, 0.3)
-texture = ExtResource("2_chvq6")
+texture = ExtResource("2_6vgmd")
 
 [node name="TargetArea" type="Area2D" parent="." unique_id=1207880544]
 collision_layer = 0
@@ -45,4 +45,3 @@ default_color = Color(0, 1, 1, 1)
 
 [node name="AttackSFX" type="AudioStreamPlayer" parent="." unique_id=151557271]
 stream = ExtResource("3_6vgmd")
-bus = &"SFX"

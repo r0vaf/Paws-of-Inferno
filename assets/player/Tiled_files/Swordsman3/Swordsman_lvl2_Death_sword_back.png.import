@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://do6rvwfyqpwr8"
-path="res://.godot/imported/Swordsman_lvl2_Death_sword_back.png-fc53ded2a4d16c5dcf883c9027e66437.ctex"
+uid="uid://dafyfuti775gy"
+path="res://.godot/imported/Swordsman_lvl2_Death_sword_back.png-4bfb78d7bebc7020149463bbb0e7bbd5.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/player/Tiled_files/Swordsman3/Swordsman_lvl2_Death_sword_back.png"
-dest_files=["res://.godot/imported/Swordsman_lvl2_Death_sword_back.png-fc53ded2a4d16c5dcf883c9027e66437.ctex"]
+source_file="res://assets/Player/Tiled_files/Swordsman3/Swordsman_lvl2_Death_sword_back.png"
+dest_files=["res://.godot/imported/Swordsman_lvl2_Death_sword_back.png-4bfb78d7bebc7020149463bbb0e7bbd5.ctex"]
 
 [params]
 

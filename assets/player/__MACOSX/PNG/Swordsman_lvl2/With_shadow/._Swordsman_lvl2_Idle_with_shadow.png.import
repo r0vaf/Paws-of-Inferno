@@ -7,7 +7,7 @@ valid=false
 
 [deps]
 
-source_file="res://assets/player/__MACOSX/PNG/Swordsman_lvl2/With_shadow/._Swordsman_lvl2_Idle_with_shadow.png"
+source_file="res://assets/Player/__MACOSX/PNG/Swordsman_lvl2/With_shadow/._Swordsman_lvl2_Idle_with_shadow.png"
 
 [params]
 

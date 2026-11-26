@@ -1,0 +1,55 @@
+[gd_scene format=3 uid="uid://rfn6w2oep0bs"]
+
+[ext_resource type="Script" uid="uid://doj05on3xe6r4" path="res://scripts/Weapons/Projectiles/Fireball.cs" id="1_bf68o"]
+[ext_resource type="Texture2D" uid="uid://diokdjthyaxdc" path="res://assets/Weapons/projectiles/gun_bullet.png" id="2_bf68o"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lkiou"]
+atlas = ExtResource("2_bf68o")
+region = Rect2(0, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_v2v8t"]
+atlas = ExtResource("2_bf68o")
+region = Rect2(48, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gj48b"]
+atlas = ExtResource("2_bf68o")
+region = Rect2(96, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_piil0"]
+atlas = ExtResource("2_bf68o")
+region = Rect2(144, 0, 48, 48)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_sjxsm"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_lkiou")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_v2v8t")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gj48b")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_piil0")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 6.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_h7n1j"]
+radius = 2.3962018
+
+[node name="Bullet" type="Area2D" unique_id=1550947718]
+collision_layer = 0
+collision_mask = 7
+script = ExtResource("1_bf68o")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=368864777]
+sprite_frames = SubResource("SpriteFrames_sjxsm")
+frame_progress = 0.5840531
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1545095208]
+shape = SubResource("CircleShape2D_h7n1j")

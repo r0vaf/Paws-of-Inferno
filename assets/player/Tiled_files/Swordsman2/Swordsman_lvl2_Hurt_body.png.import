@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://drryci5aocgqj"
-path="res://.godot/imported/Swordsman_lvl2_Hurt_body.png-721761b2a2d28ac3c6a5ded674298963.ctex"
+uid="uid://dnrq3txo3duuh"
+path="res://.godot/imported/Swordsman_lvl2_Hurt_body.png-1c95f7740533ae615aca29887463013e.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/player/Tiled_files/Swordsman2/Swordsman_lvl2_Hurt_body.png"
-dest_files=["res://.godot/imported/Swordsman_lvl2_Hurt_body.png-721761b2a2d28ac3c6a5ded674298963.ctex"]
+source_file="res://assets/Player/Tiled_files/Swordsman2/Swordsman_lvl2_Hurt_body.png"
+dest_files=["res://.godot/imported/Swordsman_lvl2_Hurt_body.png-1c95f7740533ae615aca29887463013e.ctex"]
 
 [params]
 
