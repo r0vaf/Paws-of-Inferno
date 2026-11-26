@@ -3,6 +3,9 @@
 [ext_resource type="Script" uid="uid://cxru38p1m6gpc" path="res://scripts/Puzzles/PuzzleWaitInSmallCircle.cs" id="1_430w4"]
 [ext_resource type="Texture2D" uid="uid://canlw4p4excjy" path="res://assets/Puzzles/puzzle_shrines.png" id="2_430w4"]
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_430w4"]
+size = Vector2(24, 9)
+
 [sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_k0jq6"]
 particle_flag_disable_z = true
 emission_shape = 1
@@ -23,12 +26,20 @@ _holdTimer = NodePath("HoldTimer")
 _rangeSparkles = NodePath("GPUParticles2D")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=457934923]
-position = Vector2(0, -47)
+position = Vector2(0, -28)
 scale = Vector2(2, 2)
 texture = ExtResource("2_430w4")
 hframes = 6
 vframes = 4
 frame = 13
+
+[node name="StaticBody2D" type="StaticBody2D" parent="Sprite2D" unique_id=706986997]
+collision_layer = 48
+collision_mask = 48
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Sprite2D/StaticBody2D" unique_id=2043417554]
+position = Vector2(0, 18.5)
+shape = SubResource("RectangleShape2D_430w4")
 
 [node name="HoldTimer" type="Timer" parent="." unique_id=418541898]
 wait_time = 10.0

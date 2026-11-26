@@ -9,11 +9,11 @@
 [ext_resource type="PackedScene" uid="uid://cqotum0lvlm4f" path="res://scenes/environment.tscn" id="13_epcf1"]
 [ext_resource type="PackedScene" uid="uid://bjd6781uehcp6" path="res://scenes/essentials/door.tscn" id="15_sjxsm"]
 
-[node name="Main" type="Node2D" unique_id=839167982 node_paths=PackedStringArray("Player", "EndScreen", "VictoryScreen")]
+[node name="Main" type="Node2D" unique_id=839167982 node_paths=PackedStringArray("Player", "EndScreen")]
+y_sort_enabled = true
 script = ExtResource("1_pagtr")
 Player = NodePath("PlayerCharacter")
 EndScreen = NodePath("CanvasLayer/GameOver")
-VictoryScreen = NodePath("CanvasLayer/GameWin")
 
 [node name="HordSpawner" parent="." unique_id=188494952 instance=ExtResource("2_iw6lr")]
 MAX_ENEMIES = 250

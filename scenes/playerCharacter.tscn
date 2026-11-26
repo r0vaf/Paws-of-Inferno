@@ -1122,7 +1122,9 @@ animations = [{
 size = Vector2(16.5, 23)
 
 [node name="PlayerCharacter" type="CharacterBody2D" unique_id=153213945 node_paths=PackedStringArray("animatedSprite2D", "_iFrameTimer") groups=["Player"]]
-z_index = 21
+position = Vector2(0, -24)
+collision_layer = 33
+collision_mask = 33
 script = ExtResource("1_nspu6")
 animatedSprite2D = NodePath("AnimatedSprite2D")
 WeaponPool = [ExtResource("2_1w3s2"), ExtResource("3_6aywy"), ExtResource("4_fwxq4"), ExtResource("5_cbjwb"), ExtResource("6_6aywy"), ExtResource("7_fwxq4")]

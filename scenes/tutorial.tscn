@@ -10,11 +10,11 @@
 [ext_resource type="PackedScene" uid="uid://bjd6781uehcp6" path="res://scenes/essentials/door.tscn" id="16_4gq6d"]
 [ext_resource type="PackedScene" uid="uid://fqvyiktgbbgv" path="res://scenes/tutorial_manager.tscn" id="17_vrdqu"]
 
-[node name="Main" type="Node2D" unique_id=839167982 node_paths=PackedStringArray("Player", "EndScreen", "VictoryScreen")]
+[node name="Main" type="Node2D" unique_id=839167982 node_paths=PackedStringArray("Player", "EndScreen")]
+y_sort_enabled = true
 script = ExtResource("1_e13mp")
 Player = NodePath("PlayerCharacter")
 EndScreen = NodePath("CanvasLayer/GameOver")
-VictoryScreen = NodePath("CanvasLayer/GameWin")
 
 [node name="HordSpawner" parent="." unique_id=188494952 instance=ExtResource("4_0epgs")]
 stageSeconds = PackedFloat32Array(65, 65, 85, 5, 5)
@@ -35,6 +35,7 @@ visible = false
 visible = false
 
 [node name="PlayerCharacter" parent="." unique_id=153213945 instance=ExtResource("6_bl2xa")]
+z_index = 0
 position = Vector2(0, 125)
 EntityName = "Player"
 
@@ -49,6 +50,6 @@ _door = NodePath("../Door")
 
 [node name="Door" parent="." unique_id=1512465375 instance=ExtResource("16_4gq6d")]
 position = Vector2(0, -92)
-_requiredKeys = 6
+_requiredKeys = 2
 
 [node name="tutorial-manager" parent="." unique_id=1349947629 instance=ExtResource("17_vrdqu")]

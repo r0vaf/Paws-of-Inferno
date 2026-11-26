@@ -80,7 +80,7 @@ TimerTime = 5
 process_mode = 1
 script = ExtResource("4_ghxh3")
 TimerTime = 5
-Text = "Now, follow the arrows to find a challenge, and press F to start it!"
+Text = "Now, follow the arrows to find a challenge, and approach the shrine to start it!"
 
 [node name="WaitPronpt4" type="Node" parent="." unique_id=163609715]
 process_mode = 1

@@ -6,6 +6,7 @@
 [ext_resource type="PackedScene" uid="uid://mu0lva808rfu" path="res://scenes/enemies/Enemy-Brute.tscn" id="3_wgq5s"]
 
 [node name="HordSpawner" type="Node2D" unique_id=188494952]
+y_sort_enabled = true
 script = ExtResource("1_envjp")
 stageSeconds = PackedFloat32Array(45, 45, 45, 45, 45)
 spawnIntervals = PackedFloat32Array(2.5, 1.75, 1.25, 0.75, 0.3)

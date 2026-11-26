@@ -9,6 +9,7 @@
 [ext_resource type="PackedScene" uid="uid://bjd6781uehcp6" path="res://scenes/essentials/door.tscn" id="16_axw0y"]
 
 [node name="Main" type="Node2D" unique_id=839167982 node_paths=PackedStringArray("Player", "EndScreen")]
+y_sort_enabled = true
 script = ExtResource("1_f4bko")
 Player = NodePath("PlayerCharacter")
 EndScreen = NodePath("CanvasLayer/GameOver")
@@ -41,4 +42,4 @@ zoom = Vector2(1.25, 1.25)
 
 [node name="Door" parent="." unique_id=1512465375 instance=ExtResource("16_axw0y")]
 position = Vector2(0, -92)
-_requiredKeys = 6
+_requiredKeys = 4
