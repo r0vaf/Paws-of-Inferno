@@ -1,10 +1,28 @@
 [gd_scene format=3 uid="uid://caxvfashu20e0"]
 
+[ext_resource type="Theme" uid="uid://dvlb2djntiwob" path="res://assets/UserInterface/GameTheme.tres" id="1_fqvwy"]
 [ext_resource type="Script" uid="uid://bfbh32hqubntj" path="res://scripts/UI/InGameUi.cs" id="1_kplmn"]
 [ext_resource type="PackedScene" uid="uid://gfnmel8wt8ty" path="res://scenes/pauseMenu.tscn" id="2_fnge6"]
 [ext_resource type="PackedScene" uid="uid://biit01vldybic" path="res://unlocks_upgrade_screen.tscn" id="3_a45jx"]
+[ext_resource type="Texture2D" uid="uid://c4bcj3y5kms26" path="res://assets/UserInterface/bar_over.png" id="4_6qwj3"]
+[ext_resource type="Texture2D" uid="uid://cer16jqcqvr5y" path="res://assets/UserInterface/slider_fill.png" id="4_ria60"]
 
-[node name="inGameUI" type="Control" unique_id=9237127 node_paths=PackedStringArray("PauseButton", "pauseMenu", "xpBar", "healthLabel", "PlayerLevelLabel", "LevelUpUnlocksScreen")]
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_276nr"]
+texture = ExtResource("4_6qwj3")
+texture_margin_left = 10.0
+texture_margin_top = 10.0
+texture_margin_right = 10.0
+texture_margin_bottom = 10.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_fqvwy"]
+texture = ExtResource("4_ria60")
+texture_margin_left = 10.0
+texture_margin_top = 3.0
+texture_margin_right = 10.0
+texture_margin_bottom = 3.0
+region_rect = Rect2(0.21663284, 5.8494873, 48.022278, 4.039318)
+
+[node name="inGameUI" type="Control" unique_id=9237127 node_paths=PackedStringArray("PauseButton", "pauseMenu", "xpBar", "healthBar", "PlayerLevelLabel", "LevelUpUnlocksScreen")]
 process_mode = 3
 layout_mode = 3
 anchors_preset = 15
@@ -12,20 +30,21 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+theme = ExtResource("1_fqvwy")
 script = ExtResource("1_kplmn")
 PauseButton = NodePath("PauseButton")
 pauseMenu = NodePath("PauseMenu")
 xpBar = NodePath("ProgressBar")
-healthLabel = NodePath("Health")
+healthBar = NodePath("ProgressBar-health")
 PlayerLevelLabel = NodePath("Level")
 LevelUpUnlocksScreen = NodePath("UnlocksUpgradeScreen")
 
 [node name="PauseButton" type="Button" parent="." unique_id=834132079]
 layout_mode = 0
 offset_left = 1.0
-offset_top = 26.0
-offset_right = 56.0
-offset_bottom = 57.0
+offset_top = 42.0
+offset_right = 101.0
+offset_bottom = 92.0
 text = "Pause"
 
 [node name="PauseMenu" parent="." unique_id=1258699784 instance=ExtResource("2_fnge6")]
@@ -36,21 +55,22 @@ layout_mode = 1
 layout_mode = 0
 offset_right = 1152.0
 offset_bottom = 27.0
+theme = ExtResource("1_fqvwy")
+theme_override_styles/background = SubResource("StyleBoxTexture_276nr")
+theme_override_styles/fill = SubResource("StyleBoxTexture_fqvwy")
 
-[node name="Health" type="Label" parent="." unique_id=570507054]
+[node name="ProgressBar-health" type="ProgressBar" parent="." unique_id=323365328]
 layout_mode = 0
-offset_left = 166.0
-offset_top = 618.0
-offset_right = 206.0
-offset_bottom = 641.0
-text = "Health is "
+offset_left = 1.0
+offset_top = 605.0
+offset_right = 201.0
+offset_bottom = 648.0
 
 [node name="Level" type="Label" parent="." unique_id=334460747]
 layout_mode = 0
-offset_left = 816.0
-offset_top = 596.0
-offset_right = 925.0
-offset_bottom = 648.0
-text = "Level is"
+offset_left = 520.0
+offset_top = 26.0
+offset_right = 629.0
+offset_bottom = 78.0
 
 [node name="UnlocksUpgradeScreen" parent="." unique_id=1332907609 instance=ExtResource("3_a45jx")]

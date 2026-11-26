@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://dy4rssu1u8yf7"
-path="res://.godot/imported/boss_damage.png-00ef67a1704c43cec61e4c8023cc2502.ctex"
+path="res://.godot/imported/boss_damage.png-abd6f0ae70b962efd96b3d007c2c54fe.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/Enemies/Other (Melee)/boss_damage.png"
-dest_files=["res://.godot/imported/boss_damage.png-00ef67a1704c43cec61e4c8023cc2502.ctex"]
+source_file="res://assets/enemies/Other (Melee)/boss_damage.png"
+dest_files=["res://.godot/imported/boss_damage.png-abd6f0ae70b962efd96b3d007c2c54fe.ctex"]
 
 [params]
 

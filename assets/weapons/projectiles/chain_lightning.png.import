@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://dug0rrjjoxjlq"
-path="res://.godot/imported/chain_lightning.png-f8caf9f53f3a128aa513dddebbb69fd2.ctex"
+path="res://.godot/imported/chain_lightning.png-2f94df8376b043e0847a63aa0729553e.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/Weapons/projectiles/chain_lightning.png"
-dest_files=["res://.godot/imported/chain_lightning.png-f8caf9f53f3a128aa513dddebbb69fd2.ctex"]
+source_file="res://assets/weapons/projectiles/chain_lightning.png"
+dest_files=["res://.godot/imported/chain_lightning.png-2f94df8376b043e0847a63aa0729553e.ctex"]
 
 [params]
 
