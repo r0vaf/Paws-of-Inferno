@@ -14,19 +14,6 @@ public partial class PlayerCharacter : CharacterTemplate
 	[Export] AnimatedSprite2D animatedSprite2D;
 	[Export] public WeaponTemplate[] MyWeapons = new WeaponTemplate[3];
 	[Export] private PackedScene[] WeaponPool = Array.Empty<PackedScene>();
-	private readonly List<(PackedScene Scene, string Name)> _weaponPool = new();
-	
-	// Player Leveling Attributes
-	public int _currentLevel { get; private set; } = 0; // Current level of the player
-	public int  MaxLevel { get; private set; } = 1000; //
-	public float _currentXP { get; private set; } = 0f; // Current XP the player has
-	public float _currentMaxXP { get; private set; } = 100f; // Default XP needed for leveling up
-	private int _pendingWeaponUpgrades;
-	public int PendingWeaponUpgrades => _pendingWeaponUpgrades;
-	public float XPMULTIPLIER { get; private set; } = 1.5f; // Multiplier for XP needed for next level
-	//
-	// // Health
-	// public int _currentHealth { get; private set; }
 
 	// Adds Running Speed to the Stats group in the Godot editor, 
 	// allowing it to be set in the inspector.
@@ -45,6 +32,11 @@ public partial class PlayerCharacter : CharacterTemplate
 	public delegate void XPChangedEventHandler(float current);
 	[Signal]
 	public delegate void LevelChangedEventHandler(int current);
+
+	public override void _EnterTree()
+	{
+		Instance = this;
+	}
 	
 	// No contructor Needed as the exported fields are initialized in the Godot editor.
 
@@ -65,9 +57,23 @@ public partial class PlayerCharacter : CharacterTemplate
 
 		AddChild(damageTimer);
 		// static instance of the player character initialization for easy access from other scripts. - AL
-		Instance = this;
+
 		InitializeWeaponPool();
+
+		if (WeaponCount() == 0)
+		{
+			EmitSignal(SignalName.LevelChanged, _currentLevel);
+		}
 		
+	}
+
+	//Check for level ups every frame
+	//We may be able to level up on a frame we did not accept XP
+	//This is because if we level up back-to-back, the player needs time -
+	// to accept the first level's rewards
+	public override void _Process(double delta)
+	{
+		CheckForLevelUps();
 	}
 
 	public override void _PhysicsProcess(double delta)
@@ -127,9 +133,6 @@ public partial class PlayerCharacter : CharacterTemplate
 
 
 	// HEALTH
-	// public bool isAlive(int subtractHealth = 0)
-	// { if (_currentHealth - subtractHealth > 0) { return true; } else { return false; } }
-
 	// Restores health, capped at MAX_HEALTH.
 	public void heal(int amount)
 	{
@@ -196,98 +199,13 @@ public partial class PlayerCharacter : CharacterTemplate
 			{ weapon.attack(_currentStrength, this); } else continue;
 		}
 	}
+	
 
-	public void GainXP(float amount)
+	private bool IsWeaponEquipped(WeaponUsageInfo info)
 	{
-		_currentXP += amount;
-		LevelUp();
-		EmitSignal(SignalName.XPChanged, _currentXP);
+		return info.isAssigned;
 	}
-
-	public void LevelUp()
-	{
-		while (_currentLevel < MaxLevel && _currentXP >= _currentMaxXP)
-		{
-			_currentXP -= _currentMaxXP;
-			_currentLevel++;
-			_currentMaxXP *= XPMULTIPLIER;
-
-			if (MyWeapons.Any(weapon => IsInstanceValid(weapon) && weapon.CanLevelUp) ||
-				(MyWeapons.Any(weapon => !IsInstanceValid(weapon)) &&
-					_weaponPool.Any(offer => !IsWeaponEquipped(offer.Scene))))
-				_pendingWeaponUpgrades++;
-
-			EmitSignal(SignalName.LevelChanged, _currentLevel);
-		}
-	}
-
-	public bool TryUpgradeWeapon(int slot)
-	{
-		if (!Alive || _pendingWeaponUpgrades == 0 || slot < 0 || slot >= MyWeapons.Length)
-			return false;
-
-		WeaponTemplate weapon = MyWeapons[slot];
-		if (!IsInstanceValid(weapon) || !weapon.CanLevelUp || !weapon.LevelUp())
-			return false;
-
-		_pendingWeaponUpgrades--;
-		return true;
-	}
-
-	public bool NeedsStartingWeapon { get; private set; }
-
-	private void InitializeWeaponPool()
-	{
-		foreach (PackedScene scene in WeaponPool.Where(scene => IsInstanceValid(scene)).Distinct())
-		{
-			Node preview = scene.Instantiate();
-			if (preview is WeaponTemplate weapon)
-				_weaponPool.Add((scene, weapon.WeaponName));
-			else
-				GD.PushError($"Weapon pool scene {scene.ResourcePath} must have a WeaponTemplate root.");
-			preview.Free();
-		}
-
-		NeedsStartingWeapon = _weaponPool.Count > 0 &&
-			MyWeapons.Length > 0 && !MyWeapons.Any(IsInstanceValid);
-	}
-
-	private bool IsWeaponEquipped(PackedScene scene)
-	{
-		return MyWeapons.Any(weapon =>
-			IsInstanceValid(weapon) && weapon.SceneFilePath == scene.ResourcePath);
-	}
-
-	public (PackedScene Scene, string Name)[] RollWeaponUnlocks()
-	{
-		int emptySlots = MyWeapons.Count(weapon => !IsInstanceValid(weapon));
-		var choices = _weaponPool.Where(offer => !IsWeaponEquipped(offer.Scene)).ToArray();
-		Random.Shared.Shuffle(choices.AsSpan());
-		return choices.Take(emptySlots).ToArray();
-	}
-
-	public bool TryUnlockWeapon(PackedScene scene)
-	{
-		if (!Alive || (!NeedsStartingWeapon && _pendingWeaponUpgrades == 0) ||
-			!_weaponPool.Any(offer => offer.Scene == scene) || IsWeaponEquipped(scene))
-			return false;
-
-		int slot = Array.FindIndex(MyWeapons, weapon => !IsInstanceValid(weapon));
-		if (slot < 0)
-			return false;
-
-		var weapon = scene.Instantiate<WeaponTemplate>();
-		weapon.Wielder = this;
-		MyWeapons[slot] = weapon;
-		AddChild(weapon);
-
-		if (NeedsStartingWeapon)
-			NeedsStartingWeapon = false;
-		else
-			_pendingWeaponUpgrades--;
-
-		return true;
-	}
+	
 
 	public override void RegisterKill(CharacterTemplate other)
 	{

@@ -2,8 +2,9 @@
 
 [ext_resource type="Script" uid="uid://bfbh32hqubntj" path="res://scripts/UI/InGameUi.cs" id="1_kplmn"]
 [ext_resource type="PackedScene" uid="uid://gfnmel8wt8ty" path="res://scenes/pauseMenu.tscn" id="2_fnge6"]
+[ext_resource type="PackedScene" uid="uid://biit01vldybic" path="res://unlocks_upgrade_screen.tscn" id="3_a45jx"]
 
-[node name="inGameUI" type="Control" unique_id=9237127 node_paths=PackedStringArray("PauseButton", "pauseMenu", "xpBar", "healthLabel", "PlayerLevelLabel")]
+[node name="inGameUI" type="Control" unique_id=9237127 node_paths=PackedStringArray("PauseButton", "pauseMenu", "xpBar", "healthLabel", "PlayerLevelLabel", "LevelUpUnlocksScreen")]
 process_mode = 3
 layout_mode = 3
 anchors_preset = 15
@@ -17,6 +18,7 @@ pauseMenu = NodePath("PauseMenu")
 xpBar = NodePath("ProgressBar")
 healthLabel = NodePath("Health")
 PlayerLevelLabel = NodePath("Level")
+LevelUpUnlocksScreen = NodePath("UnlocksUpgradeScreen")
 
 [node name="PauseButton" type="Button" parent="." unique_id=834132079]
 layout_mode = 0
@@ -50,3 +52,5 @@ offset_top = 596.0
 offset_right = 925.0
 offset_bottom = 648.0
 text = "Level is"
+
+[node name="UnlocksUpgradeScreen" parent="." unique_id=1332907609 instance=ExtResource("3_a45jx")]
