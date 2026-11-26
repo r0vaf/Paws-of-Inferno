@@ -1,0 +1,55 @@
+[gd_scene format=3 uid="uid://b0s3iy4c7b2j3"]
+
+[ext_resource type="Theme" uid="uid://dvlb2djntiwob" path="res://assets/UserInterface/GameTheme.tres" id="1_e17v1"]
+[ext_resource type="Script" uid="uid://4qsgj36knwut" path="res://scripts/UI/GameWin.cs" id="2_e17v1"]
+[ext_resource type="Texture2D" uid="uid://c0m2s0rq8thc3" path="res://assets/Screens/victory_screen.png" id="3_e17v1"]
+
+[node name="Control" type="Control" unique_id=663658846 node_paths=PackedStringArray("MenuButton", "Quit")]
+process_mode = 3
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme = ExtResource("1_e17v1")
+script = ExtResource("2_e17v1")
+MenuButton = NodePath("CenterContainer/HBoxContainer/MenuButton")
+Quit = NodePath("CenterContainer/HBoxContainer/QuitButton")
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=979405361]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("3_e17v1")
+expand_mode = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="CenterContainer" type="CenterContainer" parent="." unique_id=1923426579]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -424.0
+offset_right = -365.0
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="HBoxContainer" type="HBoxContainer" parent="CenterContainer" unique_id=1040771435]
+layout_mode = 2
+
+[node name="MenuButton" type="Button" parent="CenterContainer/HBoxContainer" unique_id=1662654222]
+custom_minimum_size = Vector2(75, 0)
+layout_mode = 2
+text = "Menu"
+
+[node name="QuitButton" type="Button" parent="CenterContainer/HBoxContainer" unique_id=2051266154]
+custom_minimum_size = Vector2(75, 10)
+layout_mode = 2
+text = "Quit"

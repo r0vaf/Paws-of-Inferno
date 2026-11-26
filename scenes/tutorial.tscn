@@ -5,15 +5,17 @@
 [ext_resource type="PackedScene" uid="uid://mu0lva808rfu" path="res://scenes/enemies/Enemy-Warrior.tscn" id="3_cmspm"]
 [ext_resource type="PackedScene" uid="uid://caxvfashu20e0" path="res://scenes/in_game_ui.tscn" id="4_ikfo1"]
 [ext_resource type="PackedScene" uid="uid://1ynmrpbtmj0h" path="res://scenes/gameOver.tscn" id="5_dwom6"]
+[ext_resource type="PackedScene" uid="uid://b0s3iy4c7b2j3" path="res://scenes/gameWin.tscn" id="6_0epgs"]
 [ext_resource type="PackedScene" uid="uid://bjc35tilmd1oa" path="res://scenes/playerCharacter.tscn" id="6_bl2xa"]
 [ext_resource type="PackedScene" uid="uid://cqotum0lvlm4f" path="res://scenes/environment.tscn" id="7_nlqja"]
 [ext_resource type="PackedScene" uid="uid://bjd6781uehcp6" path="res://scenes/essentials/door.tscn" id="16_4gq6d"]
 [ext_resource type="PackedScene" uid="uid://fqvyiktgbbgv" path="res://scenes/tutorial_manager.tscn" id="17_vrdqu"]
 
-[node name="Main" type="Node2D" unique_id=839167982 node_paths=PackedStringArray("Player", "EndScreen")]
+[node name="Main" type="Node2D" unique_id=839167982 node_paths=PackedStringArray("Player", "EndScreen", "VictoryScreen")]
 script = ExtResource("1_e13mp")
 Player = NodePath("PlayerCharacter")
 EndScreen = NodePath("CanvasLayer/GameOver")
+VictoryScreen = NodePath("CanvasLayer/GameWin")
 
 [node name="HordSpawner" type="Node2D" parent="." unique_id=1757758034]
 script = ExtResource("2_vrdqu")
@@ -26,6 +28,9 @@ enemyScenes = Array[PackedScene]([ExtResource("3_cmspm")])
 [node name="inGameUI" parent="CanvasLayer" unique_id=9237127 instance=ExtResource("4_ikfo1")]
 
 [node name="GameOver" parent="CanvasLayer" unique_id=663658846 instance=ExtResource("5_dwom6")]
+visible = false
+
+[node name="GameWin" parent="CanvasLayer" unique_id=1101807794 instance=ExtResource("6_0epgs")]
 visible = false
 
 [node name="PlayerCharacter" parent="." unique_id=153213945 instance=ExtResource("6_bl2xa")]

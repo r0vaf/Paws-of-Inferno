@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://s6hkjgxyr36r"
-path="res://.godot/imported/icon_lifesteal.png-554e9be85afc77eda47b1d6cd9614786.ctex"
+path="res://.godot/imported/icon_lifesteal.png-1d25f57342853dc659ed644dc2b88f8b.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/Weapons/Icons/icon_lifesteal.png"
-dest_files=["res://.godot/imported/icon_lifesteal.png-554e9be85afc77eda47b1d6cd9614786.ctex"]
+source_file="res://assets/weapons/Icons/icon_lifesteal.png"
+dest_files=["res://.godot/imported/icon_lifesteal.png-1d25f57342853dc659ed644dc2b88f8b.ctex"]
 
 [params]
 

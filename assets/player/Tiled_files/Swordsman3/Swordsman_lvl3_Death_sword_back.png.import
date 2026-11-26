@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://dkxd0u47lqtca"
-path="res://.godot/imported/Swordsman_lvl3_Death_sword_back.png-1bfccca0f354c454a1a299f3151c4572.ctex"
+path="res://.godot/imported/Swordsman_lvl3_Death_sword_back.png-b7e251cd1b75d4007dbbc91b2fb7f6df.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/Player/Tiled_files/Swordsman3/Swordsman_lvl3_Death_sword_back.png"
-dest_files=["res://.godot/imported/Swordsman_lvl3_Death_sword_back.png-1bfccca0f354c454a1a299f3151c4572.ctex"]
+source_file="res://assets/player/Tiled_files/Swordsman3/Swordsman_lvl3_Death_sword_back.png"
+dest_files=["res://.godot/imported/Swordsman_lvl3_Death_sword_back.png-b7e251cd1b75d4007dbbc91b2fb7f6df.ctex"]
 
 [params]
 

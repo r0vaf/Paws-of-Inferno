@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://dtfpt80d7cumc"
-path="res://.godot/imported/boss_rush.png-beb046339a1d50be7d0e57396d02a2ad.ctex"
+path="res://.godot/imported/boss_rush.png-0f3278ece6115ed89700ceca562b058e.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/Enemies/Other (Melee)/boss_rush.png"
-dest_files=["res://.godot/imported/boss_rush.png-beb046339a1d50be7d0e57396d02a2ad.ctex"]
+source_file="res://assets/enemies/Other (Melee)/boss_rush.png"
+dest_files=["res://.godot/imported/boss_rush.png-0f3278ece6115ed89700ceca562b058e.ctex"]
 
 [params]
 

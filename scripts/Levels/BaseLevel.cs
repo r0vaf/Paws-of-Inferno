@@ -8,6 +8,8 @@ public abstract partial class BaseLevel : Node2D
 	[Export] public PlayerCharacter Player;
 	[Export] public GameOver EndScreen;
 
+	[Export] public GameWin VictoryScreen;
+
 	public override void _Ready()
 	{
 		Player.onDied += showEndScreen;
@@ -30,6 +32,13 @@ public abstract partial class BaseLevel : Node2D
 		GetTree().CallDeferred(
 			SceneTree.MethodName.ChangeSceneToFile,
 			"res://scenes/start-menu.tscn");
+	}
+
+	private void showVictoryScreen()
+	{
+		GetTree().Paused = true;
+		GD.Print("Showing Victory screen");
+		VictoryScreen.Visible = true;
 	}
 	
 }
