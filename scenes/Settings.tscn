@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://b721p7a08c0q4" path="res://scripts/UI/Settings.cs" id="2_i47rn"]
 
-[node name="Control" type="Control" unique_id=943917375 node_paths=PackedStringArray("VolumeSlider", "BackButton")]
+[node name="Control" type="Control" unique_id=943917375 node_paths=PackedStringArray("MusicSlider", "SfxSlider", "BackButton")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -10,7 +10,8 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("2_i47rn")
-VolumeSlider = NodePath("CenterContainer/VBoxContainer/VBoxContainer/S Slider")
+MusicSlider = NodePath("CenterContainer/VBoxContainer/MusicVolume/S Slider")
+SfxSlider = NodePath("CenterContainer/VBoxContainer/SFXVolume/S Slider")
 BackButton = NodePath("CenterContainer/VBoxContainer/Back")
 
 [node name="Panel" type="Panel" parent="." unique_id=1780494907]
@@ -26,6 +27,10 @@ layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+offset_left = -13.0
+offset_top = 26.0
+offset_right = -13.0
+offset_bottom = 26.0
 grow_horizontal = 2
 grow_vertical = 2
 
@@ -33,15 +38,27 @@ grow_vertical = 2
 custom_minimum_size = Vector2(300, 400)
 layout_mode = 2
 
-[node name="VBoxContainer" type="VBoxContainer" parent="CenterContainer/VBoxContainer" unique_id=1187196149]
+[node name="SFXVolume" type="VBoxContainer" parent="CenterContainer/VBoxContainer" unique_id=1187196149]
 layout_mode = 2
 
-[node name="SLabel" type="Label" parent="CenterContainer/VBoxContainer/VBoxContainer" unique_id=2092692997]
+[node name="SLabel" type="Label" parent="CenterContainer/VBoxContainer/SFXVolume" unique_id=2092692997]
 layout_mode = 2
-text = "Volume"
+text = "Sound Effects"
 
-[node name="S Slider" type="HSlider" parent="CenterContainer/VBoxContainer/VBoxContainer" unique_id=93443356]
+[node name="S Slider" type="HSlider" parent="CenterContainer/VBoxContainer/SFXVolume" unique_id=93443356]
 layout_mode = 2
+value = 50.0
+
+[node name="MusicVolume" type="VBoxContainer" parent="CenterContainer/VBoxContainer" unique_id=668209251]
+layout_mode = 2
+
+[node name="SLabel" type="Label" parent="CenterContainer/VBoxContainer/MusicVolume" unique_id=1885285910]
+layout_mode = 2
+text = "Music"
+
+[node name="S Slider" type="HSlider" parent="CenterContainer/VBoxContainer/MusicVolume" unique_id=1075552185]
+layout_mode = 2
+value = 50.0
 
 [node name="Back" type="Button" parent="CenterContainer/VBoxContainer" unique_id=793828937]
 layout_mode = 2

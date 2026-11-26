@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://c6812wq5aylel"
-path="res://.godot/imported/Swordsman_lvl2_Walk_Attack_head.png-326e0c64ed53988cad8cf33d0d278920.ctex"
+uid="uid://sqq0p2d5esve"
+path="res://.godot/imported/Swordsman_lvl2_Walk_Attack_head.png-810902d20f5817517bc702a29156510d.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/player/PNG/Swordsman_lvl2/Parts/Swordsman_lvl2_Walk_Attack_head.png"
-dest_files=["res://.godot/imported/Swordsman_lvl2_Walk_Attack_head.png-326e0c64ed53988cad8cf33d0d278920.ctex"]
+source_file="res://assets/Player/PNG/Swordsman_lvl2/Parts/Swordsman_lvl2_Walk_Attack_head.png"
+dest_files=["res://.godot/imported/Swordsman_lvl2_Walk_Attack_head.png-810902d20f5817517bc702a29156510d.ctex"]
 
 [params]
 

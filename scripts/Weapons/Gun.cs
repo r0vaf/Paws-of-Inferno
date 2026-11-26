@@ -100,7 +100,7 @@ public partial class Gun : WeaponTemplate
             return;
 
         float angle = (target.GlobalPosition - icon.GlobalPosition).Angle();
-        icon.GlobalRotation = angle - Mathf.Pi / 2f;
+        icon.GlobalRotation = angle;
     }
 
     public override void attack(int damageBonus, CharacterTemplate wielder)

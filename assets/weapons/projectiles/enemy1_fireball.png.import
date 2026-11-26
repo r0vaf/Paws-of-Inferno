@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cbgbyp05dnbnv"
-path="res://.godot/imported/enemy1_fireball.png-7a5ec92045121896e5012cb1a7240e85.ctex"
+uid="uid://dj6mdd3fbwhjk"
+path="res://.godot/imported/enemy1_fireball.png-b2f21750b833487f3e6477c7b95e1b20.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/weapons/projectiles/enemy1_fireball.png"
-dest_files=["res://.godot/imported/enemy1_fireball.png-7a5ec92045121896e5012cb1a7240e85.ctex"]
+source_file="res://assets/Weapons/projectiles/enemy1_fireball.png"
+dest_files=["res://.godot/imported/enemy1_fireball.png-b2f21750b833487f3e6477c7b95e1b20.ctex"]
 
 [params]
 

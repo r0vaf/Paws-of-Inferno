@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://b1byx8jxv3678"]
 
 [ext_resource type="Script" uid="uid://bsuyh0a7goi1f" path="res://scripts/Puzzles/PuzzleDefeatAnyEnemies.cs" id="1_5jfdm"]
-[ext_resource type="Texture2D" uid="uid://bg6jr67qked7o" path="res://assets/PlaceHolders/PlaceHolderEventSurvive.png" id="2_78v6d"]
+[ext_resource type="Texture2D" uid="uid://canlw4p4excjy" path="res://assets/Puzzles/puzzle_shrines.png" id="2_5jfdm"]
 
 [sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_h7n1j"]
 particle_flag_disable_z = true
@@ -13,17 +13,28 @@ emission_ring_inner_radius = 6.0
 emission_ring_cone_angle = 90.0
 gravity = Vector3(0, 98, 0)
 
-[node name="PuzzleNode(DefeatX)" type="Area2D" unique_id=598611080 node_paths=PackedStringArray("_rangeSparkles")]
+[sub_resource type="CircleShape2D" id="CircleShape2D_nlqja"]
+radius = 0.01
+
+[node name="PuzzleNode(DefeatX)" type="Area2D" unique_id=598611080 node_paths=PackedStringArray("_collisionShape", "_rangeSparkles")]
 script = ExtResource("1_5jfdm")
+DEBUG = true
 _puzzleRadius = 500.0
 _enemiesRequired = 25
+_collisionShape = NodePath("CollisionShape2D")
 _rangeSparkles = NodePath("GPUParticles2D")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1164765848]
-texture = ExtResource("2_78v6d")
+position = Vector2(0, -47)
+scale = Vector2(2, 2)
+texture = ExtResource("2_5jfdm")
+hframes = 6
+vframes = 4
+frame = 1
 
 [node name="GPUParticles2D" type="GPUParticles2D" parent="." unique_id=1693461806]
 emitting = false
 process_material = SubResource("ParticleProcessMaterial_h7n1j")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=701117442]
+shape = SubResource("CircleShape2D_nlqja")

@@ -10,6 +10,7 @@
 [ext_resource type="PackedScene" uid="uid://dwnfmotanj7fa" path="res://scenes/weapons/weapon_sword.tscn" id="5_cbjwb"]
 [ext_resource type="Texture2D" uid="uid://b7ml7nraxcbp5" path="res://assets/MainCharacter/MainCharacter_Run_Sprite.png" id="5_nspu6"]
 [ext_resource type="Texture2D" uid="uid://dd0q1ek58vcgv" path="res://assets/MainCharacter/MainCharacter_walk_Sprite_Sheet.png" id="6_5auh5"]
+[ext_resource type="PackedScene" uid="uid://ygesknwc70nv" path="res://scenes/weapons/weapon_bioenergy_siphon.tscn" id="6_6aywy"]
 [ext_resource type="Script" uid="uid://d2qg050sc1hrr" path="res://scripts/Player/WeaponOrbit.cs" id="7_5auh5"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_r7e07"]
@@ -1121,10 +1122,15 @@ size = Vector2(16.5, 23)
 
 [node name="PlayerCharacter" type="CharacterBody2D" unique_id=153213945 node_paths=PackedStringArray("animatedSprite2D") groups=["Player"]]
 z_index = 21
-scale = Vector2(2, 2)
 script = ExtResource("1_nspu6")
 animatedSprite2D = NodePath("AnimatedSprite2D")
-WeaponPool = [ExtResource("2_1w3s2"), ExtResource("3_6aywy"), ExtResource("4_fwxq4"), ExtResource("5_cbjwb")]
+WeaponPool = [ExtResource("2_1w3s2"), ExtResource("3_6aywy"), ExtResource("4_fwxq4"), ExtResource("5_cbjwb"), ExtResource("6_6aywy")]
+_baseRunningSpeed = 300.0
+EntityName = "ThePlayer"
+Description = "The Player Character"
+BaseHealth = 100
+BaseStrength = 5
+BaseMovementSpeed = 150
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1267212594]
 sprite_frames = SubResource("SpriteFrames_vcqtk")
@@ -1149,3 +1155,6 @@ position = Vector2(21.65, 12.5)
 
 [node name="WeaponSlot3" type="Marker2D" parent="CollisionShape2D/WeaponOrbit" unique_id=1681375111]
 position = Vector2(-21.65, 12.5)
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1237583428]
+zoom = Vector2(1.25, 1.25)

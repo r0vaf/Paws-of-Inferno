@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dx3nqcletj3g"
-path="res://.godot/imported/Swordsman_lvl1_Run_sword.png-30bcd45fa60745206be4cdf0d6f8f01b.ctex"
+uid="uid://dco5cr6aulgul"
+path="res://.godot/imported/Swordsman_lvl1_Run_sword.png-ea3a51f5de2f118172deb708d961668d.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/player/Tiled_files/Swordsman1/Swordsman_lvl1_Run_sword.png"
-dest_files=["res://.godot/imported/Swordsman_lvl1_Run_sword.png-30bcd45fa60745206be4cdf0d6f8f01b.ctex"]
+source_file="res://assets/Player/Tiled_files/Swordsman1/Swordsman_lvl1_Run_sword.png"
+dest_files=["res://.godot/imported/Swordsman_lvl1_Run_sword.png-ea3a51f5de2f118172deb708d961668d.ctex"]
 
 [params]
 

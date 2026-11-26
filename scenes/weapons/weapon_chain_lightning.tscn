@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://b2oi58alfrc5t"]
 
 [ext_resource type="Script" uid="uid://cxj3a5sup0odd" path="res://scripts/Weapons/ChainLightning.cs" id="1_iccrh"]
-[ext_resource type="Texture2D" uid="uid://bby2lfi4e61no" path="res://assets/PlaceHolders/PlaceHolderWeapons.png" id="2_go5uv"]
+[ext_resource type="Texture2D" uid="uid://7dxhap0no5vs" path="res://assets/Weapons/Icons/icon_chain_lightning.png" id="2_go5uv"]
 [ext_resource type="AudioStream" uid="uid://gcm2uifvepa1" path="res://soundefx/weapons/Lightning.wav" id="3_go5uv"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_h7n1j"]
@@ -38,15 +38,15 @@ one_shot = true
 
 [node name="Icon1" type="Sprite2D" parent="." unique_id=144661520]
 position = Vector2(30, 0)
-scale = Vector2(0.5, 0.5)
+rotation = 1.5707964
+scale = Vector2(0.25, 0.25)
 texture = ExtResource("2_go5uv")
-hframes = 2
 
 [node name="Icon2" type="Sprite2D" parent="." unique_id=620969487]
 position = Vector2(-30, 0)
-scale = Vector2(0.5, 0.5)
+rotation = 0.7853982
+scale = Vector2(0.25, 0.25)
 texture = ExtResource("2_go5uv")
-hframes = 2
 
 [node name="AttackSFX" type="AudioStreamPlayer" parent="." unique_id=818488917]
 stream = ExtResource("3_go5uv")

@@ -4,14 +4,22 @@ using Godot;
 
 public abstract partial class RewardPuzzle : Area2D
 {
-    [Signal] public delegate void CompletedEventHandler(Vector2 worldPosition);
+    [Signal]
+    public delegate void CompletedEventHandler(Vector2 worldPosition);
 
-    protected void CompletePuzzle()
+    public bool IsCompleted { get; private set; }
+
+    protected void CompletePuzzle(bool removePuzzle = true)
     {
-        if (IsQueuedForDeletion())
+        // Each puzzle can award its reward only once.
+        if (IsCompleted || IsQueuedForDeletion())
             return;
 
-        QueueFree();
+        IsCompleted = true;
+
+        if (removePuzzle)
+            QueueFree();
+
         EmitSignal(SignalName.Completed, GlobalPosition);
     }
 }

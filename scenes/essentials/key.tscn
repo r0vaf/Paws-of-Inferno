@@ -140,6 +140,8 @@ shape = SubResource("CircleShape2D_ssy2m")
 [node name="SpawnSFX" type="AudioStreamPlayer" parent="." unique_id=2048457053]
 stream = ExtResource("3_agfs7")
 autoplay = true
+bus = &"SFX"
 
 [node name="PickupSFX" type="AudioStreamPlayer" parent="." unique_id=506183883]
 stream = ExtResource("4_rvrpu")
+bus = &"SFX"
