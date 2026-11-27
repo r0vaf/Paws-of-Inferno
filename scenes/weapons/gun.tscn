@@ -65,3 +65,4 @@ one_shot = true
 
 [node name="AttackSFX" type="AudioStreamPlayer" parent="." unique_id=390527210]
 stream = ExtResource("4_imjbj")
+bus = &"SFX"

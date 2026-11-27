@@ -33,9 +33,12 @@ _music2 = NodePath("Music+2")
 
 [node name="Music+0" type="AudioStreamPlayer" parent="." unique_id=557733303]
 stream = ExtResource("10_8sbm4")
+bus = &"Music"
 
 [node name="Music+1" type="AudioStreamPlayer" parent="." unique_id=2068491473]
 stream = ExtResource("11_0hc8i")
+bus = &"Music"
 
 [node name="Music+2" type="AudioStreamPlayer" parent="." unique_id=1357231907]
 stream = ExtResource("12_yyxhd")
+bus = &"Music"
