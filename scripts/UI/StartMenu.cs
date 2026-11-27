@@ -1,4 +1,5 @@
 using Godot;
+using PawsofInferno.scripts;
 using System;
 
 public partial class StartMenu : Control
@@ -26,17 +27,17 @@ public partial class StartMenu : Control
 
     void Tutorial()
     {
-        GetTree().ChangeSceneToFile("res://scenes/tutorial.tscn");
+        GetTree().ChangeSceneToFile(BaseLevel.TUTORIALSOURCE);
     }
 
     void Easy()
     {
-        GetTree().ChangeSceneToFile("res://scenes/easy-difficulty.tscn");
+        GetTree().ChangeSceneToFile(BaseLevel.EASYRESOURCE);
     }
 
     void Normal()
     {
-        GetTree().ChangeSceneToFile("res://scenes/normal-difficulty.tscn");
+        GetTree().ChangeSceneToFile(BaseLevel.NORMALRESOURCE);
     }
 
     void Settings()

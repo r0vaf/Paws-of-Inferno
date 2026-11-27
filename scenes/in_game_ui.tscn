@@ -6,6 +6,7 @@
 [ext_resource type="PackedScene" uid="uid://biit01vldybic" path="res://unlocks_upgrade_screen.tscn" id="3_a45jx"]
 [ext_resource type="Texture2D" uid="uid://c4bcj3y5kms26" path="res://assets/UserInterface/bar_over.png" id="4_6qwj3"]
 [ext_resource type="Texture2D" uid="uid://cer16jqcqvr5y" path="res://assets/UserInterface/slider_fill.png" id="4_ria60"]
+[ext_resource type="Texture2D" uid="uid://8mti7gq6fj00" path="res://assets/UserInterface/level_badge.png" id="6_276nr"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_276nr"]
 texture = ExtResource("4_6qwj3")
@@ -66,11 +67,22 @@ offset_top = 605.0
 offset_right = 201.0
 offset_bottom = 648.0
 
+[node name="TextureRect" type="TextureRect" parent="." unique_id=1144876479]
+layout_mode = 0
+offset_left = 530.0
+offset_top = -15.0
+offset_right = 619.0
+offset_bottom = 74.0
+texture = ExtResource("6_276nr")
+
 [node name="Level" type="Label" parent="." unique_id=334460747]
 layout_mode = 0
-offset_left = 520.0
-offset_top = 26.0
-offset_right = 629.0
-offset_bottom = 78.0
+offset_left = 560.0
+offset_top = 15.0
+offset_right = 589.0
+offset_bottom = 44.0
+text = "0"
+horizontal_alignment = 1
+vertical_alignment = 1
 
 [node name="UnlocksUpgradeScreen" parent="." unique_id=1332907609 instance=ExtResource("3_a45jx")]
