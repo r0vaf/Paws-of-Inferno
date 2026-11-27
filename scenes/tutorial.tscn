@@ -1,8 +1,7 @@
 [gd_scene format=3 uid="uid://djmqq4lum4q2c"]
 
 [ext_resource type="Script" uid="uid://dhm2elc8mc0p7" path="res://scripts/Levels/Tutorial.cs" id="1_e13mp"]
-[ext_resource type="Script" uid="uid://dphelur65e1nq" path="res://scripts/BackgroundProcesses/HordSpawning.cs" id="2_vrdqu"]
-[ext_resource type="PackedScene" uid="uid://mu0lva808rfu" path="res://scenes/enemies/Enemy-Warrior.tscn" id="3_cmspm"]
+[ext_resource type="PackedScene" uid="uid://brggqxvf68udi" path="res://scenes/hord_spawner.tscn" id="4_0epgs"]
 [ext_resource type="PackedScene" uid="uid://caxvfashu20e0" path="res://scenes/in_game_ui.tscn" id="4_ikfo1"]
 [ext_resource type="PackedScene" uid="uid://1ynmrpbtmj0h" path="res://scenes/gameOver.tscn" id="5_dwom6"]
 [ext_resource type="PackedScene" uid="uid://b0s3iy4c7b2j3" path="res://scenes/gameWin.tscn" id="6_0epgs"]
@@ -11,17 +10,19 @@
 [ext_resource type="PackedScene" uid="uid://bjd6781uehcp6" path="res://scenes/essentials/door.tscn" id="16_4gq6d"]
 [ext_resource type="PackedScene" uid="uid://fqvyiktgbbgv" path="res://scenes/tutorial_manager.tscn" id="17_vrdqu"]
 
-[node name="Main" type="Node2D" unique_id=839167982 node_paths=PackedStringArray("Player", "EndScreen", "VictoryScreen")]
+[node name="Main" type="Node2D" unique_id=839167982 node_paths=PackedStringArray("Player", "EndScreen")]
+y_sort_enabled = true
 script = ExtResource("1_e13mp")
 Player = NodePath("PlayerCharacter")
 EndScreen = NodePath("CanvasLayer/GameOver")
-VictoryScreen = NodePath("CanvasLayer/GameWin")
 
-[node name="HordSpawner" type="Node2D" parent="." unique_id=1757758034]
-script = ExtResource("2_vrdqu")
+[node name="HordSpawner" parent="." unique_id=188494952 instance=ExtResource("4_0epgs")]
+stageSeconds = PackedFloat32Array(65, 65, 85, 5, 5)
+spawnIntervals = PackedFloat32Array(5, 3, 1.5, 1.5, 0.5)
 DistanceFromPlayer = 400.0
+healthMultiplierPerLoop = 1.1
+damageMultiplierPerLoop = 1.15
 MAX_ENEMIES = 10
-enemyScenes = Array[PackedScene]([ExtResource("3_cmspm")])
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=435587420]
 
@@ -34,6 +35,7 @@ visible = false
 visible = false
 
 [node name="PlayerCharacter" parent="." unique_id=153213945 instance=ExtResource("6_bl2xa")]
+z_index = 0
 position = Vector2(0, 125)
 EntityName = "Player"
 
@@ -41,14 +43,13 @@ EntityName = "Player"
 zoom = Vector2(1.25, 1.25)
 
 [node name="Environment" parent="." unique_id=1714964875 node_paths=PackedStringArray("_door") instance=ExtResource("7_nlqja")]
-_puzzleArrowDistance = 300.0
-puzzlePlayAreaRadius = 300.0
-puzzleMinSpawnRadius = 1000.0
-puzzleMaxSpawnRadius = 2000.0
+puzzleSpawnCount = 2
+puzzleMinSpawnRadius = 1024.0
+puzzleMaxSpawnRadius = 2048.0
 _door = NodePath("../Door")
 
 [node name="Door" parent="." unique_id=1512465375 instance=ExtResource("16_4gq6d")]
 position = Vector2(0, -92)
-_requiredKeys = 6
+_requiredKeys = 2
 
 [node name="tutorial-manager" parent="." unique_id=1349947629 instance=ExtResource("17_vrdqu")]

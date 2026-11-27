@@ -2,31 +2,27 @@
 
 [ext_resource type="PackedScene" uid="uid://bjc35tilmd1oa" path="res://scenes/playerCharacter.tscn" id="1_f6nu1"]
 [ext_resource type="Script" uid="uid://b0fudk0k861wr" path="res://scripts/Levels/NormalDifficulty.cs" id="1_pagtr"]
-[ext_resource type="PackedScene" uid="uid://mu0lva808rfu" path="res://scenes/enemies/Enemy-Warrior.tscn" id="3_d8g4p"]
-[ext_resource type="Script" uid="uid://dphelur65e1nq" path="res://scripts/BackgroundProcesses/HordSpawning.cs" id="3_yc8sf"]
-[ext_resource type="PackedScene" uid="uid://bsn313s4ejofj" path="res://scenes/enemies/Enemy-Imp.tscn" id="4_dg5eg"]
+[ext_resource type="PackedScene" uid="uid://brggqxvf68udi" path="res://scenes/hord_spawner.tscn" id="2_iw6lr"]
 [ext_resource type="PackedScene" uid="uid://caxvfashu20e0" path="res://scenes/in_game_ui.tscn" id="6_iw6lr"]
 [ext_resource type="PackedScene" uid="uid://1ynmrpbtmj0h" path="res://scenes/gameOver.tscn" id="6_yc8sf"]
 [ext_resource type="PackedScene" uid="uid://b0s3iy4c7b2j3" path="res://scenes/gameWin.tscn" id="7_vm47e"]
 [ext_resource type="PackedScene" uid="uid://cqotum0lvlm4f" path="res://scenes/environment.tscn" id="13_epcf1"]
 [ext_resource type="PackedScene" uid="uid://bjd6781uehcp6" path="res://scenes/essentials/door.tscn" id="15_sjxsm"]
 
-[node name="Main" type="Node2D" unique_id=839167982 node_paths=PackedStringArray("Player", "EndScreen", "VictoryScreen")]
+[node name="Main" type="Node2D" unique_id=839167982 node_paths=PackedStringArray("Player", "EndScreen")]
+y_sort_enabled = true
 script = ExtResource("1_pagtr")
 Player = NodePath("PlayerCharacter")
 EndScreen = NodePath("CanvasLayer/GameOver")
-VictoryScreen = NodePath("CanvasLayer/GameWin")
 
-[node name="HordSpawner" type="Node2D" parent="." unique_id=1757758034]
-script = ExtResource("3_yc8sf")
-stageSeconds = PackedFloat32Array(45, 45, 45, 45, 45)
-spawnIntervals = PackedFloat32Array(2.5, 1.75, 1.25, 0.75, 0.3)
-DistanceFromPlayer = 300.0
-healthMultiplierPerLoop = 1.5
-damageMultiplierPerLoop = 1.3
-xpMultiplierPerLoop = 1.45
-enemyScenes = Array[PackedScene]([ExtResource("3_d8g4p")])
-rangedEnemyScenes = Array[PackedScene]([ExtResource("4_dg5eg")])
+[node name="HordSpawner" parent="." unique_id=188494952 instance=ExtResource("2_iw6lr")]
+MAX_ENEMIES = 250
+
+[node name="Environment" parent="." unique_id=1281668816 node_paths=PackedStringArray("_door") instance=ExtResource("13_epcf1")]
+playAreaRadius = 16384.0
+puzzleMinSpawnRadius = 4096.0
+puzzleMaxSpawnRadius = 8192.0
+_door = NodePath("../Door")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=435587420]
 
@@ -40,9 +36,6 @@ visible = false
 
 [node name="PlayerCharacter" parent="." unique_id=153213945 instance=ExtResource("1_f6nu1")]
 position = Vector2(0, 125)
-
-[node name="Environment" parent="." unique_id=1281668816 node_paths=PackedStringArray("_door") instance=ExtResource("13_epcf1")]
-_door = NodePath("../Door")
 
 [node name="Door" parent="." unique_id=1512465375 instance=ExtResource("15_sjxsm")]
 position = Vector2(0, -92)

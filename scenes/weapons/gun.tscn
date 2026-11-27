@@ -8,10 +8,18 @@
 [sub_resource type="CircleShape2D" id="CircleShape2D_jyont"]
 radius = 0.01
 
-[node name="Gun" type="Node2D" unique_id=792237398 node_paths=PackedStringArray("AttackSFX", "PrimaryIcon", "SecondaryIcon")]
+[node name="Gun" type="Node2D" unique_id=792237398 node_paths=PackedStringArray("_primaryArea", "_primaryShape", "_primaryMuzzle", "_secondaryArea", "_secondaryShape", "_secondaryMuzzle", "_cooldown", "AttackSFX", "PrimaryIcon", "SecondaryIcon")]
 script = ExtResource("1_mfrst")
+DEBUG = true
 BulletScene = ExtResource("2_imjbj")
 DamageIncrease = 30
+_primaryArea = NodePath("Icon1/TargetArea")
+_primaryShape = NodePath("Icon1/TargetArea/CollisionShape2D")
+_primaryMuzzle = NodePath("Icon1/Muzzle")
+_secondaryArea = NodePath("Icon2/TargetArea")
+_secondaryShape = NodePath("Icon2/TargetArea/CollisionShape2D")
+_secondaryMuzzle = NodePath("Icon2/Muzzle")
+_cooldown = NodePath("Cooldown")
 AttackSFX = NodePath("AttackSFX")
 WeaponName = "Gun"
 Description = "Fires Bullets at Enemies."

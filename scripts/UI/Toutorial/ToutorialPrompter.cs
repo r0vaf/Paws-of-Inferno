@@ -33,8 +33,16 @@ public partial class ToutorialPrompter : CanvasLayer
         if (_prompts.Length > currentPromptIndex && !_tree.Paused)
         {
             if (_prompts[currentPromptIndex].CriteriaMet())
-            {
+{
                 currentPromptIndex++;
+
+                // Was getting an index out of bounds error here.
+                // Just adding this so there's no pointless errors showing up in the console. -M
+                if (currentPromptIndex >= _prompts.Length)
+                {
+                    container.Hide();
+                    return;
+                }
             }
             CurrentPromptText = _prompts[currentPromptIndex].Text;
             _prompts[currentPromptIndex].Activate();

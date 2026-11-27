@@ -7,16 +7,23 @@
 [sub_resource type="CircleShape2D" id="CircleShape2D_h7n1j"]
 radius = 0.01
 
-[node name="Weapon-ChainLightning" type="Node2D" unique_id=1779061588 node_paths=PackedStringArray("AttackSFX", "PrimaryIcon", "SecondaryIcon")]
+[node name="Weapon-ChainLightning" type="Node2D" unique_id=1779061588 node_paths=PackedStringArray("_castArea", "_collisionShape", "_bolt", "_cooldown", "AttackSFX", "PrimaryIcon", "SecondaryIcon")]
 script = ExtResource("1_iccrh")
+DEBUG = true
 JumpRange = 150.0
 DamageIncrease = 10
+JumpsPerChainIncrease = 1
+_castArea = NodePath("CastArea")
+_collisionShape = NodePath("CastArea/CollisionShape2D")
+_bolt = NodePath("Bolt")
+_cooldown = NodePath("Cooldown")
 AttackSFX = NodePath("AttackSFX")
 WeaponName = "Chain Lightning"
 Description = "Zaps an amount of enemies dealing Magic Damage."
 AttackDuration = 3.0
 Damage = 25
 Range = 200.0
+StrengthMultiplier = 0.5
 MyAttackType = 3
 PrimaryIcon = NodePath("Icon1")
 SecondaryIcon = NodePath("Icon2")

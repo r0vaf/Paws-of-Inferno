@@ -2,10 +2,10 @@
 
 [ext_resource type="Script" uid="uid://yd10a1qeox1b" path="res://scripts/Enemy/RangedEnemy.cs" id="1_onujq"]
 [ext_resource type="PackedScene" uid="uid://cfhywuc66c5dv" path="res://scenes/weapons/projectiles/fireball.tscn" id="2_eneew"]
-[ext_resource type="Texture2D" uid="uid://dqucb8okjw4dl" path="res://assets/enemies/Imp (Ranged)/enemy1_attack.png" id="3_miemt"]
-[ext_resource type="Texture2D" uid="uid://c0oijyfba3s01" path="res://assets/enemies/Imp (Ranged)/enemy1_death.png" id="4_vgt66"]
-[ext_resource type="Texture2D" uid="uid://kyenlo47oidn" path="res://assets/enemies/Imp (Ranged)/enemy1_damage.png" id="5_cy8as"]
-[ext_resource type="Texture2D" uid="uid://cfxlcqhdyq4w2" path="res://assets/enemies/Imp (Ranged)/enemy1_walk.png" id="6_fxa6m"]
+[ext_resource type="Texture2D" uid="uid://fg0f1oh4di5" path="res://assets/Enemies/Imp (Ranged)/enemy1_attack.png" id="3_miemt"]
+[ext_resource type="Texture2D" uid="uid://cy8famb80gssx" path="res://assets/Enemies/Imp (Ranged)/enemy1_death.png" id="4_vgt66"]
+[ext_resource type="Texture2D" uid="uid://dkxa5yrbqyhqc" path="res://assets/Enemies/Imp (Ranged)/enemy1_damage.png" id="5_cy8as"]
+[ext_resource type="Texture2D" uid="uid://b010sjk4boa3d" path="res://assets/Enemies/Imp (Ranged)/enemy1_walk.png" id="6_fxa6m"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_jg5rj"]
 atlas = ExtResource("3_miemt")
@@ -766,8 +766,8 @@ animations = [{
 size = Vector2(19, 35.5)
 
 [node name="CharacterBody2D" type="CharacterBody2D" unique_id=67513164 node_paths=PackedStringArray("animatedSprite2D") groups=["Hostiles"]]
-collision_layer = 4
-collision_mask = 4
+collision_layer = 20
+collision_mask = 20
 script = ExtResource("1_onujq")
 projectileSpeed = 350.0
 animatedSprite2D = NodePath("AnimatedSprite2D")

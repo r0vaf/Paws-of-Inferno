@@ -32,6 +32,9 @@ public partial class PlayerCharacter
             
             EmitSignal(SignalName.LevelChanged, _currentLevel);
             EmitSignal(SignalName.XPChanged, _currentXP); //also trigger xp slider update
+
+            // Player Stats increase on level up
+            _currentStrength += 2;
         }
     }
 }

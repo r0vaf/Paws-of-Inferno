@@ -1,9 +1,9 @@
 [gd_scene format=3 uid="uid://72ncgn03pmsp"]
 
 [ext_resource type="Script" uid="uid://d04hwedgibpiu" path="res://scripts/Enemy/MeleeEnemy.cs" id="1_hceba"]
-[ext_resource type="Texture2D" uid="uid://5a8oko8bg2do" path="res://assets/enemies/Warrior (Melee)/Melee_enemy_death.png" id="2_k18n6"]
-[ext_resource type="Texture2D" uid="uid://d0s5g5jtb1ref" path="res://assets/enemies/Warrior (Melee)/Melee_enemy_damage.png" id="3_5v42i"]
-[ext_resource type="Texture2D" uid="uid://cvyo3jdiywjc" path="res://assets/enemies/Warrior (Melee)/Melee_enemy.png" id="4_1md1i"]
+[ext_resource type="Texture2D" uid="uid://r47r5bd7654b" path="res://assets/Enemies/Warrior (Melee)/Melee_enemy_death.png" id="2_k18n6"]
+[ext_resource type="Texture2D" uid="uid://dxv3g646p03y3" path="res://assets/Enemies/Warrior (Melee)/Melee_enemy_damage.png" id="3_5v42i"]
+[ext_resource type="Texture2D" uid="uid://biojcusxbe0wf" path="res://assets/Enemies/Warrior (Melee)/Melee_enemy.png" id="4_1md1i"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_14pi1"]
 atlas = ExtResource("2_k18n6")
@@ -576,10 +576,9 @@ animations = [{
 size = Vector2(19, 35.5)
 
 [node name="Enemy-Warrior" type="CharacterBody2D" unique_id=769119560 node_paths=PackedStringArray("animatedSprite2D") groups=["Hostiles"]]
-z_index = 10
 scale = Vector2(2.5, 2.5)
-collision_layer = 2
-collision_mask = 2
+collision_layer = 18
+collision_mask = 18
 script = ExtResource("1_hceba")
 animatedSprite2D = NodePath("AnimatedSprite2D")
 enemyType = 1

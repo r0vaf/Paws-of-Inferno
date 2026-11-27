@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://dmudlyn31gcr4"]
+
+[ext_resource type="Script" uid="uid://b5wbrr5gqe66k" path="res://scripts/Weapons/Compass.cs" id="1_sx1m3"]
+[ext_resource type="Texture2D" uid="uid://brmlpf5ndfafc" path="res://assets/Environment/guide_arrows.png" id="2_x107b"]
+
+[node name="Weapon-Compass" type="Node2D" unique_id=592073347 node_paths=PackedStringArray("PrimaryIcon", "SecondaryIcon")]
+script = ExtResource("1_sx1m3")
+DEBUG = true
+_puzzleGroup = "Puzzle"
+_iconAngleOffset = 0.0
+WeaponName = "Compass"
+Description = "First points towards an uncompleted puzzle, second points to the door."
+CanBeStartingWeapon = false
+PrimaryIcon = NodePath("Icon1")
+SecondaryIcon = NodePath("Icon2")
+
+[node name="Icon1" type="Sprite2D" parent="." unique_id=2094605746]
+position = Vector2(30, 0)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("2_x107b")
+hframes = 4
+vframes = 2
+frame = 4
+
+[node name="Icon2" type="Sprite2D" parent="." unique_id=865643934]
+position = Vector2(-30, 0)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("2_x107b")
+hframes = 4
+vframes = 2
+frame = 4

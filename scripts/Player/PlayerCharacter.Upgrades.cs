@@ -7,6 +7,7 @@ using Godot;
 using System;
 public partial class PlayerCharacter
 {
+
     public bool TryUpgradeWeapon(WeaponUsageInfo Weapon)
     {
         if (!Alive)
@@ -24,10 +25,12 @@ public partial class PlayerCharacter
     {
         int SlotsToGenerate = MyWeapons.Count(weapon => !IsInstanceValid(weapon));
         
+        bool choosingStartingWeapon = WeaponCount() == 0;
+
         //Only have the option to present unequipped weapons
         var SelectionCandidates = WeaponUsageInfos
                 .Select(info => info.Value)
-                .Where(offer => !offer.isAssigned)
+                .Where(offer => !offer.isAssigned && (!choosingStartingWeapon || offer.CanBeStartingWeapon))
                 .ToArray();
         
         Random.Shared.Shuffle(SelectionCandidates.AsSpan());
@@ -107,7 +110,8 @@ public partial class PlayerCharacter
                 WeaponUsageInfos[weaponPrefab] = new WeaponUsageInfo
                 {
                     WeaponPrefab = weaponPrefab,
-                    DisplayName = weapon.WeaponName
+                    DisplayName = weapon.WeaponName,
+                    CanBeStartingWeapon = weapon.CanBeStartingWeapon
                 };
             else
                 GD.PushError($"Weapon pool scene {weaponPrefab.ResourcePath} must have a WeaponTemplate root.");
@@ -145,5 +149,6 @@ public partial class PlayerCharacter
         public bool isAssigned => IsInstanceValid(Instance);
         public string DisplayName;
         public WeaponTemplate Instance;
+        public bool CanBeStartingWeapon;
     }
 }

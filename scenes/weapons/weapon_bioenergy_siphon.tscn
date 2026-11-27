@@ -7,9 +7,14 @@
 [sub_resource type="CircleShape2D" id="CircleShape2D_h7n1j"]
 radius = 0.01
 
-[node name="BioenergySiphon" type="Node2D" unique_id=98497008 node_paths=PackedStringArray("AttackSFX", "PrimaryIcon", "SecondaryIcon")]
+[node name="BioenergySiphon" type="Node2D" unique_id=98497008 node_paths=PackedStringArray("_targetArea", "_collisionShape", "_tickTimer", "_beam", "AttackSFX", "PrimaryIcon", "SecondaryIcon")]
 script = ExtResource("1_b8us8")
-RangeMultiplier = 1.0
+DEBUG = true
+RangeMultiplier = 1.1
+_targetArea = NodePath("TargetArea")
+_collisionShape = NodePath("TargetArea/CollisionShape2D")
+_tickTimer = NodePath("TickTimer")
+_beam = NodePath("Beam")
 AttackSFX = NodePath("AttackSFX")
 WeaponName = "BioenergySiphon"
 Description = "Siphons lifeforce from the enemies healing for a portions of the damage dealt to the enemies."

@@ -103,6 +103,12 @@ animations = [{
 "speed": 8.0
 }]
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_v7euy"]
+size = Vector2(12, 6)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_jyont"]
+size = Vector2(24, 6)
+
 [sub_resource type="CircleShape2D" id="CircleShape2D_h7n1j"]
 radius = 256.0
 
@@ -110,18 +116,51 @@ radius = 256.0
 size = Vector2(96, 20)
 
 [node name="Door" type="Area2D" unique_id=1512465375]
+y_sort_enabled = true
+position = Vector2(0, 40)
 script = ExtResource("1_v7euy")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=617864530]
+position = Vector2(0, -68)
 scale = Vector2(4, 4)
 sprite_frames = SubResource("SpriteFrames_jyont")
 animation = &"closed"
+offset = Vector2(0, -16)
+
+[node name="LeftPillar" type="StaticBody2D" parent="AnimatedSprite2D" unique_id=1152358148]
+position = Vector2(-12, 0)
+collision_layer = 48
+collision_mask = 48
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="AnimatedSprite2D/LeftPillar" unique_id=1424566813]
+position = Vector2(-6, 4)
+shape = SubResource("RectangleShape2D_v7euy")
+
+[node name="RightPillar" type="StaticBody2D" parent="AnimatedSprite2D" unique_id=524604417]
+position = Vector2(-12, 0)
+collision_layer = 48
+collision_mask = 48
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="AnimatedSprite2D/RightPillar" unique_id=810947711]
+position = Vector2(30, 4)
+shape = SubResource("RectangleShape2D_v7euy")
+
+[node name="DoorwayClosed" type="StaticBody2D" parent="AnimatedSprite2D" unique_id=1010190214]
+position = Vector2(-12, 0)
+collision_layer = 48
+collision_mask = 48
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="AnimatedSprite2D/DoorwayClosed" unique_id=1600729042]
+position = Vector2(12, 4)
+shape = SubResource("RectangleShape2D_jyont")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1823966102]
+visible = false
 shape = SubResource("CircleShape2D_h7n1j")
 
 [node name="ExitArea" type="Area2D" parent="." unique_id=2058787237]
 position = Vector2(0, 78)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="ExitArea" unique_id=4232700]
+position = Vector2(0, -132)
 shape = SubResource("RectangleShape2D_h7n1j")

@@ -14,10 +14,12 @@ public partial class PlayerCharacter : CharacterTemplate
 	[Export] AnimatedSprite2D animatedSprite2D;
 	[Export] public WeaponTemplate[] MyWeapons = new WeaponTemplate[3];
 	[Export] private PackedScene[] WeaponPool = Array.Empty<PackedScene>();
+	[Export] private Timer _iFrameTimer;
 
 	// Adds Running Speed to the Stats group in the Godot editor, 
 	// allowing it to be set in the inspector.
 	[ExportGroup ("Stats")]
+	[Export] public float iFrameDuration { get; protected set; } = 0.5f;
 	[Export] public float _baseRunningSpeed { get; protected set; } = 600f;
 	private float _currentRunningSpeed;
 	private bool _isRunning;
@@ -55,7 +57,7 @@ public partial class PlayerCharacter : CharacterTemplate
 
 		MyTeam = Team.PLAYER;
 
-		AddChild(damageTimer);
+		// AddChild(damageTimer); // Adding timer to the player character node.
 		// static instance of the player character initialization for easy access from other scripts. - AL
 
 		InitializeWeaponPool();
@@ -82,7 +84,7 @@ public partial class PlayerCharacter : CharacterTemplate
 		{ return; }
 
 		// If not taking damage, play walk animations based on velocity.
-		if (damageTimer.TimeLeft <= 0)
+		if (_iFrameTimer.IsStopped())
 		{ playWalkAnimation(Velocity); }
 
 		processMovement();
@@ -146,7 +148,7 @@ public partial class PlayerCharacter : CharacterTemplate
 
 	public override bool TakeDamage(int damage, AttackType damageType, CharacterTemplate attacker = null)
 	{
-		if (!Alive || damageTimer.TimeLeft > 0) return false;
+		if (!Alive || !_iFrameTimer.IsStopped()) return false;
 
 		if (_currentHealth - damage <= 0)
 		{
@@ -162,7 +164,7 @@ public partial class PlayerCharacter : CharacterTemplate
 		// Anna
 
 		// Starts the damage timer and plays the hurt animation.
-		damageTimer.Start(0.5f);
+		_iFrameTimer.Start(iFrameDuration);
 		animatedSprite2D.Play(getHurtAnimation(CurrentDirection));
 		animatedSprite2D.SetFrame(0);
 		return true;
@@ -220,6 +222,4 @@ public partial class PlayerCharacter : CharacterTemplate
 
 		// - Matthew Houle [0461754]
 	}
-
-	private Timer damageTimer = new() {OneShot = true};
 }

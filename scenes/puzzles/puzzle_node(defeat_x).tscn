@@ -3,6 +3,9 @@
 [ext_resource type="Script" uid="uid://bsuyh0a7goi1f" path="res://scripts/Puzzles/PuzzleDefeatAnyEnemies.cs" id="1_5jfdm"]
 [ext_resource type="Texture2D" uid="uid://canlw4p4excjy" path="res://assets/Puzzles/puzzle_shrines.png" id="2_5jfdm"]
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_jyont"]
+size = Vector2(24, 9)
+
 [sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_h7n1j"]
 particle_flag_disable_z = true
 emission_shape = 6
@@ -16,21 +19,29 @@ gravity = Vector3(0, 98, 0)
 [sub_resource type="CircleShape2D" id="CircleShape2D_nlqja"]
 radius = 0.01
 
-[node name="PuzzleNode(DefeatX)" type="Area2D" unique_id=598611080 node_paths=PackedStringArray("_collisionShape", "_rangeSparkles")]
+[node name="PuzzleNode(DefeatX)" type="Area2D" unique_id=598611080 node_paths=PackedStringArray("_sprite", "_collisionShape", "_rangeSparkles") groups=["Puzzle"]]
 script = ExtResource("1_5jfdm")
 DEBUG = true
 _puzzleRadius = 500.0
-_enemiesRequired = 25
+_sprite = NodePath("Sprite2D")
 _collisionShape = NodePath("CollisionShape2D")
 _rangeSparkles = NodePath("GPUParticles2D")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1164765848]
-position = Vector2(0, -47)
+position = Vector2(0, -28)
 scale = Vector2(2, 2)
 texture = ExtResource("2_5jfdm")
 hframes = 6
 vframes = 4
 frame = 1
+
+[node name="StaticBody2D" type="StaticBody2D" parent="Sprite2D" unique_id=1103250316]
+collision_layer = 48
+collision_mask = 48
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Sprite2D/StaticBody2D" unique_id=150045319]
+position = Vector2(0, 18.5)
+shape = SubResource("RectangleShape2D_jyont")
 
 [node name="GPUParticles2D" type="GPUParticles2D" parent="." unique_id=1693461806]
 emitting = false
