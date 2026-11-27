@@ -10,6 +10,11 @@ public abstract partial class BaseLevel : Node2D
 
 	[Export] public GameWin VictoryScreen;
 
+	public static readonly string TUTORIALSOURCE = "res://scenes/tutorial.tscn";
+	public static readonly string EASYRESOURCE = "res://scenes/easy-difficulty.tscn";
+	public static readonly string NORMALRESOURCE = "res://scenes/normal-difficulty.tscn";
+
+
 	public override void _Ready()
 	{
 		Player.onDied += showEndScreen;
@@ -21,7 +26,7 @@ public abstract partial class BaseLevel : Node2D
 	public void showEndScreen()
 	{
 		GD.Print("Showing end screen");
-		EndScreen.Visible = true;
+		EndScreen.fadeIn();
 		GetTree().Paused = true;
 	}
 

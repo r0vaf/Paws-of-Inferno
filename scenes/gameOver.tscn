@@ -4,7 +4,7 @@
 [ext_resource type="Script" uid="uid://di1um23mubbpr" path="res://scripts/UI/GameOver.cs" id="1_ouftm"]
 [ext_resource type="Texture2D" uid="uid://b3mmbe8behp8e" path="res://assets/Screens/game_over_screen.png" id="3_d1w46"]
 
-[node name="Control" type="Control" unique_id=663658846 node_paths=PackedStringArray("MenuButton", "Quit")]
+[node name="Control" type="Control" unique_id=663658846 node_paths=PackedStringArray("MenuButton", "Quit", "TryAgain")]
 process_mode = 3
 layout_mode = 3
 anchors_preset = 15
@@ -18,6 +18,7 @@ theme = ExtResource("1_gob2e")
 script = ExtResource("1_ouftm")
 MenuButton = NodePath("CenterContainer/HBoxContainer/MenuButton")
 Quit = NodePath("CenterContainer/HBoxContainer/QuitButton")
+TryAgain = NodePath("CenterContainer/HBoxContainer/Button")
 
 [node name="TextureRect" type="TextureRect" parent="." unique_id=979405361]
 layout_mode = 1
@@ -44,9 +45,18 @@ grow_vertical = 0
 layout_mode = 2
 
 [node name="MenuButton" type="Button" parent="CenterContainer/HBoxContainer" unique_id=1662654222]
+custom_minimum_size = Vector2(90, 0)
 layout_mode = 2
+size_flags_horizontal = 3
 text = "Menu"
 
-[node name="QuitButton" type="Button" parent="CenterContainer/HBoxContainer" unique_id=2051266154]
+[node name="Button" type="Button" parent="CenterContainer/HBoxContainer" unique_id=924880500]
+custom_minimum_size = Vector2(90, 0)
 layout_mode = 2
+text = "Try  Again"
+
+[node name="QuitButton" type="Button" parent="CenterContainer/HBoxContainer" unique_id=2051266154]
+custom_minimum_size = Vector2(90, 0)
+layout_mode = 2
+size_flags_horizontal = 3
 text = "Rage Quit"

@@ -2,9 +2,9 @@
 
 [ext_resource type="Theme" uid="uid://dvlb2djntiwob" path="res://assets/UserInterface/GameTheme.tres" id="1_o1opb"]
 [ext_resource type="Script" uid="uid://ys205g1ok2wp" path="res://scripts/UI/StartMenu.cs" id="1_xf5ny"]
-[ext_resource type="Texture2D" uid="uid://scptmmns1y1s" path="res://assets/Screens/menu_bg.png" id="2_q21ov"]
 [ext_resource type="PackedScene" uid="uid://bch5yq7j5h6c5" path="res://scenes/Settings.tscn" id="2_ycvuw"]
 [ext_resource type="AudioStream" uid="uid://ccwc6shqup7it" path="res://soundefx/music/menu_theme.ogg" id="3_3xs3o"]
+[ext_resource type="Texture2D" uid="uid://cblsf2qgemrll" path="res://assets/UserInterface/menu_with_logo.png" id="3_o1opb"]
 
 [node name="startMenu" type="Control" unique_id=1360217627 node_paths=PackedStringArray("TutorialButton", "EasyButton", "NormalButton", "SettingsButton", "ExitButton", "settings")]
 layout_mode = 3
@@ -15,11 +15,11 @@ grow_horizontal = 2
 grow_vertical = 2
 theme = ExtResource("1_o1opb")
 script = ExtResource("1_xf5ny")
-TutorialButton = NodePath("CenterContainer/VBoxContainer2/VBoxContainer/TOUT")
-EasyButton = NodePath("CenterContainer/VBoxContainer2/VBoxContainer/EASY")
-NormalButton = NodePath("CenterContainer/VBoxContainer2/VBoxContainer/NORMAL")
-SettingsButton = NodePath("CenterContainer/VBoxContainer2/VBoxContainer/SETTINGS")
-ExitButton = NodePath("CenterContainer/VBoxContainer2/VBoxContainer/QUIT")
+TutorialButton = NodePath("CenterContainer/VBoxContainer/TOUT")
+EasyButton = NodePath("CenterContainer/VBoxContainer/EASY")
+NormalButton = NodePath("CenterContainer/VBoxContainer/NORMAL")
+SettingsButton = NodePath("CenterContainer/VBoxContainer/HBoxContainer/SETTINGS")
+ExitButton = NodePath("CenterContainer/VBoxContainer/HBoxContainer/QUIT")
 settings = NodePath("Setttings")
 
 [node name="TextureRect" type="TextureRect" parent="." unique_id=1598860318]
@@ -29,58 +29,47 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-texture = ExtResource("2_q21ov")
+texture = ExtResource("3_o1opb")
 expand_mode = 1
 
 [node name="CenterContainer" type="CenterContainer" parent="." unique_id=318939776]
 layout_mode = 1
-anchors_preset = 9
-anchor_bottom = 1.0
-offset_right = 400.0
-grow_vertical = 2
-
-[node name="VBoxContainer2" type="VBoxContainer" parent="CenterContainer" unique_id=452221499]
-custom_maximum_size = Vector2(300, -1)
-layout_mode = 2
-
-[node name="Panel" type="Panel" parent="CenterContainer/VBoxContainer2" unique_id=1286072772]
-custom_minimum_size = Vector2(400, 100)
-layout_mode = 2
-
-[node name="Label" type="Label" parent="CenterContainer/VBoxContainer2/Panel" unique_id=354309229]
-layout_mode = 1
-anchors_preset = 15
+anchors_preset = -1
+anchor_top = 0.48100004
 anchor_right = 1.0
 anchor_bottom = 1.0
-grow_horizontal = 2
+offset_top = 0.3119812
+offset_right = 1.0
 grow_vertical = 2
-text = "PAWS OF INFERNO"
-horizontal_alignment = 1
-vertical_alignment = 1
 
-[node name="VBoxContainer" type="VBoxContainer" parent="CenterContainer/VBoxContainer2" unique_id=1282108203]
+[node name="VBoxContainer" type="VBoxContainer" parent="CenterContainer" unique_id=1282108203]
 custom_minimum_size = Vector2(200, 0)
 layout_mode = 2
 size_flags_vertical = 4
 
-[node name="TOUT" type="Button" parent="CenterContainer/VBoxContainer2/VBoxContainer" unique_id=485555830]
+[node name="TOUT" type="Button" parent="CenterContainer/VBoxContainer" unique_id=485555830]
 layout_mode = 2
 text = "TUTORIAL"
 
-[node name="EASY" type="Button" parent="CenterContainer/VBoxContainer2/VBoxContainer" unique_id=362717752]
+[node name="EASY" type="Button" parent="CenterContainer/VBoxContainer" unique_id=362717752]
 layout_mode = 2
 text = "EASY"
 
-[node name="NORMAL" type="Button" parent="CenterContainer/VBoxContainer2/VBoxContainer" unique_id=306500854]
+[node name="NORMAL" type="Button" parent="CenterContainer/VBoxContainer" unique_id=306500854]
 layout_mode = 2
 text = "NORMAL"
 
-[node name="SETTINGS" type="Button" parent="CenterContainer/VBoxContainer2/VBoxContainer" unique_id=748017703]
+[node name="HBoxContainer" type="HBoxContainer" parent="CenterContainer/VBoxContainer" unique_id=1961536732]
 layout_mode = 2
+
+[node name="SETTINGS" type="Button" parent="CenterContainer/VBoxContainer/HBoxContainer" unique_id=748017703]
+layout_mode = 2
+size_flags_horizontal = 3
 text = "SETTINGS"
 
-[node name="QUIT" type="Button" parent="CenterContainer/VBoxContainer2/VBoxContainer" unique_id=988638698]
+[node name="QUIT" type="Button" parent="CenterContainer/VBoxContainer/HBoxContainer" unique_id=988638698]
 layout_mode = 2
+size_flags_horizontal = 3
 text = "EXIT"
 
 [node name="Setttings" parent="." unique_id=943917375 instance=ExtResource("2_ycvuw")]
