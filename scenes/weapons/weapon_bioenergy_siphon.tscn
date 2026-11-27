@@ -50,3 +50,4 @@ default_color = Color(0, 1, 1, 1)
 
 [node name="AttackSFX" type="AudioStreamPlayer" parent="." unique_id=151557271]
 stream = ExtResource("3_6vgmd")
+bus = &"SFX"

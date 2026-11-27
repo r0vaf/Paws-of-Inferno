@@ -57,3 +57,4 @@ texture = ExtResource("2_go5uv")
 
 [node name="AttackSFX" type="AudioStreamPlayer" parent="." unique_id=818488917]
 stream = ExtResource("3_go5uv")
+bus = &"SFX"

@@ -115,5 +115,6 @@ texture = ExtResource("3_rp6nc")
 
 [node name="AttackSFX" type="AudioStreamPlayer" parent="." unique_id=983233747]
 stream = ExtResource("3_vk8bs")
+bus = &"SFX"
 
 [node name="Cooldown" type="Timer" parent="." unique_id=1225033647]
