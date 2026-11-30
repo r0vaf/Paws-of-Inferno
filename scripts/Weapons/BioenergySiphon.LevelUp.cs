@@ -20,6 +20,7 @@ public partial class BioenergySiphon
             case 6:
             case 8:
             case 10:
+                MaxTargets++;
                 DamageMultiplier += AdditionalDamageMultiplier;
                 break;
 
