@@ -2,25 +2,16 @@ namespace PawsofInferno.scripts;
 
 using Godot;
 
-public partial class KeyPickup : Area2D
+public partial class KeyPickup : ItemDropTemplate
 {
-	[Signal] public delegate void CollectedEventHandler();
-
-	[ExportGroup("Imports")]
-	[Export] private AudioStreamPlayer CollectSFX;
-
-	private AnimatedSprite2D _sprite;
-	private bool _collected;
-
 	public override void _Ready()
 	{
-		_sprite = GetNode<AnimatedSprite2D>("AnimatedSprite2D");
-		_sprite.AnimationFinished += OnAnimationFinished;
+		Sprite.AnimationFinished += OnAnimationFinished;
 		BodyEntered += OnBodyEntered;
-		_sprite.Play("idle");
+		Sprite.Play("idle");
 	}
 
-	private void OnBodyEntered(Node2D body)
+	protected override void OnBodyEntered(Node2D body)
 	{
 		// Only a living player can collect the key, and it can only happen once.
 		if (_collected || body is not PlayerCharacter player || !player.Alive)
@@ -28,14 +19,7 @@ public partial class KeyPickup : Area2D
 
 		_collected = true;
 		CollectSFX?.Play();
-		_sprite.Play("collected");
+		Sprite.Play("collected");
 		EmitSignal(SignalName.Collected);
-	}
-
-	private void OnAnimationFinished()
-	{
-		// Leave the key visible until the pickup animation finishes.
-		if (_collected && _sprite.Animation == "collected")
-			QueueFree();
 	}
 }
