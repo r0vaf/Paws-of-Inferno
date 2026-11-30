@@ -56,7 +56,8 @@ public partial class BioenergySiphon
             case 10:
                 return
                     "+0.1 Strength multiplier.\n" +
-                    $"+{AdditionalDamageMultiplier:0.##} Damage multiplier.";
+                    $"+{AdditionalDamageMultiplier:0.##} Damage multiplier.\n" +
+                    "+1 target.";
 
             case 3:
             case 7:
