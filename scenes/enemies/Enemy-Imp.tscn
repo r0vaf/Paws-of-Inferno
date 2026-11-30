@@ -3,8 +3,11 @@
 [ext_resource type="Script" uid="uid://yd10a1qeox1b" path="res://scripts/Enemy/RangedEnemy.cs" id="1_onujq"]
 [ext_resource type="PackedScene" uid="uid://cfhywuc66c5dv" path="res://scenes/weapons/projectiles/fireball.tscn" id="2_eneew"]
 [ext_resource type="Texture2D" uid="uid://fg0f1oh4di5" path="res://assets/Enemies/Imp (Ranged)/enemy1_attack.png" id="3_miemt"]
+[ext_resource type="PackedScene" uid="uid://krpvtuupj1nt" path="res://scenes/drops/exp_drop_large.tscn" id="3_vgt66"]
+[ext_resource type="PackedScene" uid="uid://dep1m2bc7wwtq" path="res://scenes/drops/exp_drop_medium.tscn" id="4_cy8as"]
 [ext_resource type="Texture2D" uid="uid://cy8famb80gssx" path="res://assets/Enemies/Imp (Ranged)/enemy1_death.png" id="4_vgt66"]
 [ext_resource type="Texture2D" uid="uid://dkxa5yrbqyhqc" path="res://assets/Enemies/Imp (Ranged)/enemy1_damage.png" id="5_cy8as"]
+[ext_resource type="PackedScene" uid="uid://wflk72omc151" path="res://scenes/drops/health_drop.tscn" id="5_fxa6m"]
 [ext_resource type="Texture2D" uid="uid://b010sjk4boa3d" path="res://assets/Enemies/Imp (Ranged)/enemy1_walk.png" id="6_fxa6m"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_jg5rj"]
@@ -777,6 +780,7 @@ enemyDamage = 3
 enemyWeakness = 1
 enemyResistance = 3
 XPValue = 22.5
+dropItems = Array[PackedScene]([ExtResource("3_vgt66"), ExtResource("4_cy8as"), ExtResource("5_fxa6m")])
 reloadTime = 2
 attackRange = 250.0
 EntityName = "Imp"

@@ -21,6 +21,12 @@ public abstract partial class EnemyTemplate : CharacterTemplate {
 	[Export] protected double attackRange;
     protected bool _attacking;
 
+    [ExportGroup("Drops")]
+    [Export] public float dropChance = 0.05f;
+    [Export] public PackedScene[] dropItems;
+
+
+
     public abstract Vector2 followTarget(double delta, Node2D target);
     public abstract void attack();
     public abstract void attackDone();
@@ -41,4 +47,54 @@ public abstract partial class EnemyTemplate : CharacterTemplate {
         XPValue *= multiplier;
     }
     
+    protected void rollForDrop()
+    {
+        if (dropItems == null || dropItems.Length == 0 ||
+            GD.Randf() >= Mathf.Clamp(dropChance, 0f, 1f))
+        {
+            return;
+        }
+
+        var weights = new float[dropItems.Length];
+        float totalWeight = 0f;
+
+        // Temporarily instantiate each scene to read its saved weight.
+        // These previews never enter the tree, so _Ready() won't run.
+        for (int i = 0; i < dropItems.Length; i++)
+        {
+            if (dropItems[i] == null)
+                continue;
+
+            Node preview = dropItems[i].Instantiate();
+
+            if (preview is ItemDropTemplate item)
+            {
+                weights[i] = Mathf.Max(0f, item.dropWeight);
+                totalWeight += weights[i];
+            }
+
+            preview.Free();
+        }
+
+        if (totalWeight <= 0f)
+            return;
+
+        float roll = GD.Randf() * totalWeight;
+
+        for (int i = 0; i < dropItems.Length; i++)
+        {
+            if (weights[i] <= 0f)
+                continue;
+
+            roll -= weights[i];
+
+            if (roll > 0f)
+                continue;
+
+            var drop = dropItems[i].Instantiate<ItemDropTemplate>();
+            drop.Position = Position;
+            GetParent().AddChild(drop);
+            return;
+        }
+    }
 }

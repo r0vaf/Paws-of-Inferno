@@ -1,9 +1,13 @@
 [gd_scene format=3 uid="uid://mu0lva808rfu"]
 
 [ext_resource type="Script" uid="uid://d04hwedgibpiu" path="res://scripts/Enemy/MeleeEnemy.cs" id="1_wpcyh"]
+[ext_resource type="PackedScene" uid="uid://krpvtuupj1nt" path="res://scenes/drops/exp_drop_large.tscn" id="2_j1g5w"]
 [ext_resource type="Texture2D" uid="uid://brv5at7yuedm2" path="res://assets/Enemies/Other (Melee)/boss_death.png" id="2_wpcyh"]
 [ext_resource type="Texture2D" uid="uid://dy4rssu1u8yf7" path="res://assets/Enemies/Other (Melee)/boss_damage.png" id="3_mo3x1"]
+[ext_resource type="PackedScene" uid="uid://dep1m2bc7wwtq" path="res://scenes/drops/exp_drop_medium.tscn" id="3_q02bq"]
 [ext_resource type="Texture2D" uid="uid://dtfpt80d7cumc" path="res://assets/Enemies/Other (Melee)/boss_rush.png" id="4_1kera"]
+[ext_resource type="PackedScene" uid="uid://bjfkcsx28ru3w" path="res://scenes/drops/exp_drop_small.tscn" id="4_4u3t0"]
+[ext_resource type="PackedScene" uid="uid://wflk72omc151" path="res://scenes/drops/health_drop.tscn" id="5_ginm4"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_8ftva"]
 atlas = ExtResource("2_wpcyh")
@@ -586,6 +590,7 @@ enemyDamage = 1
 enemyWeakness = 3
 enemyResistance = 2
 XPValue = 26.25
+dropItems = Array[PackedScene]([ExtResource("2_j1g5w"), ExtResource("3_q02bq"), ExtResource("4_4u3t0"), ExtResource("5_ginm4")])
 reloadTime = 4
 attackRange = 40.0
 EntityName = "Gladiator"

@@ -1,0 +1,89 @@
+[gd_scene format=3 uid="uid://bjfkcsx28ru3w"]
+
+[ext_resource type="Script" uid="uid://37ak355b7f4y" path="res://scripts/Enemy/Drops/ExpDrop.cs" id="1_vnhop"]
+[ext_resource type="AudioStream" uid="uid://jpy217ug3rro" path="res://soundefx/pickups/ExpPickup.wav" id="2_ly6ji"]
+[ext_resource type="Texture2D" uid="uid://ssplt72432m6" path="res://assets/Drops/xp_orbs.png" id="3_ruxnd"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_efyfk"]
+atlas = ExtResource("3_ruxnd")
+region = Rect2(0, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lfi43"]
+atlas = ExtResource("3_ruxnd")
+region = Rect2(48, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ammso"]
+atlas = ExtResource("3_ruxnd")
+region = Rect2(96, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jg5rj"]
+atlas = ExtResource("3_ruxnd")
+region = Rect2(144, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_uag8q"]
+atlas = ExtResource("3_ruxnd")
+region = Rect2(192, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_afa3s"]
+atlas = ExtResource("3_ruxnd")
+region = Rect2(240, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fc0bt"]
+atlas = ExtResource("3_ruxnd")
+region = Rect2(0, 0, 48, 48)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_h7n1j"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_efyfk")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_lfi43")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ammso")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jg5rj")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_uag8q")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_afa3s")
+}],
+"loop": 0,
+"name": &"collected",
+"speed": 6.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fc0bt")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 6.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_bi7m7"]
+radius = 12.0
+
+[node name="ExpDropSmall" type="Area2D" unique_id=210434776 node_paths=PackedStringArray("CollectSFX", "Sprite")]
+script = ExtResource("1_vnhop")
+ExpAmount = 50
+dropWeight = 0.65
+CollectSFX = NodePath("AudioStreamPlayer")
+Sprite = NodePath("AnimatedSprite2D")
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=844950430]
+stream = ExtResource("2_ly6ji")
+bus = &"SFX"
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1515830931]
+sprite_frames = SubResource("SpriteFrames_h7n1j")
+animation = &"collected"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1034354823]
+position = Vector2(0, 3)
+shape = SubResource("CircleShape2D_bi7m7")

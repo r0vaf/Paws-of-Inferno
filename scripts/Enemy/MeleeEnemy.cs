@@ -158,7 +158,10 @@ public partial class MeleeEnemy : EnemyTemplate
     private void OnAnimationFinished()
     {
         if (!Alive && animatedSprite2D.Animation.ToString().StartsWith("dying_"))
+        {
+            rollForDrop();
             QueueFree();
+        }
     }
 
     public override void attack()

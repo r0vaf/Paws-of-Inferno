@@ -189,7 +189,11 @@ public partial class RangedEnemy : EnemyTemplate
 
 		SetDeferred("collision_layer", 0);
 
-        animatedSprite2D.AnimationFinished += QueueFree;
+        animatedSprite2D.AnimationFinished += () =>
+        {
+            rollForDrop();
+            QueueFree();
+        };
         animatedSprite2D.Play(getDyingAnimation(_currentFacingDirection));
     }
 }

@@ -1,0 +1,122 @@
+[gd_scene format=3 uid="uid://wflk72omc151"]
+
+[ext_resource type="Script" uid="uid://ivr5g7d4kthf" path="res://scripts/Enemy/Drops/HealthDrop.cs" id="1_pvvrq"]
+[ext_resource type="AudioStream" uid="uid://4t1lovgh28e6" path="res://soundefx/pickups/HealthPickup.wav" id="2_1r5vo"]
+[ext_resource type="Texture2D" uid="uid://vgdsfd6xcf2r" path="res://assets/Drops/heal_pickup.png" id="3_mqevm"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vm47e"]
+atlas = ExtResource("3_mqevm")
+region = Rect2(0, 48, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_t8j7p"]
+atlas = ExtResource("3_mqevm")
+region = Rect2(48, 48, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1nhe3"]
+atlas = ExtResource("3_mqevm")
+region = Rect2(96, 48, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mlll2"]
+atlas = ExtResource("3_mqevm")
+region = Rect2(144, 48, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_epcf1"]
+atlas = ExtResource("3_mqevm")
+region = Rect2(192, 48, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_d8g4p"]
+atlas = ExtResource("3_mqevm")
+region = Rect2(240, 48, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dg5eg"]
+atlas = ExtResource("3_mqevm")
+region = Rect2(0, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_sjxsm"]
+atlas = ExtResource("3_mqevm")
+region = Rect2(48, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tchmg"]
+atlas = ExtResource("3_mqevm")
+region = Rect2(96, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wu8fs"]
+atlas = ExtResource("3_mqevm")
+region = Rect2(144, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7vero"]
+atlas = ExtResource("3_mqevm")
+region = Rect2(192, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_p7abf"]
+atlas = ExtResource("3_mqevm")
+region = Rect2(240, 0, 48, 48)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_jyont"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vm47e")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_t8j7p")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1nhe3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mlll2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_epcf1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_d8g4p")
+}],
+"loop": 0,
+"name": &"collected",
+"speed": 6.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dg5eg")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_sjxsm")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tchmg")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wu8fs")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7vero")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_p7abf")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 6.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_h7n1j"]
+
+[node name="HealthDrop" type="Area2D" unique_id=546622615 node_paths=PackedStringArray("CollectSFX", "Sprite")]
+script = ExtResource("1_pvvrq")
+HealAmount = null
+dropWeight = 0.75
+CollectSFX = NodePath("AudioStreamPlayer")
+Sprite = NodePath("AnimatedSprite2D")
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1300908739]
+stream = ExtResource("2_1r5vo")
+bus = &"SFX"
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=618909264]
+sprite_frames = SubResource("SpriteFrames_jyont")
+animation = &"idle"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1830685896]
+shape = SubResource("CircleShape2D_h7n1j")

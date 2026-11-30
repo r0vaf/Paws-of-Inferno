@@ -4,12 +4,6 @@ using Godot;
 
 public partial class KeyPickup : ItemDropTemplate
 {
-	public override void _Ready()
-	{
-		Sprite.AnimationFinished += OnAnimationFinished;
-		BodyEntered += OnBodyEntered;
-		Sprite.Play("idle");
-	}
 
 	protected override void OnBodyEntered(Node2D body)
 	{

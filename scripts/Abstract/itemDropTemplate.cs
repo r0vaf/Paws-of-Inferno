@@ -6,6 +6,8 @@ public abstract partial class ItemDropTemplate : Area2D
 {
     [Signal] public delegate void CollectedEventHandler();
 
+    [Export] public float dropWeight = 0.25f;
+
     [ExportGroup("Imports")]
     [Export] protected AudioStreamPlayer CollectSFX;
     [Export] protected AnimatedSprite2D Sprite;
@@ -13,6 +15,13 @@ public abstract partial class ItemDropTemplate : Area2D
     protected bool _collected;
 
     protected abstract void OnBodyEntered(Node2D body);
+
+    public override void _Ready()
+    {
+        Sprite.AnimationFinished += OnAnimationFinished;
+		BodyEntered += OnBodyEntered;
+		Sprite.Play("idle");
+    }
 
     protected void OnAnimationFinished()
 	{
