@@ -1,0 +1,45 @@
+[gd_scene format=3 uid="uid://cjy8nnagvfibn"]
+
+[ext_resource type="Script" uid="uid://bcwxaono8laat" path="res://scripts/Puzzles/PuzzleSurrounded.cs" id="1_en8fg"]
+[ext_resource type="PackedScene" uid="uid://x54vlmgrepc2" path="res://scenes/enemies/Enemy-Monkey.tscn" id="2_en8fg"]
+[ext_resource type="Texture2D" uid="uid://canlw4p4excjy" path="res://assets/Puzzles/puzzle_shrines.png" id="3_yas5p"]
+[ext_resource type="AudioStream" uid="uid://01cfgla0jgsh" path="res://soundefx/EnemiesSpawning.wav" id="4_w858t"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_5gk7p"]
+size = Vector2(24, 9)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_h7n1j"]
+radius = 61.13101
+
+[node name="puzzle_node(surrounded)" type="Area2D" unique_id=804625663 node_paths=PackedStringArray("_sprite", "_enemySpawnSFX") groups=["Puzzle"]]
+script = ExtResource("1_en8fg")
+DEBUG = true
+EnemyCount = 24
+SpawnRadius = 600.0
+EnemyTint = Color(0.67567825, 0.003423059, 0.9581, 1)
+EnemyScene = ExtResource("2_en8fg")
+_sprite = NodePath("Sprite2D")
+_enemySpawnSFX = NodePath("SpawnSFX")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1611344616]
+position = Vector2(0, -28)
+scale = Vector2(2, 2)
+texture = ExtResource("3_yas5p")
+hframes = 6
+vframes = 4
+frame = 14
+
+[node name="StaticBody2D" type="StaticBody2D" parent="Sprite2D" unique_id=237719021]
+collision_layer = 48
+collision_mask = 48
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Sprite2D/StaticBody2D" unique_id=1554707044]
+position = Vector2(0, 18.5)
+shape = SubResource("RectangleShape2D_5gk7p")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=198137725]
+shape = SubResource("CircleShape2D_h7n1j")
+
+[node name="SpawnSFX" type="AudioStreamPlayer" parent="." unique_id=457892913]
+stream = ExtResource("4_w858t")
+bus = &"SFX"
