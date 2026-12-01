@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://r47r5bd7654b"
-path="res://.godot/imported/Melee_enemy_death.png-81beb9bb77ba0ec8514df8586124b9ee.ctex"
+path="res://.godot/imported/Melee_enemy_death.png-c96ca4c31e67469a3f9ebbf4b68b22bf.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/enemies/Warrior (Melee)/Melee_enemy_death.png"
-dest_files=["res://.godot/imported/Melee_enemy_death.png-81beb9bb77ba0ec8514df8586124b9ee.ctex"]
+source_file="res://assets/Enemies/Warrior (Melee)/Melee_enemy_death.png"
+dest_files=["res://.godot/imported/Melee_enemy_death.png-c96ca4c31e67469a3f9ebbf4b68b22bf.ctex"]
 
 [params]
 

@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://cmye7grcdk30m"
-path="res://.godot/imported/Swordsman_lvl1_Run_with_shadow.png-5e488e33702c4cd395c914637bbd51d1.ctex"
+path="res://.godot/imported/Swordsman_lvl1_Run_with_shadow.png-8a00fd390e8f4097405b6320dd7f31a3.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/player/PNG/Swordsman_lvl1/With_shadow/Swordsman_lvl1_Run_with_shadow.png"
-dest_files=["res://.godot/imported/Swordsman_lvl1_Run_with_shadow.png-5e488e33702c4cd395c914637bbd51d1.ctex"]
+source_file="res://assets/Player/PNG/Swordsman_lvl1/With_shadow/Swordsman_lvl1_Run_with_shadow.png"
+dest_files=["res://.godot/imported/Swordsman_lvl1_Run_with_shadow.png-8a00fd390e8f4097405b6320dd7f31a3.ctex"]
 
 [params]
 

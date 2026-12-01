@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://b010sjk4boa3d"
-path="res://.godot/imported/enemy1_walk.png-40151cbb4767c64c7242776f17ceb425.ctex"
+path="res://.godot/imported/enemy1_walk.png-45f1f4a0f8c888790157de0660a17f9e.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/enemies/Imp (Ranged)/enemy1_walk.png"
-dest_files=["res://.godot/imported/enemy1_walk.png-40151cbb4767c64c7242776f17ceb425.ctex"]
+source_file="res://assets/Enemies/Imp (Ranged)/enemy1_walk.png"
+dest_files=["res://.godot/imported/enemy1_walk.png-45f1f4a0f8c888790157de0660a17f9e.ctex"]
 
 [params]
 

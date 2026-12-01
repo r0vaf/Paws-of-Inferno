@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://dkxa5yrbqyhqc"
-path="res://.godot/imported/enemy1_damage.png-1db70ca8571e27b53b6621b48d1beb28.ctex"
+path="res://.godot/imported/enemy1_damage.png-e394764abd970994d60325e20d2f1e5f.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/enemies/Imp (Ranged)/enemy1_damage.png"
-dest_files=["res://.godot/imported/enemy1_damage.png-1db70ca8571e27b53b6621b48d1beb28.ctex"]
+source_file="res://assets/Enemies/Imp (Ranged)/enemy1_damage.png"
+dest_files=["res://.godot/imported/enemy1_damage.png-e394764abd970994d60325e20d2f1e5f.ctex"]
 
 [params]
 

@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://d1kerawxcploq"
-path="res://.godot/imported/lava_pool.png-eef059b7dcb30ec1ecea35866e855279.ctex"
+path="res://.godot/imported/lava_pool.png-68a1cbe70793221bd823e4952229bc27.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/weapons/projectiles/lava_pool.png"
-dest_files=["res://.godot/imported/lava_pool.png-eef059b7dcb30ec1ecea35866e855279.ctex"]
+source_file="res://assets/Weapons/projectiles/lava_pool.png"
+dest_files=["res://.godot/imported/lava_pool.png-68a1cbe70793221bd823e4952229bc27.ctex"]
 
 [params]
 

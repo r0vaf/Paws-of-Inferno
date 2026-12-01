@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://dqr2vqy0wrjch"
-path="res://.godot/imported/icon_hot_lava.png-f826e47bd435365392440c74b3c9f22d.ctex"
+path="res://.godot/imported/icon_hot_lava.png-792def6a687e4a46b92709d23955f4a5.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/weapons/Icons/icon_hot_lava.png"
-dest_files=["res://.godot/imported/icon_hot_lava.png-f826e47bd435365392440c74b3c9f22d.ctex"]
+source_file="res://assets/Weapons/Icons/icon_hot_lava.png"
+dest_files=["res://.godot/imported/icon_hot_lava.png-792def6a687e4a46b92709d23955f4a5.ctex"]
 
 [params]
 

@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://7avq70ge7cxm"
-path="res://.godot/imported/Swordsman_lvl3_Walk_sword.png-e6f50ed00c627188cc7f3a2c98f41542.ctex"
+path="res://.godot/imported/Swordsman_lvl3_Walk_sword.png-dbc66f4d51be454bb85f3c0270ce4b2d.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/player/PNG/Swordsman_lvl3/Parts/Swordsman_lvl3_Walk_sword.png"
-dest_files=["res://.godot/imported/Swordsman_lvl3_Walk_sword.png-e6f50ed00c627188cc7f3a2c98f41542.ctex"]
+source_file="res://assets/Player/PNG/Swordsman_lvl3/Parts/Swordsman_lvl3_Walk_sword.png"
+dest_files=["res://.godot/imported/Swordsman_lvl3_Walk_sword.png-dbc66f4d51be454bb85f3c0270ce4b2d.ctex"]
 
 [params]
 
