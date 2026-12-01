@@ -1,0 +1,69 @@
+[gd_scene format=3 uid="uid://5dmtph2igap8"]
+
+[ext_resource type="Theme" uid="uid://dvlb2djntiwob" path="res://assets/UserInterface/GameTheme.tres" id="1_s4fgs"]
+[ext_resource type="Script" uid="uid://di1um23mubbpr" path="res://scripts/UI/GameOver.cs" id="2_4peh4"]
+[ext_resource type="AudioStream" uid="uid://b7kblp05mp21r" path="res://soundefx/music/game_over.ogg" id="3_fquh0"]
+[ext_resource type="Texture2D" uid="uid://c0m2s0rq8thc3" path="res://assets/Screens/victory_screen.png" id="4_s4fgs"]
+
+[node name="Control" type="Control" unique_id=663658846 node_paths=PackedStringArray("MenuButton", "Quit", "TryAgain", "GameOverSound")]
+process_mode = 3
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme = ExtResource("1_s4fgs")
+script = ExtResource("2_4peh4")
+MenuButton = NodePath("CenterContainer/HBoxContainer/MenuButton")
+Quit = NodePath("CenterContainer/HBoxContainer/QuitButton")
+TryAgain = NodePath("CenterContainer/HBoxContainer/Button")
+GameOverSound = NodePath("AudioStreamPlayer")
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=420582741]
+stream = ExtResource("3_fquh0")
+bus = &"Music"
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=979405361]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("4_s4fgs")
+expand_mode = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="CenterContainer" type="CenterContainer" parent="." unique_id=1923426579]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -391.0
+offset_bottom = 98.0
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="HBoxContainer" type="HBoxContainer" parent="CenterContainer" unique_id=1040771435]
+layout_mode = 2
+
+[node name="MenuButton" type="Button" parent="CenterContainer/HBoxContainer" unique_id=1662654222]
+custom_minimum_size = Vector2(90, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Menu"
+
+[node name="Button" type="Button" parent="CenterContainer/HBoxContainer" unique_id=924880500]
+custom_minimum_size = Vector2(90, 0)
+layout_mode = 2
+text = "Play Again"
+
+[node name="QuitButton" type="Button" parent="CenterContainer/HBoxContainer" unique_id=2051266154]
+custom_minimum_size = Vector2(90, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Quit"

@@ -3,16 +3,18 @@
 [ext_resource type="PackedScene" uid="uid://bjc35tilmd1oa" path="res://scenes/playerCharacter.tscn" id="1_17sqj"]
 [ext_resource type="Script" uid="uid://dfjn71tvi2pvb" path="res://scripts/Levels/EasyDifficulty.cs" id="1_f4bko"]
 [ext_resource type="PackedScene" uid="uid://brggqxvf68udi" path="res://scenes/hord_spawner.tscn" id="2_yfxqf"]
+[ext_resource type="PackedScene" uid="uid://5dmtph2igap8" path="res://scenes/YouWin.tscn" id="6_jap1b"]
 [ext_resource type="PackedScene" uid="uid://1ynmrpbtmj0h" path="res://scenes/gameOver.tscn" id="6_qmv6j"]
 [ext_resource type="PackedScene" uid="uid://cqotum0lvlm4f" path="res://scenes/environment.tscn" id="7_jap1b"]
 [ext_resource type="PackedScene" uid="uid://caxvfashu20e0" path="res://scenes/in_game_ui.tscn" id="7_yfxqf"]
 [ext_resource type="PackedScene" uid="uid://bjd6781uehcp6" path="res://scenes/essentials/door.tscn" id="16_axw0y"]
 
-[node name="Main" type="Node2D" unique_id=839167982 node_paths=PackedStringArray("Player", "EndScreen")]
+[node name="Main" type="Node2D" unique_id=839167982 node_paths=PackedStringArray("Player", "EndScreen", "VictoryScreen")]
 y_sort_enabled = true
 script = ExtResource("1_f4bko")
 Player = NodePath("PlayerCharacter")
 EndScreen = NodePath("CanvasLayer/GameOver")
+VictoryScreen = NodePath("CanvasLayer/Control")
 
 [node name="HordSpawner" parent="." unique_id=188494952 instance=ExtResource("2_yfxqf")]
 stageSeconds = PackedFloat32Array(45, 60, 60, 30, 30)
@@ -31,6 +33,9 @@ _door = NodePath("../Door")
 [node name="inGameUI" parent="CanvasLayer" unique_id=9237127 instance=ExtResource("7_yfxqf")]
 
 [node name="GameOver" parent="CanvasLayer" unique_id=663658846 instance=ExtResource("6_qmv6j")]
+visible = false
+
+[node name="Control" parent="CanvasLayer" unique_id=2013852780 instance=ExtResource("6_jap1b")]
 visible = false
 
 [node name="PlayerCharacter" parent="." unique_id=153213945 instance=ExtResource("1_17sqj")]

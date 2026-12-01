@@ -8,7 +8,7 @@ public abstract partial class BaseLevel : Node2D
 	[Export] public PlayerCharacter Player;
 	[Export] public GameOver EndScreen;
 
-	[Export] public GameWin VictoryScreen;
+	[Export] public Control VictoryScreen;
 
 	public static readonly string TUTORIALSOURCE = "res://scenes/tutorial.tscn";
 	public static readonly string EASYRESOURCE = "res://scenes/easy-difficulty.tscn";
@@ -19,8 +19,8 @@ public abstract partial class BaseLevel : Node2D
 	{
 		Player.onDied += showEndScreen;
 
-		if (GetNodeOrNull<Door>("Door") is Door door) // MORE TEMP FOR DOOR
-			door.PlayerExited += ReturnToMenu;
+		if (GetNodeOrNull<Door>("Door") is Door door)
+    		door.PlayerExited += showVictoryScreen;
 	}
 
 	public void showEndScreen()
@@ -41,9 +41,15 @@ public abstract partial class BaseLevel : Node2D
 
 	private void showVictoryScreen()
 	{
+		if (GetNodeOrNull<InGameUi>("CanvasLayer/inGameUI") is InGameUi hud)
+		{
+			hud.ProcessMode = ProcessModeEnum.Disabled;
+			hud.pauseMenu.ProcessMode = ProcessModeEnum.Disabled;
+			hud.Hide();
+		}
+
 		GetTree().Paused = true;
-		GD.Print("Showing Victory screen");
-		VictoryScreen.Visible = true;
+		VictoryScreen.Show();
 	}
 	
 }

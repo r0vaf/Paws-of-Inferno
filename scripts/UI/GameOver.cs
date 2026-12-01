@@ -36,6 +36,7 @@ public partial class GameOver : Control
 
     public void tryagain()
     {
+        GetTree().Paused = false;
         GetTree().ReloadCurrentScene();
     }
 
