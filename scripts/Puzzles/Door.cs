@@ -10,7 +10,7 @@ public partial class Door : Area2D
 	private AnimatedSprite2D _sprite;
 	private Label _keysLabel;
 	private int _keysRemaining;
-    public bool HasAllKeys => _keysRemaining == 0;
+	public bool HasAllKeys => _keysRemaining == 0;
 	private bool _opened;
 
 	[Signal] public delegate void PlayerExitedEventHandler();

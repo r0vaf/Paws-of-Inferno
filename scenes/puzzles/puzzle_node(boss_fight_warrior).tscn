@@ -21,7 +21,7 @@ gravity = Vector3(0, 98, 0)
 [sub_resource type="CircleShape2D" id="CircleShape2D_5gk7p"]
 radius = 0.01
 
-[node name="PuzzleNode(BossFight)" type="Area2D" unique_id=1098733738 node_paths=PackedStringArray("_sprite", "_bossSpawnMarker", "_collisionShape", "_holdTimer", "_rangeSparkles", "_bossSpawnSFX")]
+[node name="PuzzleNode(BossFight)" type="Area2D" unique_id=1098733738 node_paths=PackedStringArray("_sprite", "_bossSpawnMarker", "_collisionShape", "_holdTimer", "_rangeSparkles", "_bossSpawnSFX") groups=["Puzzle"]]
 script = ExtResource("1_rb7vh")
 DEBUG = true
 _sprite = NodePath("Sprite2D")
