@@ -126,7 +126,7 @@ animations = [{
 [sub_resource type="CircleShape2D" id="CircleShape2D_ssy2m"]
 radius = 37.054016
 
-[node name="Key" type="Area2D" unique_id=1603077206 node_paths=PackedStringArray("CollectSFX", "Sprite")]
+[node name="Key" type="Area2D" unique_id=1603077206 node_paths=PackedStringArray("CollectSFX", "Sprite") groups=["Puzzle"]]
 script = ExtResource("1_vlcbo")
 CollectSFX = NodePath("PickupSFX")
 Sprite = NodePath("AnimatedSprite2D")
@@ -135,7 +135,7 @@ Sprite = NodePath("AnimatedSprite2D")
 sprite_frames = SubResource("SpriteFrames_h7n1j")
 animation = &"idle"
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=408063111 groups=["Puzzle"]]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=408063111]
 shape = SubResource("CircleShape2D_ssy2m")
 
 [node name="SpawnSFX" type="AudioStreamPlayer" parent="." unique_id=2048457053]

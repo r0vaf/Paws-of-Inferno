@@ -115,7 +115,7 @@ radius = 256.0
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_h7n1j"]
 size = Vector2(96, 20)
 
-[node name="Door" type="Area2D" unique_id=1512465375]
+[node name="Door" type="Area2D" unique_id=1512465375 groups=["Door"]]
 y_sort_enabled = true
 position = Vector2(0, 40)
 script = ExtResource("1_v7euy")
