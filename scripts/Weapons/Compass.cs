@@ -40,7 +40,6 @@ public partial class Compass : WeaponTemplate
         SecondaryIcon.Hide();
 
         WeaponLevel = 0;
-
         // Wait until the player's initial stats are ready.
         Callable.From(() => LevelUp()).CallDeferred();
     }
@@ -54,33 +53,45 @@ public partial class Compass : WeaponTemplate
             return;
         }
 
-        AimIcon(PrimaryIcon, FindNearestPuzzle());
+        Node2D objective = FindNearestObjective();
+        Door door = FindDoor();
 
         if (Level >= 5)
-            AimIcon(SecondaryIcon, FindDoor());
+        {
+            AimIcon(PrimaryIcon, objective);
+            AimIcon(SecondaryIcon, door);
+        }
         else
+        {
+            AimIcon(PrimaryIcon, objective ?? (door?.HasAllKeys == true ? door : null));
             SecondaryIcon.Hide();
+        }
     }
 
-    private RewardPuzzle FindNearestPuzzle()
+    private Node2D FindNearestObjective()
     {
-        RewardPuzzle nearest = null;
+        Node2D nearest = null;
         float bestDistance = float.PositiveInfinity;
 
         foreach (Node node in GetTree().GetNodesInGroup(_puzzleGroup))
         {
-            if (node is not RewardPuzzle puzzle ||
-                !IsInstanceValid(puzzle) ||
-                puzzle.IsCompleted || puzzle.IsQueuedForDeletion())
+            if (node is not Node2D target || target.IsQueuedForDeletion())
                 continue;
 
-            // Select the nearest unfinished puzzle relative to the player.
-            float distance = _player.GlobalPosition.DistanceSquaredTo(
-                puzzle.GlobalPosition);
+            bool isObjective = target switch
+            {
+                RewardPuzzle puzzle => !puzzle.IsCompleted,
+                KeyPickup key => !key.IsCollected,
+                _ => false
+            };
 
+            if (!isObjective)
+                continue;
+
+            float distance = _player.GlobalPosition.DistanceSquaredTo(target.GlobalPosition);
             if (distance < bestDistance)
             {
-                nearest = puzzle;
+                nearest = target;
                 bestDistance = distance;
             }
         }
@@ -88,13 +99,15 @@ public partial class Compass : WeaponTemplate
         return nearest;
     }
 
-    private Node2D FindDoor()
+    private Door FindDoor()
     {
         foreach (Node node in GetTree().GetNodesInGroup(_doorGroup))
         {
-            if (node is Node2D door &&
+            if (node is Door door &&
                 IsInstanceValid(door) && !door.IsQueuedForDeletion())
+            {
                 return door;
+            }
         }
 
         return null;
@@ -102,22 +115,16 @@ public partial class Compass : WeaponTemplate
 
     private void AimIcon(Sprite2D icon, Node2D target)
     {
-        // Hide the pointer when no matching destination remains.
         icon.Visible = IsInstanceValid(target);
 
         if (!icon.Visible)
             return;
 
         Vector2 direction = target.GlobalPosition - icon.GlobalPosition;
-
         if (!direction.IsZeroApprox())
-        {
-            icon.GlobalRotation =
-                direction.Angle() + Mathf.DegToRad(_iconAngleOffset);
-        }
+            icon.GlobalRotation = direction.Angle() + Mathf.DegToRad(_iconAngleOffset);
     }
 
-    // Compass provides navigation and stat bonuses rather than attacks.
     public override void attack(int damageBonus, CharacterTemplate wielder) { }
     public override void attackFinished() { }
     public override void updateFaceDirection(FacingDirection facingDirection) { }

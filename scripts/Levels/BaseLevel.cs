@@ -20,7 +20,7 @@ public abstract partial class BaseLevel : Node2D
 		Player.onDied += showEndScreen;
 
 		if (GetNodeOrNull<Door>("Door") is Door door)
-    		door.PlayerExited += showVictoryScreen;
+			door.PlayerExited += showVictoryScreen;
 	}
 
 	public void showEndScreen()

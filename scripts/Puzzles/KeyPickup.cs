@@ -5,6 +5,8 @@ using Godot;
 public partial class KeyPickup : ItemDropTemplate
 {
 
+	public bool IsCollected => _collected;
+
 	protected override void OnBodyEntered(Node2D body)
 	{
 		// Only a living player can collect the key, and it can only happen once.
