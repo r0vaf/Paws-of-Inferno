@@ -25,7 +25,9 @@ public abstract partial class EnemyTemplate : CharacterTemplate {
     [Export] public float dropChance = 0.05f;
     [Export] public PackedScene[] dropItems;
 
-
+    [ExportGroup("Spawn Settings")]
+    [Export] protected bool despawnOutOfRange = true;
+    [Export] protected float despawnDistance = 1000f;
 
     public abstract Vector2 followTarget(double delta, Node2D target);
     public abstract void attack();
@@ -97,4 +99,21 @@ public abstract partial class EnemyTemplate : CharacterTemplate {
             return;
         }
     }
+
+    protected void despawnIfOutOfRange()
+    {
+        if (!despawnOutOfRange)
+            return;
+
+        if (GetParent() == null)
+            return;
+
+        var player = GetParent().GetNodeOrNull<Node2D>("Player");
+        if (player == null)
+            return;
+
+        if (Position.DistanceTo(player.Position) > despawnDistance)
+            QueueFree();
+    }
+
 }

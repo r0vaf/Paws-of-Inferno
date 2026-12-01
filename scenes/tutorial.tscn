@@ -35,12 +35,8 @@ visible = false
 visible = false
 
 [node name="PlayerCharacter" parent="." unique_id=153213945 instance=ExtResource("6_bl2xa")]
-z_index = 0
 position = Vector2(0, 125)
 EntityName = "Player"
-
-[node name="Camera2D2" type="Camera2D" parent="PlayerCharacter" unique_id=1927034563]
-zoom = Vector2(1.25, 1.25)
 
 [node name="Environment" parent="." unique_id=1714964875 node_paths=PackedStringArray("_door") instance=ExtResource("7_nlqja")]
 puzzleSpawnCount = 2

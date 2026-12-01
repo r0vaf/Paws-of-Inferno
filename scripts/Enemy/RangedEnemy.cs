@@ -42,6 +42,9 @@ public partial class RangedEnemy : EnemyTemplate
 
     public override void _Process(double delta)
     {
+        if (Alive)
+            despawnIfOutOfRange();
+            
         if (!Alive || !IsInstanceValid(playerCharacter) || !playerCharacter.Alive)
         {
             Velocity = Vector2.Zero;

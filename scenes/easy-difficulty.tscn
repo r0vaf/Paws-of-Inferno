@@ -37,9 +37,6 @@ visible = false
 position = Vector2(0, 125)
 EntityName = "Player"
 
-[node name="Camera2D2" type="Camera2D" parent="PlayerCharacter" unique_id=1927034563]
-zoom = Vector2(1.25, 1.25)
-
 [node name="Door" parent="." unique_id=1512465375 instance=ExtResource("16_axw0y")]
 position = Vector2(0, -92)
 _requiredKeys = 4

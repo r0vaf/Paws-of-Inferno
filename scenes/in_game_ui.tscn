@@ -23,7 +23,7 @@ texture_margin_right = 10.0
 texture_margin_bottom = 3.0
 region_rect = Rect2(0.21663284, 5.8494873, 48.022278, 4.039318)
 
-[node name="inGameUI" type="Control" unique_id=9237127 node_paths=PackedStringArray("PauseButton", "pauseMenu", "xpBar", "healthBar", "PlayerLevelLabel", "LevelUpUnlocksScreen")]
+[node name="inGameUI" type="Control" unique_id=9237127 node_paths=PackedStringArray("PauseButton", "pauseMenu", "xpBar", "healthBar", "PlayerLevelLabel", "_runTimerLabel", "LevelUpUnlocksScreen")]
 process_mode = 3
 layout_mode = 3
 anchors_preset = 15
@@ -38,6 +38,7 @@ pauseMenu = NodePath("PauseMenu")
 xpBar = NodePath("ProgressBar")
 healthBar = NodePath("ProgressBar-health")
 PlayerLevelLabel = NodePath("Level")
+_runTimerLabel = NodePath("RunTimeLabel")
 LevelUpUnlocksScreen = NodePath("UnlocksUpgradeScreen")
 
 [node name="PauseButton" type="Button" parent="." unique_id=834132079]
@@ -86,3 +87,14 @@ horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="UnlocksUpgradeScreen" parent="." unique_id=1332907609 instance=ExtResource("3_a45jx")]
+visible = false
+
+[node name="RunTimeLabel" type="Label" parent="." unique_id=923171111]
+layout_mode = 0
+offset_left = 553.0
+offset_top = 61.0
+offset_right = 596.0
+offset_bottom = 84.0
+text = "00 : 00"
+horizontal_alignment = 1
+vertical_alignment = 1

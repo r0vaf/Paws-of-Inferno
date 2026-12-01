@@ -4,6 +4,7 @@
 [ext_resource type="PackedScene" uid="uid://bwq4no30087lb" path="res://scenes/enemies/Enemy-Warrior.tscn" id="2_wgq5s"]
 [ext_resource type="PackedScene" uid="uid://bsn313s4ejofj" path="res://scenes/enemies/Enemy-Imp.tscn" id="3_e51ev"]
 [ext_resource type="PackedScene" uid="uid://mu0lva808rfu" path="res://scenes/enemies/Enemy-Brute.tscn" id="3_wgq5s"]
+[ext_resource type="PackedScene" uid="uid://x54vlmgrepc2" path="res://scenes/enemies/Enemy-Monkey.tscn" id="4_e51ev"]
 
 [node name="HordSpawner" type="Node2D" unique_id=188494952]
 y_sort_enabled = true
@@ -14,5 +15,5 @@ DistanceFromPlayer = 300.0
 healthMultiplierPerLoop = 1.5
 damageMultiplierPerLoop = 1.3
 xpMultiplierPerLoop = 1.45
-enemyScenes = Array[PackedScene]([ExtResource("2_wgq5s"), ExtResource("3_wgq5s")])
-rangedEnemyScenes = Array[PackedScene]([ExtResource("3_e51ev")])
+enemyScenes = Array[PackedScene]([ExtResource("2_wgq5s"), ExtResource("3_wgq5s"), ExtResource("4_e51ev")])
+rangedEnemyScenes = Array[PackedScene]([ExtResource("3_e51ev"), ExtResource("4_e51ev")])

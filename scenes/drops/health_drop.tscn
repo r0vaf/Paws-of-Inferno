@@ -105,7 +105,7 @@ animations = [{
 
 [node name="HealthDrop" type="Area2D" unique_id=546622615 node_paths=PackedStringArray("CollectSFX", "Sprite")]
 script = ExtResource("1_pvvrq")
-HealAmount = null
+HealAmount = 15
 dropWeight = 0.75
 CollectSFX = NodePath("AudioStreamPlayer")
 Sprite = NodePath("AnimatedSprite2D")
