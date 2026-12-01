@@ -3,8 +3,9 @@
 [ext_resource type="Theme" uid="uid://dvlb2djntiwob" path="res://assets/UserInterface/GameTheme.tres" id="1_gob2e"]
 [ext_resource type="Script" uid="uid://di1um23mubbpr" path="res://scripts/UI/GameOver.cs" id="1_ouftm"]
 [ext_resource type="Texture2D" uid="uid://b3mmbe8behp8e" path="res://assets/Screens/game_over_screen.png" id="3_d1w46"]
+[ext_resource type="AudioStream" uid="uid://b7kblp05mp21r" path="res://soundefx/music/game_over.ogg" id="4_d1w46"]
 
-[node name="Control" type="Control" unique_id=663658846 node_paths=PackedStringArray("MenuButton", "Quit", "TryAgain")]
+[node name="Control" type="Control" unique_id=663658846 node_paths=PackedStringArray("MenuButton", "Quit", "TryAgain", "GameOverSound")]
 process_mode = 3
 layout_mode = 3
 anchors_preset = 15
@@ -19,6 +20,11 @@ script = ExtResource("1_ouftm")
 MenuButton = NodePath("CenterContainer/HBoxContainer/MenuButton")
 Quit = NodePath("CenterContainer/HBoxContainer/QuitButton")
 TryAgain = NodePath("CenterContainer/HBoxContainer/Button")
+GameOverSound = NodePath("AudioStreamPlayer")
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=420582741]
+stream = ExtResource("4_d1w46")
+bus = &"Music"
 
 [node name="TextureRect" type="TextureRect" parent="." unique_id=979405361]
 layout_mode = 1

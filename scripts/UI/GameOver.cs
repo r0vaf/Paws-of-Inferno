@@ -6,6 +6,7 @@ public partial class GameOver : Control
     [Export] public Button MenuButton;
     [Export] public Button Quit;
     [Export] public Button TryAgain;
+    [Export] public AudioStreamPlayer GameOverSound;
 
     public override void _Ready()
     {
@@ -23,6 +24,7 @@ public partial class GameOver : Control
     public void fadeIn()
     {
         Show();
+        GameOverSound.Play();
         Modulate = new Color(1, 1, 1, 0);
         CreateTween().TweenProperty(this, "modulate:a", 1f, 0.5f);
     }
