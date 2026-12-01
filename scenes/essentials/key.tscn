@@ -124,7 +124,7 @@ animations = [{
 }]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_ssy2m"]
-radius = 20.0
+radius = 37.054016
 
 [node name="Key" type="Area2D" unique_id=1603077206 node_paths=PackedStringArray("CollectSFX", "Sprite")]
 script = ExtResource("1_vlcbo")

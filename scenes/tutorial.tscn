@@ -39,9 +39,10 @@ position = Vector2(0, 125)
 EntityName = "Player"
 
 [node name="Environment" parent="." unique_id=1714964875 node_paths=PackedStringArray("_door") instance=ExtResource("7_nlqja")]
+playAreaRadius = 2048.0
 puzzleSpawnCount = 2
-puzzleMinSpawnRadius = 1024.0
-puzzleMaxSpawnRadius = 2048.0
+puzzleMinSpawnRadius = 512.0
+puzzleMaxSpawnRadius = 1024.0
 _door = NodePath("../Door")
 
 [node name="Door" parent="." unique_id=1512465375 instance=ExtResource("16_4gq6d")]

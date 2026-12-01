@@ -9,7 +9,7 @@
 size = Vector2(24, 9)
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_h7n1j"]
-radius = 16.0
+radius = 61.13101
 
 [node name="puzzle_node(surrounded)" type="Area2D" unique_id=804625663 node_paths=PackedStringArray("_sprite", "_enemySpawnSFX") groups=["Puzzle"]]
 script = ExtResource("1_4kr3t")
